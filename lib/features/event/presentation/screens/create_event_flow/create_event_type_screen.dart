@@ -17,6 +17,7 @@ import 'package:invit/src/core/shared_widgets/app_error_widget.dart';
 import 'package:invit/src/core/shared_widgets/app_network_icon.dart';
 import 'package:invit/src/core/shared_widgets/app_primary_button.dart';
 import 'package:invit/src/core/shared_widgets/app_round_icon_button.dart';
+import 'package:invit/src/core/utils/extenssions/string_extension.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -150,12 +151,14 @@ class _CreateEventTypeScreenState extends ConsumerState<CreateEventTypeScreen> {
                       ),
                       // Step 1 of the six create steps, not the carousel position.
                       Text(
-                        'create_step'.tr(
-                          args: [
-                            _twoDigits(CreateEventFlowConstants.typeStep),
-                            _twoDigits(CreateEventFlowConstants.totalSteps),
-                          ],
-                        ),
+                        'create_step'
+                            .tr(
+                              args: [
+                                _twoDigits(CreateEventFlowConstants.typeStep),
+                                _twoDigits(CreateEventFlowConstants.totalSteps),
+                              ],
+                            )
+                            .ltr,
                         style: AppTextStyle.outfitMedium15.copyWith(
                           color: AppColors.inkLabel,
                         ),

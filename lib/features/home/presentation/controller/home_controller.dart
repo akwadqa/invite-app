@@ -1,6 +1,7 @@
 import 'package:invit/features/event/domain/model/event_model/event_model.dart';
 import 'package:invit/features/home/data/repositories/home_repository.dart';
 import 'package:invit/features/home/domain/model/home/home_model.dart';
+import 'package:invit/features/home/presentation/utils/home_event_format.dart';
 import 'package:invit/src/infrastructure/api/response/pagination/pagination.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -81,13 +82,15 @@ class HomeController extends _$HomeController {
       remainingBalance: data?.remainingBalance,
       featuredEvents: data?.featuredEvents ?? const [],
       occasionTypes: data?.occasionTypes ?? const [],
+      reminderTemplates: data?.reminderTemplates,
     );
   }
 }
 
-/// Home events split by the server's `is_upcoming` flag (by date when it is
-/// missing): upcoming (soonest first, undated last) and past (latest first). Past events
-/// without a valid date are listed last.
+/// Home events split by [HomeEventFormat.isPast] (date and time, the server's
+/// `is_upcoming` flag when the date is missing): upcoming (soonest first,
+/// undated last) and past (latest first). Past events without a valid date
+/// are listed last.
 final DateTime _noDate = DateTime.fromMillisecondsSinceEpoch(0);
 
 @riverpod
@@ -97,14 +100,11 @@ HomeEventSections homeEventSections(Ref ref) {
       (home) => home.value?.events ?? const <EventModel>[],
     ),
   );
-  final now = DateTime.now();
   final upcoming = <({EventModel event, DateTime? date})>[];
   final past = <({EventModel event, DateTime date})>[];
   for (final event in events) {
-    final date = DateTime.tryParse(event.dateTime ?? '');
-    final isUpcoming =
-        event.isUpcoming ?? !(date != null && date.isBefore(now));
-    if (!isUpcoming) {
+    final date = HomeEventFormat.dateOf(event);
+    if (HomeEventFormat.isPast(event)) {
       past.add((event: event, date: date ?? _noDate));
     } else {
       upcoming.add((event: event, date: date));

@@ -5,6 +5,7 @@ import 'package:invit/features/event/presentation/controller/create_event_flow/c
 import 'package:invit/features/event/presentation/controller/create_event_flow/create_event_flow_state.dart';
 import 'package:invit/features/event/presentation/utils/guest_list_import.dart';
 import 'package:invit/features/event/presentation/widgets/create_event_import_review_screen/create_event_import_review_screen_fix_sheet.dart';
+import 'package:invit/src/core/utils/extenssions/string_extension.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 
@@ -73,7 +74,7 @@ class _CreateEventImportReviewScreenIssueRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final row = '${entry.rowNumber}';
-    final phone = entry.phone?.display ?? entry.rawPhone;
+    final phone = entry.phone?.display ?? entry.rawPhone.ltr;
     final title = entry.name.isEmpty
         ? 'import_row'.tr(args: [row])
         : entry.name;
@@ -155,7 +156,7 @@ class _CreateEventImportReviewScreenReadyRow extends StatelessWidget {
           Expanded(
             child: _CreateEventImportReviewScreenRowText(
               title: entry.name,
-              subtitle: entry.phone?.display ?? entry.rawPhone,
+              subtitle: entry.phone?.display ?? entry.rawPhone.ltr,
               subtitleColor: AppColors.inkLabel,
             ),
           ),

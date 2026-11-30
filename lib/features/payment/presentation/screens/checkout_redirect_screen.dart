@@ -34,7 +34,10 @@ class _CheckoutRedirectScreenState
     if (!mounted) return;
     ref
         .read(checkoutControllerProvider.notifier)
-        .openCheckout(widget.order.plan.id);
+        .openCheckout(
+          widget.order.plan.id,
+          language: context.locale.languageCode,
+        );
   }
 
   void _back() {
@@ -44,7 +47,7 @@ class _CheckoutRedirectScreenState
   @override
   Widget build(BuildContext context) {
     ref.listen(
-      checkoutControllerProvider.select((state) => state.value?.paymentUrl),
+      checkoutControllerProvider.select((state) => state.value?.paymentLink),
       (previous, next) {
         if (previous == null || !previous.isLoading || next == null) return;
         if (next.hasError) {
@@ -54,20 +57,25 @@ class _CheckoutRedirectScreenState
           );
           return;
         }
-        final url = next.value;
-        if (url == null) return;
+        final link = next.value;
+        final url = link?.paymentUrl;
+        if (link == null || url == null) return;
         // Replace this page: the web view starts with the same page on top, and
         // going back from it returns to the order summary.
         context.pushReplacement(
           AppRoutes.webPaymentScreen,
-          extra: PaymentWebArgs(url: url, order: widget.order),
+          extra: PaymentWebArgs(
+            url: url,
+            onlinePayment: link.onlinePayment ?? '',
+            order: widget.order,
+          ),
         );
       },
     );
 
     final isLoading = ref.watch(
       checkoutControllerProvider.select(
-        (state) => state.value?.paymentUrl.isLoading ?? true,
+        (state) => state.value?.paymentLink.isLoading ?? true,
       ),
     );
 

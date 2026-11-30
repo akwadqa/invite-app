@@ -33,4 +33,25 @@ class ScanRemoteDateSource {
       rethrow;
     }
   }
+
+  /// Checks a guest in by hand (no QR code): [seats] of the guest's party
+  /// arrive now.
+  Future<ApiResponse<ScanQrResponse>> checkInGuest({
+    required String occasionId,
+    required String inviteeId,
+    required int seats,
+  }) async {
+    final response = await _networkService.post(
+      ApiEndPoints.scanQr,
+      queryParameters: {
+        'invitee_id': inviteeId,
+        'occasion_id': occasionId,
+        'seats': seats,
+      },
+    );
+    return ApiResponse.fromJson(
+      response.data,
+      (json) => ScanQrResponse.fromJson(json as Map<String, dynamic>),
+    );
+  }
 }

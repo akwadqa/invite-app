@@ -30,6 +30,10 @@ abstract class CreateEventFlowConstants {
   /// One WhatsApp message is consumed per guest.
   static const int messagesPerGuest = 1;
 
+  /// Seconds the "sending invitations" page waits for WhatsApp to deliver
+  /// before it opens the event.
+  static const int sendingWaitSeconds = 10;
+
   static const String mapLinkBase =
       'https://www.google.com/maps/search/?api=1&query=';
 }
@@ -37,14 +41,15 @@ abstract class CreateEventFlowConstants {
 /// Tabs of the message preview, matched to the template reply buttons.
 enum TemplatePreviewTab {
   invitation(null, 'create_preview_invitation'),
-  confirmed('confirm', 'create_preview_if_confirmed'),
-  declined('decline', 'create_preview_if_declined');
+  confirmed('Confirm', 'create_preview_if_confirmed'),
+  declined('Decline', 'create_preview_if_declined');
 
-  const TemplatePreviewTab(this.buttonLabel, this.titleKey);
+  const TemplatePreviewTab(this.actionType, this.titleKey);
 
-  /// `button_label` of the template button whose linked message this tab
-  /// shows; `null` for the invitation itself.
-  final String? buttonLabel;
+  /// `action_type` of the template button whose linked message this tab
+  /// shows; `null` for the invitation itself. The button's label is
+  /// translated with the template (e.g. "تأكيد"), so it is not used.
+  final String? actionType;
   final String titleKey;
 }
 
@@ -67,5 +72,16 @@ enum AddGuestResult {
   duplicate('quick_add_duplicate');
 
   const AddGuestResult(this.messageKey);
+  final String? messageKey;
+}
+
+/// Result of saving a guest changed in the edit sheet.
+enum UpdateGuestResult {
+  updated(null),
+  missingName('quick_add_name_required'),
+  invalidPhone('import_issue_invalid_phone'),
+  duplicate('quick_add_duplicate');
+
+  const UpdateGuestResult(this.messageKey);
   final String? messageKey;
 }

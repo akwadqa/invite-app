@@ -84,6 +84,7 @@ _GuestModel _$GuestModelFromJson(Map<String, dynamic> json) => _GuestModel(
   partySize: (json['party_size'] as num?)?.toInt(),
   rsvpStatus: json['rsvp_status'] as String?,
   replied: (json['replied'] as num?)?.toInt(),
+  checkinCount: (json['checkin_count'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$GuestModelToJson(_GuestModel instance) =>

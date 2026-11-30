@@ -39,6 +39,7 @@ abstract class AppRoutes {
   static const String createEventImageScreen = '/create_event_image';
   static const String createEventCropScreen = '/create_event_crop';
   static const String createEventReviewScreen = '/create_event_review';
+  static const String createEventSendingScreen = '/create_event_sending';
 
   // static String qrScreen = '/qr-page';
 

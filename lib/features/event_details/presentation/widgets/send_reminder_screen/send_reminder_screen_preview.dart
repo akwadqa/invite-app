@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:invit/features/event/presentation/utils/template_header_type.dart';
 import 'package:invit/features/event/presentation/widgets/create_event_preview_screen/create_event_preview_screen_bubble.dart';
 import 'package:invit/features/event/presentation/widgets/create_event_preview_screen/create_event_preview_screen_message.dart';
 import 'package:invit/features/event_details/presentation/controller/event_details_controller.dart';
@@ -31,14 +32,27 @@ class SendReminderScreenPreview extends ConsumerWidget {
     );
   }
 
-  /// The message exactly as the backend template defines it.
+  /// The message exactly as the backend template defines it. Its header may
+  /// be an image: the template's own, else the event's image.
   static CreateEventPreviewMessage _fromTemplate(
-    ReminderTemplateModel template,
-  ) {
+    ReminderTemplateModel template, {
+    required String? eventImage,
+  }) {
+    final image = template.image?.trim() ?? '';
+    final String? imagePath;
+    if (!TemplateHeaderType.allowsImage(template.headerType)) {
+      imagePath = null;
+    } else if (image.isNotEmpty) {
+      imagePath = image;
+    } else if (TemplateHeaderType.usesEventImage(template.headerType)) {
+      imagePath = eventImage;
+    } else {
+      imagePath = null;
+    }
     return CreateEventPreviewMessage(
       title: template.header,
       message: template.message,
-      imagePath: template.image,
+      imagePath: imagePath,
       footer: template.footer,
       buttons: [
         for (final button
@@ -90,7 +104,7 @@ class SendReminderScreenPreview extends ConsumerWidget {
           alignment: Alignment.topLeft,
           child: CreateEventPreviewScreenIncomingBubble(
             message: template?.available == true
-                ? _fromTemplate(template!)
+                ? _fromTemplate(template!, eventImage: event?.imageUrl)
                 : CreateEventPreviewMessage(
                     title: audience.titleKey.tr(namedArgs: names),
                     message: audience.bodyKey.tr(namedArgs: names),

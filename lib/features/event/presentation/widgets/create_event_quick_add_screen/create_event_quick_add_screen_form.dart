@@ -8,10 +8,12 @@ import 'package:invit/features/event/presentation/controller/create_event_flow/c
 import 'package:invit/features/event/presentation/utils/create_event_flow_constants.dart';
 import 'package:invit/features/event/presentation/utils/seats_choice.dart';
 import 'package:invit/features/event/presentation/widgets/create_event_flow/create_event_flow_field.dart';
+import 'package:invit/features/event/presentation/widgets/create_event_flow/create_event_flow_seat_chips.dart';
 import 'package:invit/gen/assets.gen.dart';
 import 'package:invit/src/core/shared_widgets/app_round_icon_button.dart';
 import 'package:invit/src/core/shared_widgets/app_toast.dart';
 import 'package:invit/src/core/utils/functions/helper_methods.dart';
+import 'package:invit/src/core/utils/extenssions/string_extension.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 
@@ -152,7 +154,7 @@ class _CreateEventQuickAddScreenFormState
                 ),
               ),
               Expanded(
-                child: _CreateEventQuickAddScreenSeats(
+                child: CreateEventFlowSeatChips(
                   selected: _seats,
                   onSelected: _selectSeats,
                 ),
@@ -208,53 +210,10 @@ class _CreateEventQuickAddScreenCountry extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
       child: Text(
-        '${AuthFlowConstants.qatarIsoCode} +${AuthFlowConstants.qatarDialCode}',
+        '${AuthFlowConstants.qatarIsoCode} +${AuthFlowConstants.qatarDialCode}'
+            .ltr,
         style: AppTextStyle.outfitMedium15.copyWith(color: AppColors.ink),
       ),
-    );
-  }
-}
-
-class _CreateEventQuickAddScreenSeats extends StatelessWidget {
-  const _CreateEventQuickAddScreenSeats({
-    required this.selected,
-    required this.onSelected,
-  });
-
-  final int selected;
-  final ValueChanged<int> onSelected;
-
-  static const double _size = 38;
-
-  @override
-  Widget build(BuildContext context) {
-    const options = CreateEventFlowConstants.seatOptions;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        for (final seats in options)
-          Material(
-            color: seats == selected ? AppColors.primary : AppColors.white,
-            shape: const CircleBorder(),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: () => onSelected(seats),
-              child: SizedBox.square(
-                dimension: _size,
-                child: Center(
-                  child: Text(
-                    seats == options.last ? '$seats+' : '$seats',
-                    style: AppTextStyle.outfitMedium15.copyWith(
-                      color: seats == selected
-                          ? AppColors.white
-                          : AppColors.ink,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-      ],
     );
   }
 }

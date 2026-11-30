@@ -39,7 +39,7 @@ final class HomeControllerProvider
   HomeController create() => HomeController();
 }
 
-String _$homeControllerHash() => r'5614318de528531f33ed0e812cc00f1fe48a2b0a';
+String _$homeControllerHash() => r'c0e83b17b62015882f1f02f990c9b7b636ef29d3';
 
 /// Home feed: the user's events (paginated), balance, bundles and occasion
 /// types. Other screens read the balance, bundles and types from it.
@@ -107,4 +107,4 @@ final class HomeEventSectionsProvider
   }
 }
 
-String _$homeEventSectionsHash() => r'2425c123fae6c529647663d136c118eb19f3f76d';
+String _$homeEventSectionsHash() => r'97ac71bbdfc13106b96e20fa8efcf6de72534160';

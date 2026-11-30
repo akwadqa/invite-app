@@ -23,9 +23,9 @@ class CreateEventReviewScreenSections extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final template = ref.watch(
+    final replyButtons = ref.watch(
       createEventFlowControllerProvider.select(
-        (state) => state.selectedTemplate,
+        (state) => state.selectedTemplate?.buttons?.length ?? 0,
       ),
     );
     final guests = ref.watch(
@@ -39,7 +39,6 @@ class CreateEventReviewScreenSections extends ConsumerWidget {
         (state) => state.image?.uri.pathSegments.lastOrNull,
       ),
     );
-    final templateTitle = template?.templateName ?? template?.name ?? '';
 
     return Container(
       clipBehavior: Clip.antiAlias,
@@ -53,9 +52,7 @@ class CreateEventReviewScreenSections extends ConsumerWidget {
           _CreateEventReviewScreenSection(
             icon: Assets.icons.chatBubbleIc,
             title: 'create_review_message'.tr(),
-            subtitle: 'create_review_reply_buttons'.tr(
-              args: [templateTitle, '${template?.buttons?.length ?? 0}'],
-            ),
+            subtitle: 'create_review_reply_buttons'.tr(args: ['$replyButtons']),
             onTap: onMessage,
           ),
           const Divider(height: 1, color: AppColors.mistDivider),

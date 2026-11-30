@@ -70,6 +70,8 @@ abstract class GuestModel with _$GuestModel {
     @JsonKey(name: 'party_size') int? partySize,
     @JsonKey(name: 'rsvp_status') String? rsvpStatus,
     @JsonKey(name: 'replied') int? replied,
+    // Read only: seats already checked in at the door. Never sent back.
+    @JsonKey(name: 'checkin_count', includeToJson: false) int? checkinCount,
   }) = _GuestModel;
 
   factory GuestModel.fromJson(Map<String, dynamic> json) =>

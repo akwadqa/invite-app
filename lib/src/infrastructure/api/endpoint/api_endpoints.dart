@@ -26,7 +26,13 @@ class ApiEndPoints {
   //? --- Settings ---
   static const String deleteAccountApi = 'invite.api.auth.delete_user';
   static const String logoutApi = 'invite.api.auth.logout';
-  static String getPaymentLink = 'sadad.api.api.get_payment_url';
+  //? --- Payment (MyFatoorah) ---
+  static const String getPaymentLink = 'invite.api.payment.get_payment_url';
+  static const String getPaymentStatus =
+      'invite.api.myfatoorah.get_payment_status';
+
+  /// The page the checkout web view lands on once the payment is over.
+  static const String paymentRedirect = 'invite.api.myfatoorah.payment_redirect';
 
   //? --- Balance ---
   static const String getBalance = 'invite.api.balance.get_message_balance';

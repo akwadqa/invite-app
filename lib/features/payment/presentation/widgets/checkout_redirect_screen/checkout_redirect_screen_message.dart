@@ -4,7 +4,7 @@ import 'package:invit/features/payment/presentation/utils/payment_constants.dart
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 
-/// Title and the "you'll pay X on Sadad" explanation.
+/// Title and the "you'll pay X on MyFatoorah" explanation.
 class CheckoutRedirectScreenMessage extends StatelessWidget {
   const CheckoutRedirectScreenMessage({super.key, required this.amount});
 
@@ -42,7 +42,7 @@ class CheckoutRedirectScreenMessage extends StatelessWidget {
               ),
               TextSpan(
                 text:
-                    ' ${'checkout_redirect_body'.tr(args: [PaymentConstants.providerName])}',
+                    ' ${'checkout_redirect_body'.tr(args: [PaymentConstants.providerNameKey.tr()])}',
               ),
             ],
           ),

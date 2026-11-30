@@ -8,18 +8,21 @@ part of 'checkout_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Gets the secure checkout address for a plan. The "opening checkout" screen
-/// is the loading UI of this action, so no loading dialog is shown on top.
+/// Opens a MyFatoorah checkout for a plan and reads its result. The "opening
+/// checkout" screen is the loading UI of [openCheckout], so no loading dialog
+/// is shown on top of it.
 
 @ProviderFor(CheckoutController)
 final checkoutControllerProvider = CheckoutControllerProvider._();
 
-/// Gets the secure checkout address for a plan. The "opening checkout" screen
-/// is the loading UI of this action, so no loading dialog is shown on top.
+/// Opens a MyFatoorah checkout for a plan and reads its result. The "opening
+/// checkout" screen is the loading UI of [openCheckout], so no loading dialog
+/// is shown on top of it.
 final class CheckoutControllerProvider
     extends $AsyncNotifierProvider<CheckoutController, CheckoutState> {
-  /// Gets the secure checkout address for a plan. The "opening checkout" screen
-  /// is the loading UI of this action, so no loading dialog is shown on top.
+  /// Opens a MyFatoorah checkout for a plan and reads its result. The "opening
+  /// checkout" screen is the loading UI of [openCheckout], so no loading dialog
+  /// is shown on top of it.
   CheckoutControllerProvider._()
     : super(
         from: null,
@@ -40,10 +43,11 @@ final class CheckoutControllerProvider
 }
 
 String _$checkoutControllerHash() =>
-    r'ff69a08c9887ad30fd8ec47630a90421b29739ee';
+    r'6e6f4464bceb93f8b8f1ad6bda63383719c6f30d';
 
-/// Gets the secure checkout address for a plan. The "opening checkout" screen
-/// is the loading UI of this action, so no loading dialog is shown on top.
+/// Opens a MyFatoorah checkout for a plan and reads its result. The "opening
+/// checkout" screen is the loading UI of [openCheckout], so no loading dialog
+/// is shown on top of it.
 
 abstract class _$CheckoutController extends $AsyncNotifier<CheckoutState> {
   FutureOr<CheckoutState> build();

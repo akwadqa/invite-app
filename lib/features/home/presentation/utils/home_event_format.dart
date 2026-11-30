@@ -19,17 +19,12 @@ abstract class HomeEventFormat {
     ].join(' · ');
   }
 
-  /// `true` once the event's day is before today (an event of today is not
-  /// past yet).
+  /// `true` once the event's date and time have passed, so an event earlier
+  /// today is past. Without a date, the server's `is_upcoming` flag decides.
   static bool isPast(EventModel event) {
     final date = dateOf(event);
-    if (date == null) return false;
-    final now = DateTime.now();
-    return DateTime(
-      date.year,
-      date.month,
-      date.day,
-    ).isBefore(DateTime(now.year, now.month, now.day));
+    if (date == null) return !(event.isUpcoming ?? true);
+    return date.isBefore(DateTime.now());
   }
 
   /// "Sat, 14 Mar 2026".

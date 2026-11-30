@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$FindGuestState {
 
 /// Text typed in the search field; empty lists every guest.
- String get query;
+ String get query;/// Checks one guest in by hand. `AsyncData(null)` is idle.
+ AsyncValue<ScanQrResponse?> get checkIn;
 /// Create a copy of FindGuestState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,20 +29,20 @@ $FindGuestStateCopyWith<FindGuestState> get copyWith => _$FindGuestStateCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as FindGuestState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FindGuestState&&(identical(other.query, _this.query) || other.query == _this.query));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FindGuestState&&(identical(other.query, _this.query) || other.query == _this.query)&&(identical(other.checkIn, _this.checkIn) || other.checkIn == _this.checkIn));
 }
 
 
 @override
 int get hashCode {
   final _this = this as FindGuestState;
-  return Object.hash(runtimeType,_this.query);
+  return Object.hash(runtimeType,_this.query,_this.checkIn);
 }
 
 @override
 String toString() {
   final _this = this as FindGuestState;
-  return 'FindGuestState(query: ${_this.query})';
+  return 'FindGuestState(query: ${_this.query}, checkIn: ${_this.checkIn})';
 }
 
 
@@ -52,7 +53,7 @@ abstract mixin class $FindGuestStateCopyWith<$Res>  {
   factory $FindGuestStateCopyWith(FindGuestState value, $Res Function(FindGuestState) _then) = _$FindGuestStateCopyWithImpl;
 @useResult
 $Res call({
- String query
+ String query, AsyncValue<ScanQrResponse?> checkIn
 });
 
 
@@ -69,10 +70,11 @@ class _$FindGuestStateCopyWithImpl<$Res>
 
 /// Create a copy of FindGuestState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? query = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? query = null,Object? checkIn = null,}) {
   return _then(FindGuestState(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
-as String,
+as String,checkIn: null == checkIn ? _self.checkIn : checkIn // ignore: cast_nullable_to_non_nullable
+as AsyncValue<ScanQrResponse?>,
   ));
 }
 
@@ -157,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String query)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String query,  AsyncValue<ScanQrResponse?> checkIn)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FindGuestState() when $default != null:
-return $default(_that.query);case _:
+return $default(_that.query,_that.checkIn);case _:
   return orElse();
 
 }
@@ -178,10 +180,10 @@ return $default(_that.query);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String query)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String query,  AsyncValue<ScanQrResponse?> checkIn)  $default,) {final _that = this;
 switch (_that) {
 case _FindGuestState():
-return $default(_that.query);case _:
+return $default(_that.query,_that.checkIn);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +200,10 @@ return $default(_that.query);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String query)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String query,  AsyncValue<ScanQrResponse?> checkIn)?  $default,) {final _that = this;
 switch (_that) {
 case _FindGuestState() when $default != null:
-return $default(_that.query);case _:
+return $default(_that.query,_that.checkIn);case _:
   return null;
 
 }
@@ -213,11 +215,13 @@ return $default(_that.query);case _:
 
 
 class _FindGuestState implements FindGuestState {
-  const _FindGuestState({this.query = ''});
+  const _FindGuestState({this.query = '', this.checkIn = const AsyncData(null)});
   
 
 /// Text typed in the search field; empty lists every guest.
 @override@JsonKey() final  String query;
+/// Checks one guest in by hand. `AsyncData(null)` is idle.
+@override@JsonKey() final  AsyncValue<ScanQrResponse?> checkIn;
 
 /// Create a copy of FindGuestState
 /// with the given fields replaced by the non-null parameter values.
@@ -229,18 +233,18 @@ _$FindGuestStateCopyWith<_FindGuestState> get copyWith => __$FindGuestStateCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FindGuestState&&(identical(other.query, query) || other.query == query));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FindGuestState&&(identical(other.query, query) || other.query == query)&&(identical(other.checkIn, checkIn) || other.checkIn == checkIn));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,query);
+    return Object.hash(runtimeType,query,checkIn);
 }
 
 @override
 String toString() {
-    return 'FindGuestState(query: $query)';
+    return 'FindGuestState(query: $query, checkIn: $checkIn)';
 }
 
 
@@ -251,7 +255,7 @@ abstract mixin class _$FindGuestStateCopyWith<$Res> implements $FindGuestStateCo
   factory _$FindGuestStateCopyWith(_FindGuestState value, $Res Function(_FindGuestState) _then) = __$FindGuestStateCopyWithImpl;
 @override @useResult
 $Res call({
- String query
+ String query, AsyncValue<ScanQrResponse?> checkIn
 });
 
 
@@ -268,10 +272,11 @@ class __$FindGuestStateCopyWithImpl<$Res>
 
 /// Create a copy of FindGuestState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? query = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? query = null,Object? checkIn = null,}) {
   return _then(_FindGuestState(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
-as String,
+as String,checkIn: null == checkIn ? _self.checkIn : checkIn // ignore: cast_nullable_to_non_nullable
+as AsyncValue<ScanQrResponse?>,
   ));
 }
 

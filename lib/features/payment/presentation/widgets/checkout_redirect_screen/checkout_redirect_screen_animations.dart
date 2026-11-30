@@ -132,21 +132,43 @@ class _RipplePainter extends CustomPainter {
       old.t != t || old.center != center;
 }
 
-/// Guests gathering around a lock.
+/// Guests gathering around a lock, or around [centerIcon] when given.
 class CheckoutRedirectScreenLoader extends StatelessWidget {
-  const CheckoutRedirectScreenLoader({super.key, this.size = 140});
+  const CheckoutRedirectScreenLoader({
+    super.key,
+    this.size = 140,
+    this.centerIcon,
+    this.semanticLabel,
+  });
 
   final double size;
 
+  /// Drawn in the white disc instead of the lock.
+  final Widget? centerIcon;
+
+  /// Defaults to the checkout loading label.
+  final String? semanticLabel;
+
   @override
   Widget build(BuildContext context) {
+    final icon = centerIcon;
     return Semantics(
-      label: 'checkout_redirect_loading'.tr(),
+      label: semanticLabel ?? 'checkout_redirect_loading'.tr(),
       image: true,
       child: SizedBox.square(
         dimension: size,
-        child: _LoopBuilder(
-          builder: (context, t) => CustomPaint(painter: _GatherPainter(t)),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Positioned.fill(
+              child: _LoopBuilder(
+                builder: (context, t) => CustomPaint(
+                  painter: _GatherPainter(t, showLock: icon == null),
+                ),
+              ),
+            ),
+            ?icon,
+          ],
         ),
       ),
     );
@@ -154,9 +176,10 @@ class CheckoutRedirectScreenLoader extends StatelessWidget {
 }
 
 class _GatherPainter extends CustomPainter {
-  _GatherPainter(this.t);
+  _GatherPainter(this.t, {required this.showLock});
 
   final double? t;
+  final bool showLock;
 
   static const Cubic _curve = Cubic(0.45, 0, 0.2, 1);
   static const List<Offset> _guests = [
@@ -207,11 +230,15 @@ class _GatherPainter extends CustomPainter {
       );
     }
 
-    // The host dot on top, then the lock in a white disc.
+    // The host dot on top, then the lock (if shown) in a white disc.
     paint.color = AppColors.accent;
     canvas.drawCircle(const Offset(50, 18), 9, paint);
     paint.color = AppColors.white;
     canvas.drawCircle(_center, 12, paint);
+    if (!showLock) {
+      canvas.restore();
+      return;
+    }
 
     canvas.save();
     canvas.translate(43.5, 42.5);
@@ -240,5 +267,6 @@ class _GatherPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _GatherPainter old) => old.t != t;
+  bool shouldRepaint(covariant _GatherPainter old) =>
+      old.t != t || old.showLock != showLock;
 }

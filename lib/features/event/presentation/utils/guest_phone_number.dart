@@ -1,4 +1,5 @@
 import 'package:invit/features/auth/presentation/utils/auth_flow_constants.dart';
+import 'package:invit/src/core/utils/extenssions/string_extension.dart';
 
 /// A guest's WhatsApp number split into dial code and national number.
 class GuestPhoneNumber {
@@ -15,13 +16,13 @@ class GuestPhoneNumber {
   /// The value sent to the backend as `whatsapp_number` (e.g. `97455128890`).
   String get whatsappNumber => '$dialCode$number';
 
-  /// `+974 5512 8890`.
+  /// `+974 5512 8890`, kept left-to-right inside Arabic text.
   String get display {
     const group = AuthFlowConstants.phoneDisplayGroupLength;
     final grouped = number.length > group
         ? '${number.substring(0, group)} ${number.substring(group)}'
         : number;
-    return '+$dialCode $grouped';
+    return '+$dialCode $grouped'.ltr;
   }
 
   @override

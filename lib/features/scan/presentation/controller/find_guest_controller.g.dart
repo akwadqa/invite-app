@@ -8,15 +8,18 @@ part of 'find_guest_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Search text of the "find a guest" screen of one event.
+/// Search text of the "find a guest" screen of one event, and the manual
+/// check-in of a guest who came without their QR code.
 
 @ProviderFor(FindGuestController)
 final findGuestControllerProvider = FindGuestControllerFamily._();
 
-/// Search text of the "find a guest" screen of one event.
+/// Search text of the "find a guest" screen of one event, and the manual
+/// check-in of a guest who came without their QR code.
 final class FindGuestControllerProvider
     extends $NotifierProvider<FindGuestController, FindGuestState> {
-  /// Search text of the "find a guest" screen of one event.
+  /// Search text of the "find a guest" screen of one event, and the manual
+  /// check-in of a guest who came without their QR code.
   FindGuestControllerProvider._({
     required FindGuestControllerFamily super.from,
     required String super.argument,
@@ -62,9 +65,10 @@ final class FindGuestControllerProvider
 }
 
 String _$findGuestControllerHash() =>
-    r'3b5ecf795d98ff457be14d202dc334ef8296369c';
+    r'fe8c17a7d76b042443cd0a4859f4eec0530070c0';
 
-/// Search text of the "find a guest" screen of one event.
+/// Search text of the "find a guest" screen of one event, and the manual
+/// check-in of a guest who came without their QR code.
 
 final class FindGuestControllerFamily extends $Family
     with
@@ -84,7 +88,8 @@ final class FindGuestControllerFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// Search text of the "find a guest" screen of one event.
+  /// Search text of the "find a guest" screen of one event, and the manual
+  /// check-in of a guest who came without their QR code.
 
   FindGuestControllerProvider call(String occasionId) =>
       FindGuestControllerProvider._(argument: occasionId, from: this);
@@ -93,7 +98,8 @@ final class FindGuestControllerFamily extends $Family
   String toString() => r'findGuestControllerProvider';
 }
 
-/// Search text of the "find a guest" screen of one event.
+/// Search text of the "find a guest" screen of one event, and the manual
+/// check-in of a guest who came without their QR code.
 
 abstract class _$FindGuestController extends $Notifier<FindGuestState> {
   late final _$args = ref.$arg as String;

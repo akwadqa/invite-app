@@ -63,7 +63,7 @@ class _CreateEventGuestsScreenActionCard extends StatelessWidget {
   final bool isPrimary;
   final VoidCallback onTap;
 
-  static const double _height = 96;
+  static const double _height = 107;
   static const double _radius = 22;
   static const double _badgeSize = 36;
   static const double _iconSize = 18;

@@ -15,9 +15,6 @@ import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 class VerificationScreenHeading extends ConsumerWidget {
   const VerificationScreenHeading({super.key});
 
-  /// Keeps "+974 5512 8890" left-to-right inside Arabic text.
-  static final String _ltrIsolateStart = String.fromCharCode(0x2066);
-  static final String _isolateEnd = String.fromCharCode(0x2069);
   static const String _separator = ' · ';
 
   @override
@@ -44,7 +41,7 @@ class VerificationScreenHeading extends ConsumerWidget {
           if (phone != null) ...[
             const TextSpan(text: '\n'),
             TextSpan(
-              text: '$_ltrIsolateStart$phone$_isolateEnd',
+              text: phone,
               style: emphasis,
             ),
             const TextSpan(text: _separator),

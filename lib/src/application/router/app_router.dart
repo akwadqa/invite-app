@@ -25,6 +25,8 @@ import 'package:invit/features/event/presentation/screens/create_event_flow/crea
 import 'package:invit/features/event/presentation/screens/create_event_flow/create_event_preview_screen.dart';
 import 'package:invit/features/event/presentation/screens/create_event_flow/create_event_quick_add_screen.dart';
 import 'package:invit/features/event/presentation/screens/create_event_flow/create_event_review_screen.dart';
+import 'package:invit/features/event/presentation/screens/create_event_flow/create_event_sending_screen.dart';
+import 'package:invit/features/event/presentation/utils/create_event_sending_args.dart';
 import 'package:invit/features/event/presentation/screens/create_event_flow/create_event_type_screen.dart';
 import 'package:invit/features/home/presentation/screens/home_screen.dart';
 import 'package:invit/features/settings/presentation/screens/profile_screen.dart';
@@ -550,6 +552,24 @@ class AppRouter {
         _createEventRoute(
           AppRoutes.createEventReviewScreen,
           const CreateEventReviewScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.createEventSendingScreen,
+          name: AppRoutes.createEventSendingScreen,
+          parentNavigatorKey: rootKey,
+          pageBuilder: (BuildContext context, GoRouterState state) {
+            final args = state.extra;
+            return CustomTransitionPage(
+              key: state.pageKey,
+              child: args is CreateEventSendingArgs
+                  ? CreateEventSendingScreen(args: args)
+                  : const SizedBox.shrink(),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                    return FadeTransition(opacity: animation, child: child);
+                  },
+            );
+          },
         ),
         GoRoute(
           path: AppRoutes.settingsScreen,

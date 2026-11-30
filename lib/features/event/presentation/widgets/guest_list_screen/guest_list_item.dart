@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:invit/features/event/presentation/controller/contacts_controller/contacts_state.dart';
 import 'package:invit/features/event/presentation/widgets/guest_list_screen/guest_item_count_buttons.dart';
 import 'package:invit/features/event/presentation/widgets/guest_list_screen/guest_item_delete_button.dart';
+import 'package:invit/src/core/utils/extenssions/string_extension.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 
@@ -39,7 +40,7 @@ class GuestListItem extends StatelessWidget {
                 ),
               ),
               Text(
-                '${contact.code}${contact.contact.phones.first.number}',
+                '${contact.code}${contact.contact.phones.first.number}'.ltr,
                 style: AppTextStyle.outfitRegular16,
               ),
             ],

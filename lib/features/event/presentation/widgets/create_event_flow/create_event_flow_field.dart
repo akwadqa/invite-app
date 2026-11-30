@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:invit/src/core/shared_widgets/app_input_direction_builder.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 
@@ -118,9 +119,17 @@ class _CreateEventFlowTextFieldState extends State<CreateEventFlowTextField> {
 
   void _onFocusChanged() => setState(() {});
 
+  /// Phone and number inputs stay left-to-right in Arabic so digits, `+`
+  /// and the cursor keep their order.
+  bool get _isNumeric {
+    final type = widget.keyboardType;
+    return type == TextInputType.phone || type == TextInputType.number;
+  }
+
   @override
   Widget build(BuildContext context) {
     final isFocused = _focus.hasFocus;
+    final isNumeric = _isNumeric;
     OutlineInputBorder border(Color color) => OutlineInputBorder(
       borderRadius: BorderRadius.circular(CreateEventFlowTextField.radius),
       borderSide: BorderSide(
@@ -130,29 +139,36 @@ class _CreateEventFlowTextFieldState extends State<CreateEventFlowTextField> {
     );
     return SizedBox(
       height: CreateEventFlowTextField.height,
-      child: TextField(
+      child: AppInputDirectionBuilder(
         controller: widget.controller,
-        focusNode: _focus,
-        onChanged: widget.onChanged,
-        onSubmitted: widget.onSubmitted,
-        keyboardType: widget.keyboardType,
-        inputFormatters: widget.inputFormatters,
-        textInputAction: widget.textInputAction,
-        textCapitalization: widget.textCapitalization,
-        cursorColor: AppColors.primary,
-        style: AppTextStyle.outfitRegular16.copyWith(color: AppColors.ink),
-        decoration: InputDecoration(
-          hintText: widget.hint,
-          hintStyle: AppTextStyle.outfitRegular16.copyWith(
-            color: AppColors.inkLabel,
+        builder: (context, textDirection, textAlign) => TextField(
+          controller: widget.controller,
+          focusNode: _focus,
+          onChanged: widget.onChanged,
+          onSubmitted: widget.onSubmitted,
+          keyboardType: widget.keyboardType,
+          inputFormatters: widget.inputFormatters,
+          textInputAction: widget.textInputAction,
+          textCapitalization: widget.textCapitalization,
+          textDirection: isNumeric ? TextDirection.ltr : textDirection,
+          textAlign: isNumeric ? TextAlign.left : textAlign,
+          cursorColor: AppColors.primary,
+          style: AppTextStyle.outfitRegular16.copyWith(color: AppColors.ink),
+          decoration: InputDecoration(
+            hintText: widget.hint,
+            // The hint is a sentence in the app language, not a number.
+            hintTextDirection: Directionality.of(context),
+            hintStyle: AppTextStyle.outfitRegular16.copyWith(
+              color: AppColors.inkLabel,
+            ),
+            filled: true,
+            fillColor: isFocused ? AppColors.white : widget.fillColor,
+            contentPadding: CreateEventFlowTextField._padding,
+            prefixIcon: widget.prefix,
+            border: border(widget.borderColor),
+            enabledBorder: border(widget.borderColor),
+            focusedBorder: border(AppColors.primary),
           ),
-          filled: true,
-          fillColor: isFocused ? AppColors.white : widget.fillColor,
-          contentPadding: CreateEventFlowTextField._padding,
-          prefixIcon: widget.prefix,
-          border: border(widget.borderColor),
-          enabledBorder: border(widget.borderColor),
-          focusedBorder: border(AppColors.primary),
         ),
       ),
     );

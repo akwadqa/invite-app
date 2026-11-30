@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:invit/features/event/domain/model/event_model/event_model.dart';
 import 'package:invit/features/event/presentation/widgets/create_event_flow/create_event_flow_seats_label.dart';
 import 'package:invit/features/guest/presentation/utils/guest_reply_status.dart';
+import 'package:invit/features/scan/presentation/utils/guest_check_in_seats.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 
-/// One guest: name, reply · seats and the manual "Check in" button.
+/// One guest: name, reply · seats (and how many arrived) and the manual
+/// "Check in" button, or an "All in" pill once the whole party arrived.
 class FindGuestScreenRow extends StatelessWidget {
   const FindGuestScreenRow({
     super.key,
@@ -27,6 +29,8 @@ class FindGuestScreenRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final reply = GuestReplyStatus.of(guest);
     final seats = guest.partySize;
+    final arrived = GuestCheckInSeats.arrivedOf(guest);
+    final isAllIn = GuestCheckInSeats.remainingOf(guest) == 0;
     return Container(
       padding: _padding,
       decoration: BoxDecoration(
@@ -67,6 +71,13 @@ class FindGuestScreenRow extends StatelessWidget {
                         [
                           reply.titleKey.tr(),
                           if (seats != null && seats > 0) seatsLabel(seats),
+                          if (arrived > 0)
+                            'find_guest_arrived_of'.tr(
+                              args: [
+                                '$arrived',
+                                '${GuestCheckInSeats.partyOf(guest)}',
+                              ],
+                            ),
                         ].join(' · '),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -81,25 +92,54 @@ class FindGuestScreenRow extends StatelessWidget {
               ],
             ),
           ),
-          GestureDetector(
-            onTap: onCheckIn,
-            child: Container(
-              height: _buttonHeight,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              alignment: Alignment.center,
-              decoration: const ShapeDecoration(
-                color: AppColors.primary,
-                shape: StadiumBorder(),
-              ),
-              child: Text(
-                'find_guest_check_in'.tr(),
-                style: AppTextStyle.outfitMedium14.copyWith(
-                  color: AppColors.white,
+          if (isAllIn)
+            const _FindGuestScreenRowAllIn()
+          else
+            GestureDetector(
+              onTap: onCheckIn,
+              child: Container(
+                height: _buttonHeight,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                alignment: Alignment.center,
+                decoration: const ShapeDecoration(
+                  color: AppColors.primary,
+                  shape: StadiumBorder(),
+                ),
+                child: Text(
+                  'find_guest_check_in'.tr(),
+                  style: AppTextStyle.outfitMedium14.copyWith(
+                    color: AppColors.white,
+                  ),
                 ),
               ),
             ),
-          ),
         ],
+      ),
+    );
+  }
+}
+
+/// Shown instead of the button when the whole party has checked in.
+class _FindGuestScreenRowAllIn extends StatelessWidget {
+  const _FindGuestScreenRowAllIn();
+
+  static const double _height = 40;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: _height,
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      alignment: Alignment.center,
+      decoration: const ShapeDecoration(
+        color: AppColors.successLight,
+        shape: StadiumBorder(),
+      ),
+      child: Text(
+        'find_guest_all_in'.tr(),
+        style: AppTextStyle.outfitMedium14.copyWith(
+          color: AppColors.successStrong,
+        ),
       ),
     );
   }

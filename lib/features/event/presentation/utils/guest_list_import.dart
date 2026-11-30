@@ -108,7 +108,7 @@ abstract class GuestListImport {
     GuestImportEntry entry,
     Set<GuestPhoneNumber> seen,
   ) {
-    final (phone, phoneIssue) = _checkPhone(entry.rawPhone);
+    final (phone, phoneIssue) = checkPhone(entry.rawPhone);
     final GuestImportIssue? issue;
     if (phoneIssue != null) {
       issue = phoneIssue;
@@ -122,7 +122,9 @@ abstract class GuestListImport {
     return entry.copyWith(phone: phone, issue: issue);
   }
 
-  static (GuestPhoneNumber?, GuestImportIssue?) _checkPhone(String raw) {
+  /// Reads a typed or uploaded number (`+974 5512 8890`, `55128890`, …) and
+  /// what is wrong with it, if anything.
+  static (GuestPhoneNumber?, GuestImportIssue?) checkPhone(String raw) {
     if (raw.trim().isEmpty) return (null, GuestImportIssue.missingPhone);
     final digits = raw.replaceAll(_nonDigits, '');
     if (digits.isEmpty) return (null, GuestImportIssue.invalidPhone);

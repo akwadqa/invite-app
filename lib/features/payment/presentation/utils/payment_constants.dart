@@ -1,10 +1,7 @@
 abstract class PaymentConstants {
-  /// The payment provider, shown to the user. The API does not return it.
-  static const String providerName = 'Sadad';
-
-  /// The language sent to the payment-link endpoint (the app has always sent
-  /// English here).
-  static const String paymentLanguage = 'en';
+  /// Translation key of the payment provider's name (MyFatoorah), shown to
+  /// the user. The API does not return it.
+  static const String providerNameKey = 'payment_provider_name';
 
   /// Screens between the screen that opened the recharge flow and the result
   /// screen (recharge, order summary, result): popping this many returns to

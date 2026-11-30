@@ -37,4 +37,15 @@ class ScanRespository {
       rethrow;
     }
   }
+
+  /// Checks a guest in by hand: [seats] of the guest's party arrive now.
+  Future<ApiResponse<ScanQrResponse>> checkInGuest({
+    required String occasionId,
+    required String inviteeId,
+    required int seats,
+  }) => remoteDateSource.checkInGuest(
+    occasionId: occasionId,
+    inviteeId: inviteeId,
+    seats: seats,
+  );
 }

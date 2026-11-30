@@ -10,4 +10,7 @@ class FontWeightManager {
 
 class AppFonts {
   static const String rubik = 'Rubik';
+
+  /// Bundled Arabic font (assets/fonts), the fallback of Outfit.
+  static const String readexPro = 'ReadexPro';
 }

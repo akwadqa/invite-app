@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:invit/gen/assets.gen.dart';
+import 'package:invit/src/core/shared_widgets/app_language_button.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 
@@ -85,39 +85,7 @@ class ProfileScreenCard extends StatelessWidget {
               ],
             ),
           ),
-          GestureDetector(
-            onTap: onChangeLanguage,
-            behavior: HitTestBehavior.opaque,
-            child: Container(
-              height: 36,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: 6,
-                children: [
-                  Assets.icons.langIc.svg(
-                    width: 16,
-                    height: 16,
-                    colorFilter: const ColorFilter.mode(
-                      AppColors.ink,
-                      BlendMode.srcIn,
-                    ),
-                  ),
-                  Text(
-                    languageLabel,
-                    style: AppTextStyle.outfitMedium14.copyWith(
-                      color: AppColors.ink,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          AppLanguageButton(label: languageLabel, onTap: onChangeLanguage),
         ],
       ),
     );

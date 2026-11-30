@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:invit/gen/assets.gen.dart';
+import 'package:invit/src/core/shared_widgets/app_input_direction_builder.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 
@@ -40,29 +41,34 @@ class FindGuestScreenSearchField extends StatelessWidget {
             colorFilter: const ColorFilter.mode(AppColors.ink, BlendMode.srcIn),
           ),
           Expanded(
-            child: TextField(
+            child: AppInputDirectionBuilder(
               controller: controller,
-              onChanged: onChanged,
-              autofocus: true,
-              textInputAction: TextInputAction.search,
-              cursorColor: AppColors.primary,
-              style: AppTextStyle.outfitRegular16.copyWith(
-                color: AppColors.ink,
-                height: null,
-              ),
-              decoration: InputDecoration(
-                isCollapsed: true,
-                filled: false,
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                disabledBorder: InputBorder.none,
-                errorBorder: InputBorder.none,
-                focusedErrorBorder: InputBorder.none,
-                hintText: 'find_guest_search_hint'.tr(),
-                hintStyle: AppTextStyle.outfitRegular16.copyWith(
-                  color: AppColors.grey600,
+              builder: (context, textDirection, textAlign) => TextField(
+                controller: controller,
+                textDirection: textDirection,
+                textAlign: textAlign,
+                onChanged: onChanged,
+                autofocus: true,
+                textInputAction: TextInputAction.search,
+                cursorColor: AppColors.primary,
+                style: AppTextStyle.outfitRegular16.copyWith(
+                  color: AppColors.ink,
                   height: null,
+                ),
+                decoration: InputDecoration(
+                  isCollapsed: true,
+                  filled: false,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  disabledBorder: InputBorder.none,
+                  errorBorder: InputBorder.none,
+                  focusedErrorBorder: InputBorder.none,
+                  hintText: 'find_guest_search_hint'.tr(),
+                  hintStyle: AppTextStyle.outfitRegular16.copyWith(
+                    color: AppColors.grey600,
+                    height: null,
+                  ),
                 ),
               ),
             ),

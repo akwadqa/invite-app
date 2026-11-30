@@ -15,8 +15,15 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CheckoutState {
 
-/// The secure checkout address; idle (`AsyncData(null)`) before opening.
- AsyncValue<String?> get paymentUrl;
+/// The MyFatoorah checkout (page address and payment id); idle
+/// (`AsyncData(null)`) before opening.
+ AsyncValue<PaymentLinkModel?> get paymentLink;/// Whether the payment went through (`true` paid, `false` declined or
+/// cancelled), checked once the web view lands on the result page. Idle
+/// (`AsyncData(null)`) until then.
+ AsyncValue<bool?> get paymentResult;/// Whether the payment went through when the user leaves the checkout
+/// before it reached the result page (`true` paid). Idle
+/// (`AsyncData(null)`) until then.
+ AsyncValue<bool?> get leaveCheck;
 /// Create a copy of CheckoutState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,20 +35,20 @@ $CheckoutStateCopyWith<CheckoutState> get copyWith => _$CheckoutStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as CheckoutState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckoutState&&(identical(other.paymentUrl, _this.paymentUrl) || other.paymentUrl == _this.paymentUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckoutState&&(identical(other.paymentLink, _this.paymentLink) || other.paymentLink == _this.paymentLink)&&(identical(other.paymentResult, _this.paymentResult) || other.paymentResult == _this.paymentResult)&&(identical(other.leaveCheck, _this.leaveCheck) || other.leaveCheck == _this.leaveCheck));
 }
 
 
 @override
 int get hashCode {
   final _this = this as CheckoutState;
-  return Object.hash(runtimeType,_this.paymentUrl);
+  return Object.hash(runtimeType,_this.paymentLink,_this.paymentResult,_this.leaveCheck);
 }
 
 @override
 String toString() {
   final _this = this as CheckoutState;
-  return 'CheckoutState(paymentUrl: ${_this.paymentUrl})';
+  return 'CheckoutState(paymentLink: ${_this.paymentLink}, paymentResult: ${_this.paymentResult}, leaveCheck: ${_this.leaveCheck})';
 }
 
 
@@ -52,7 +59,7 @@ abstract mixin class $CheckoutStateCopyWith<$Res>  {
   factory $CheckoutStateCopyWith(CheckoutState value, $Res Function(CheckoutState) _then) = _$CheckoutStateCopyWithImpl;
 @useResult
 $Res call({
- AsyncValue<String?> paymentUrl
+ AsyncValue<PaymentLinkModel?> paymentLink, AsyncValue<bool?> paymentResult, AsyncValue<bool?> leaveCheck
 });
 
 
@@ -69,10 +76,12 @@ class _$CheckoutStateCopyWithImpl<$Res>
 
 /// Create a copy of CheckoutState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? paymentUrl = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? paymentLink = null,Object? paymentResult = null,Object? leaveCheck = null,}) {
   return _then(CheckoutState(
-paymentUrl: null == paymentUrl ? _self.paymentUrl : paymentUrl // ignore: cast_nullable_to_non_nullable
-as AsyncValue<String?>,
+paymentLink: null == paymentLink ? _self.paymentLink : paymentLink // ignore: cast_nullable_to_non_nullable
+as AsyncValue<PaymentLinkModel?>,paymentResult: null == paymentResult ? _self.paymentResult : paymentResult // ignore: cast_nullable_to_non_nullable
+as AsyncValue<bool?>,leaveCheck: null == leaveCheck ? _self.leaveCheck : leaveCheck // ignore: cast_nullable_to_non_nullable
+as AsyncValue<bool?>,
   ));
 }
 
@@ -157,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AsyncValue<String?> paymentUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AsyncValue<PaymentLinkModel?> paymentLink,  AsyncValue<bool?> paymentResult,  AsyncValue<bool?> leaveCheck)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CheckoutState() when $default != null:
-return $default(_that.paymentUrl);case _:
+return $default(_that.paymentLink,_that.paymentResult,_that.leaveCheck);case _:
   return orElse();
 
 }
@@ -178,10 +187,10 @@ return $default(_that.paymentUrl);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AsyncValue<String?> paymentUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AsyncValue<PaymentLinkModel?> paymentLink,  AsyncValue<bool?> paymentResult,  AsyncValue<bool?> leaveCheck)  $default,) {final _that = this;
 switch (_that) {
 case _CheckoutState():
-return $default(_that.paymentUrl);case _:
+return $default(_that.paymentLink,_that.paymentResult,_that.leaveCheck);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +207,10 @@ return $default(_that.paymentUrl);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AsyncValue<String?> paymentUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AsyncValue<PaymentLinkModel?> paymentLink,  AsyncValue<bool?> paymentResult,  AsyncValue<bool?> leaveCheck)?  $default,) {final _that = this;
 switch (_that) {
 case _CheckoutState() when $default != null:
-return $default(_that.paymentUrl);case _:
+return $default(_that.paymentLink,_that.paymentResult,_that.leaveCheck);case _:
   return null;
 
 }
@@ -213,11 +222,20 @@ return $default(_that.paymentUrl);case _:
 
 
 class _CheckoutState implements CheckoutState {
-  const _CheckoutState({this.paymentUrl = const AsyncData(null)});
+  const _CheckoutState({this.paymentLink = const AsyncData(null), this.paymentResult = const AsyncData(null), this.leaveCheck = const AsyncData(null)});
   
 
-/// The secure checkout address; idle (`AsyncData(null)`) before opening.
-@override@JsonKey() final  AsyncValue<String?> paymentUrl;
+/// The MyFatoorah checkout (page address and payment id); idle
+/// (`AsyncData(null)`) before opening.
+@override@JsonKey() final  AsyncValue<PaymentLinkModel?> paymentLink;
+/// Whether the payment went through (`true` paid, `false` declined or
+/// cancelled), checked once the web view lands on the result page. Idle
+/// (`AsyncData(null)`) until then.
+@override@JsonKey() final  AsyncValue<bool?> paymentResult;
+/// Whether the payment went through when the user leaves the checkout
+/// before it reached the result page (`true` paid). Idle
+/// (`AsyncData(null)`) until then.
+@override@JsonKey() final  AsyncValue<bool?> leaveCheck;
 
 /// Create a copy of CheckoutState
 /// with the given fields replaced by the non-null parameter values.
@@ -229,18 +247,18 @@ _$CheckoutStateCopyWith<_CheckoutState> get copyWith => __$CheckoutStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CheckoutState&&(identical(other.paymentUrl, paymentUrl) || other.paymentUrl == paymentUrl));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CheckoutState&&(identical(other.paymentLink, paymentLink) || other.paymentLink == paymentLink)&&(identical(other.paymentResult, paymentResult) || other.paymentResult == paymentResult)&&(identical(other.leaveCheck, leaveCheck) || other.leaveCheck == leaveCheck));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,paymentUrl);
+    return Object.hash(runtimeType,paymentLink,paymentResult,leaveCheck);
 }
 
 @override
 String toString() {
-    return 'CheckoutState(paymentUrl: $paymentUrl)';
+    return 'CheckoutState(paymentLink: $paymentLink, paymentResult: $paymentResult, leaveCheck: $leaveCheck)';
 }
 
 
@@ -251,7 +269,7 @@ abstract mixin class _$CheckoutStateCopyWith<$Res> implements $CheckoutStateCopy
   factory _$CheckoutStateCopyWith(_CheckoutState value, $Res Function(_CheckoutState) _then) = __$CheckoutStateCopyWithImpl;
 @override @useResult
 $Res call({
- AsyncValue<String?> paymentUrl
+ AsyncValue<PaymentLinkModel?> paymentLink, AsyncValue<bool?> paymentResult, AsyncValue<bool?> leaveCheck
 });
 
 
@@ -268,10 +286,12 @@ class __$CheckoutStateCopyWithImpl<$Res>
 
 /// Create a copy of CheckoutState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? paymentUrl = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? paymentLink = null,Object? paymentResult = null,Object? leaveCheck = null,}) {
   return _then(_CheckoutState(
-paymentUrl: null == paymentUrl ? _self.paymentUrl : paymentUrl // ignore: cast_nullable_to_non_nullable
-as AsyncValue<String?>,
+paymentLink: null == paymentLink ? _self.paymentLink : paymentLink // ignore: cast_nullable_to_non_nullable
+as AsyncValue<PaymentLinkModel?>,paymentResult: null == paymentResult ? _self.paymentResult : paymentResult // ignore: cast_nullable_to_non_nullable
+as AsyncValue<bool?>,leaveCheck: null == leaveCheck ? _self.leaveCheck : leaveCheck // ignore: cast_nullable_to_non_nullable
+as AsyncValue<bool?>,
   ));
 }
 

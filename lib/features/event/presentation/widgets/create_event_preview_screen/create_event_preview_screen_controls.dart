@@ -8,12 +8,11 @@ import 'package:invit/gen/assets.gen.dart';
 import 'package:invit/src/application/router/app_routes.dart';
 import 'package:invit/src/core/shared_widgets/app_primary_button.dart';
 import 'package:invit/src/core/shared_widgets/app_round_icon_button.dart';
-import 'package:invit/src/core/utils/functions/coming_soon.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 
 /// White sheet over the bottom of the chat: the template switcher (when
-/// there are several templates), the reply tabs, edit and "Looks good".
+/// there are several templates), the reply tabs and "Looks good".
 class CreateEventPreviewScreenControls extends ConsumerWidget {
   const CreateEventPreviewScreenControls({
     super.key,
@@ -26,12 +25,11 @@ class CreateEventPreviewScreenControls extends ConsumerWidget {
 
   static const double _radius = 28;
   static const double _tabsHeight = 40;
-  static const double _buttonHeight = 60;
+  static const double _buttonHeight = 64;
   static const double _gap = 14;
   static const double _top = 16;
   static const double _bottom = 30;
   static const double _switcherHeight = 36;
-  static const double _editIconSize = 22;
   static const EdgeInsets _sidePadding = EdgeInsets.symmetric(horizontal: 20);
   static const List<BoxShadow> _shadow = [
     BoxShadow(
@@ -72,30 +70,18 @@ class CreateEventPreviewScreenControls extends ConsumerWidget {
         children: [
           if (hasSwitcher) const _CreateEventPreviewScreenTemplateSwitcher(),
           const _CreateEventPreviewScreenTabs(),
-          Row(
-            spacing: 10,
-            children: [
-              AppRoundIconButton(
-                icon: Assets.icons.pencilIc,
-                size: _buttonHeight,
-                iconSize: _editIconSize,
-                // TODO(backend): no endpoint to edit a template's message;
-                // the templates come fixed from the server.
-                onTap: showComingSoon,
+          SizedBox(
+            width: double.infinity,
+            child: AppPrimaryButton(
+              label: 'create_preview_looks_good'.tr(),
+              icon: Assets.icons.arrowRightIc,
+              isEnabled: isEnabled,
+              onPressed: () => CreateEventFlowNavigation.next(
+                context,
+                ref,
+                AppRoutes.createEventDetailsScreen,
               ),
-              Expanded(
-                child: AppPrimaryButton(
-                  label: 'create_preview_looks_good'.tr(),
-                  icon: Assets.icons.arrowRightIc,
-                  isEnabled: isEnabled,
-                  onPressed: () => CreateEventFlowNavigation.next(
-                    context,
-                    ref,
-                    AppRoutes.createEventDetailsScreen,
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
         ],
       ),
@@ -124,7 +110,9 @@ class _CreateEventPreviewScreenTabs extends ConsumerWidget {
               color: tab == selected ? AppColors.primary : AppColors.white,
               shape: StadiumBorder(
                 side: BorderSide(
-                  color: tab == selected ? AppColors.primary : AppColors.mistDark,
+                  color: tab == selected
+                      ? AppColors.primary
+                      : AppColors.mistDark,
                   width: _borderWidth,
                 ),
               ),

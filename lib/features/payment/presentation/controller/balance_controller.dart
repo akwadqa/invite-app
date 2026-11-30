@@ -25,6 +25,16 @@ class BalanceController extends _$BalanceController {
 
   @override
   FutureOr<BalanceState> build() {
+    // The home feed is refreshed after a payment, a reminder or a send; a
+    // new balance there means this screen's balance and history changed too.
+    ref.listen(
+      homeControllerProvider.select((home) => home.value?.remainingBalance),
+      (previous, next) {
+        if (previous == null || next == null || previous == next) return;
+        if (!state.hasValue) return;
+        unawaited(_loadFirstPage());
+      },
+    );
     unawaited(_loadFirstPage());
     return BalanceState(
       // Shown until the balance endpoint answers.

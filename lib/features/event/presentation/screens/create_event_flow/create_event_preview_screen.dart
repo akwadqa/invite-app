@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:invit/features/event/domain/model/template%20model/template_model.dart';
 import 'package:invit/features/event/presentation/controller/create_event_flow/create_event_flow_controller.dart';
 import 'package:invit/features/event/presentation/utils/create_event_flow_constants.dart';
+import 'package:invit/features/event/presentation/utils/template_header_type.dart';
 import 'package:invit/features/event/presentation/widgets/create_event_flow/create_event_flow_layout.dart';
 import 'package:invit/features/event/presentation/widgets/create_event_preview_screen/create_event_preview_screen_controls.dart';
 import 'package:invit/features/event/presentation/widgets/create_event_preview_screen/create_event_preview_screen_message.dart';
@@ -145,18 +146,18 @@ class _CreateEventPreviewScreenChat extends ConsumerWidget {
     String? occasionType,
   ) {
     if (template == null) return null;
-    final label = tab.buttonLabel;
-    if (label == null) {
+    final invitationTitle = occasionType == null
+        ? null
+        : 'create_preview_message_title'.tr(namedArgs: {'type': occasionType});
+    final actionType = tab.actionType?.toLowerCase();
+    if (actionType == null) {
+      final hasImage = TemplateHeaderType.allowsImage(template.headerType);
       return CreateEventPreviewChat(
         incoming: CreateEventPreviewMessage(
-          title: occasionType == null
-              ? null
-              : 'create_preview_message_title'.tr(
-                  namedArgs: {'type': occasionType},
-                ),
+          title: invitationTitle,
           message: template.message,
-          imagePath: template.image,
-          imageFile: image,
+          imagePath: hasImage ? template.image : null,
+          imageFile: hasImage ? image : null,
           buttons: (template.buttons ?? const [])
               .map((button) => button.buttonLabel)
               .nonNulls
@@ -168,16 +169,27 @@ class _CreateEventPreviewScreenChat extends ConsumerWidget {
       );
     }
     final button = template.buttons
-        ?.where((button) => button.buttonLabel?.toLowerCase() == label)
+        ?.where(
+          (button) => button.actionType?.trim().toLowerCase() == actionType,
+        )
         .firstOrNull;
     final linked = button?.linkedTemplate;
+    final linkedImage = linked?.image?.trim() ?? '';
+    final hasImage = TemplateHeaderType.allowsImage(linked?.headerType);
     return CreateEventPreviewChat(
       replyLabel: button?.buttonLabel,
-      quotedTitle: template.name,
+      // The guest replies to the invitation, so its first line is quoted;
+      // `name` is the template's internal id, never shown.
+      quotedTitle: invitationTitle ?? template.message,
       incoming: CreateEventPreviewMessage(
-        title: linked?.name,
         message: linked?.message,
-        imagePath: linked?.image,
+        // The reply's own image, else the event image for an image header.
+        imagePath: hasImage && linkedImage.isNotEmpty ? linkedImage : null,
+        imageFile:
+            linkedImage.isEmpty &&
+                TemplateHeaderType.usesEventImage(linked?.headerType)
+            ? image
+            : null,
       ),
     );
   }

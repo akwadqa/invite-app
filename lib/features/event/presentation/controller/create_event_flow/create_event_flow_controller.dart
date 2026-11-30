@@ -199,6 +199,35 @@ class CreateEventFlowController extends _$CreateEventFlowController {
     state = state.copyWith(recentlyAddedGuestIds: []);
   }
 
+  /// Saves the name, number ([phone] as typed, e.g. `+974 5512 8890`) and
+  /// seats changed in the edit sheet. The number must not belong to another
+  /// guest.
+  UpdateGuestResult updateGuest(
+    String id, {
+    required String name,
+    required String phone,
+    required int seats,
+  }) {
+    final trimmedName = name.trim().replaceAll(_whitespace, ' ');
+    if (trimmedName.isEmpty) return UpdateGuestResult.missingName;
+    final (number, issue) = GuestListImport.checkPhone(phone);
+    if (number == null || issue != null) return UpdateGuestResult.invalidPhone;
+    final isTaken = state.guests.any(
+      (guest) => guest.id != id && guest.phone == number,
+    );
+    if (isTaken) return UpdateGuestResult.duplicate;
+
+    state = state.copyWith(
+      guests: [
+        for (final guest in state.guests)
+          guest.id == id
+              ? guest.copyWith(name: trimmedName, phone: number, seats: seats)
+              : guest,
+      ],
+    );
+    return UpdateGuestResult.updated;
+  }
+
   void removeGuest(String id) {
     state = state.copyWith(
       guests: state.guests.where((guest) => guest.id != id).toList(),

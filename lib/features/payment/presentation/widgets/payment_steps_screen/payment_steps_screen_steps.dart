@@ -13,7 +13,9 @@ class PaymentStepsScreenSteps extends StatelessWidget {
     final steps = [
       (
         'checkout_step1_title'.tr(),
-        'checkout_step1_subtitle'.tr(args: [PaymentConstants.providerName]),
+        'checkout_step1_subtitle'.tr(
+          args: [PaymentConstants.providerNameKey.tr()],
+        ),
       ),
       ('checkout_step2_title'.tr(), 'checkout_step2_subtitle'.tr()),
       ('checkout_step3_title'.tr(), 'checkout_step3_subtitle'.tr()),

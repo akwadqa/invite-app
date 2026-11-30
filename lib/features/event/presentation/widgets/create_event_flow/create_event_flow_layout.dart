@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:invit/features/event/presentation/utils/create_event_flow_constants.dart';
 import 'package:invit/src/core/shared_widgets/app_screen_header.dart';
+import 'package:invit/src/core/utils/extenssions/string_extension.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 
@@ -156,9 +157,9 @@ class CreateEventFlowStepChip extends StatelessWidget {
         shape: StadiumBorder(),
       ),
       child: Text(
-        'create_step'.tr(
-          args: ['$step', '${CreateEventFlowConstants.totalSteps}'],
-        ),
+        'create_step'
+            .tr(args: ['$step', '${CreateEventFlowConstants.totalSteps}'])
+            .ltr,
         style: AppTextStyle.outfitMedium13.copyWith(color: AppColors.ink),
       ),
     );

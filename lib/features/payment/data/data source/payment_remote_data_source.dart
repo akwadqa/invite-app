@@ -1,5 +1,6 @@
-import 'package:dio/dio.dart';
 import 'package:invit/features/payment/domain/model/balance/balance_model.dart';
+import 'package:invit/features/payment/domain/model/payment_link/payment_link_model.dart';
+import 'package:invit/features/payment/domain/model/payment_status/payment_status_model.dart';
 import 'package:invit/src/infrastructure/api/endpoint/api_endpoints.dart';
 import 'package:invit/src/infrastructure/api/response/api_response.dart';
 import 'package:invit/src/infrastructure/network/services/network_service.dart';
@@ -10,18 +11,40 @@ class PaymentRemoteDataSource {
 
   PaymentRemoteDataSource(this._networkService);
 
-  Future<ApiResponse<String>> getPaymentLink(String type, String local) async {
+  /// Creates a MyFatoorah checkout for [bundle] (the bundle name), in
+  /// [language] (`ar` / `en`).
+  Future<ApiResponse<PaymentLinkModel>> getPaymentLink(
+    String bundle,
+    String language,
+  ) async {
     try {
-      final data = FormData.fromMap({'bundle': type, 'language': local});
-
       final response = await _networkService.get(
         ApiEndPoints.getPaymentLink,
-        data: data,
+        queryParameters: {'bundle': bundle, 'language': language},
       );
 
       return ApiResponse.fromJson(
         response.data,
-        (json) => (json as Map)['payment_url'],
+        (json) => PaymentLinkModel.fromJson(json as Map<String, dynamic>),
+      );
+    } catch (e) {
+      return ApiResponse.error(message: e.toString());
+    }
+  }
+
+  /// The result of the payment [onlinePayment] (from [getPaymentLink]).
+  Future<ApiResponse<PaymentStatusModel>> getPaymentStatus(
+    String onlinePayment,
+  ) async {
+    try {
+      final response = await _networkService.get(
+        ApiEndPoints.getPaymentStatus,
+        queryParameters: {'online_payment': onlinePayment},
+      );
+
+      return ApiResponse.fromJson(
+        response.data,
+        (json) => PaymentStatusModel.fromJson(json as Map<String, dynamic>),
       );
     } catch (e) {
       return ApiResponse.error(message: e.toString());

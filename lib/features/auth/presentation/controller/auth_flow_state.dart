@@ -5,6 +5,7 @@ import 'package:invit/features/auth/presentation/utils/auth_flow_constants.dart'
 import 'package:invit/features/auth/signIn/domain/model/signin_response_model.dart';
 import 'package:invit/features/auth/signUp/domain/model/signup_response.dart';
 import 'package:invit/features/auth/verification/domain/model/verify_otp_response_model.dart';
+import 'package:invit/src/core/utils/extenssions/string_extension.dart';
 
 part 'auth_flow_state.freezed.dart';
 
@@ -42,7 +43,7 @@ abstract class AuthFlowState with _$AuthFlowState {
     final grouped = phoneNumber.length > group
         ? '${phoneNumber.substring(0, group)} ${phoneNumber.substring(group)}'
         : phoneNumber;
-    return '+${AuthFlowConstants.qatarDialCode} $grouped';
+    return '+${AuthFlowConstants.qatarDialCode} $grouped'.ltr;
   }
 
   bool get isPhoneValid =>

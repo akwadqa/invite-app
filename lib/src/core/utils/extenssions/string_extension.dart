@@ -16,6 +16,16 @@ extension CardNumberFormatter on String {
   }
 }
 
+extension LtrIsolateExtension on String {
+  static const String _ltrIsolateStart = '\u2066';
+  static const String _isolateEnd = '\u2069';
+
+  /// Wraps the text in Unicode LTR isolate marks so numbers, phones and
+  /// ranges like `+974 5512 8890` or `2 / 5` keep their order inside
+  /// Arabic (RTL) text, without changing the surrounding layout.
+  String get ltr => isEmpty ? this : '$_ltrIsolateStart$this$_isolateEnd';
+}
+
 extension TextAlignmentExtension on String {
   /// Determines `TextAlign` based on the language of the string
   TextAlign get textAlignment {

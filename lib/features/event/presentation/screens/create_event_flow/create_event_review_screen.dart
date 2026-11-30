@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:invit/features/event/presentation/controller/create_event_flow/create_event_flow_controller.dart';
 import 'package:invit/features/event/presentation/utils/create_event_flow_constants.dart';
+import 'package:invit/features/event/presentation/utils/create_event_sending_args.dart';
 import 'package:invit/features/event/presentation/utils/whatsapp_limit_error.dart';
 import 'package:invit/features/event/presentation/widgets/create_event_flow/create_event_flow_layout.dart';
 import 'package:invit/features/event/presentation/widgets/create_event_review_screen/create_event_review_screen_balance.dart';
@@ -80,11 +81,21 @@ class CreateEventReviewScreen extends ConsumerWidget {
           }
           final submitted = result.value;
           if (submitted == null) return;
-          AppToast.doneToast(
-            submitted.isSent
-                ? 'create_review_sent'.tr()
-                : 'create_review_saved'.tr(),
-          );
+          if (submitted.isSent) {
+            // Give WhatsApp a few seconds to deliver before opening the event.
+            context.go(
+              AppRoutes.createEventSendingScreen,
+              extra: CreateEventSendingArgs(
+                eventId: submitted.eventId,
+                guests: ref
+                    .read(createEventFlowControllerProvider)
+                    .guests
+                    .length,
+              ),
+            );
+            return;
+          }
+          AppToast.doneToast('create_review_saved'.tr());
           context.go(AppRoutes.eventDetails, extra: submitted.eventId);
         },
       ),

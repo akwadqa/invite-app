@@ -124,7 +124,6 @@ class EditGuestScreenFields extends ConsumerWidget {
                   padding: const EdgeInsetsDirectional.only(start: 4),
                   child: Text(
                     'edit_guest_was'.tr(args: [previous]),
-                    textDirection: TextDirection.ltr,
                     style: AppTextStyle.outfitRegular12_5.copyWith(
                       color: AppColors.inkLabel,
                     ),

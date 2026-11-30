@@ -40,6 +40,9 @@ class EventDetailsScreen extends ConsumerWidget {
   /// button height (64) + its bottom gap (36) + breathing room.
   static const double contentBottomPadding = 64 + 36 + 24;
 
+  /// Past events have no floating button under their content.
+  static const double _pastBottomPadding = 24;
+
   void _back(BuildContext context) {
     if (context.canPop()) {
       context.pop();
@@ -110,7 +113,7 @@ class EventDetailsScreen extends ConsumerWidget {
                         ? EventDetailsScreenPastBody(
                             event: data,
                             occasionId: ocassionId,
-                            bottomPadding: contentBottomPadding,
+                            bottomPadding: _pastBottomPadding,
                           )
                         : _EventDetailsScreenBody(
                             event: data,
@@ -131,28 +134,9 @@ class EventDetailsScreen extends ConsumerWidget {
                 ),
               ],
             ),
-            if (data != null && isPast)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: SafeArea(
-                  top: false,
-                  child: Padding(
-                    padding: _buttonPadding,
-                    child: AppPrimaryButton(
-                      label: 'details_invite_again'.tr(),
-                      icon: Assets.icons.plusIc,
-                      mirrorIconInRtl: false,
-                      onPressed: () => context.push(
-                        AppRoutes.createEventTypeScreen,
-                        extra: data.guestList ?? const <GuestModel>[],
-                      ),
-                    ),
-                  ),
-                ),
-              )
-            else if (data != null && !isDraft)
+            // Past events have no bottom action for now ("Invite the same
+            // guests again" is hidden).
+            if (data != null && !isPast && !isDraft)
               Positioned(
                 left: 0,
                 right: 0,

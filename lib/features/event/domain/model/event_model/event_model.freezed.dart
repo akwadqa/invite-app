@@ -444,7 +444,7 @@ $GuestStatsModelCopyWith<$Res>? get guestStats {
 /// @nodoc
 mixin _$GuestModel {
 
-@JsonKey(name: 'invitee_id') String? get inviteeId;@JsonKey(name: 'full_name') String? get fullName;@JsonKey(name: 'first_name') String? get firstName;@JsonKey(name: 'last_name') String? get lastName;@JsonKey(name: 'whatsapp_number') String? get whatsappNumber;@JsonKey(name: 'party_size') int? get partySize;@JsonKey(name: 'rsvp_status') String? get rsvpStatus;@JsonKey(name: 'replied') int? get replied;
+@JsonKey(name: 'invitee_id') String? get inviteeId;@JsonKey(name: 'full_name') String? get fullName;@JsonKey(name: 'first_name') String? get firstName;@JsonKey(name: 'last_name') String? get lastName;@JsonKey(name: 'whatsapp_number') String? get whatsappNumber;@JsonKey(name: 'party_size') int? get partySize;@JsonKey(name: 'rsvp_status') String? get rsvpStatus;@JsonKey(name: 'replied') int? get replied;@JsonKey(name: 'checkin_count', includeToJson: false) int? get checkinCount;
 /// Create a copy of GuestModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -458,20 +458,20 @@ $GuestModelCopyWith<GuestModel> get copyWith => _$GuestModelCopyWithImpl<GuestMo
 @override
 bool operator ==(Object other) {
   final _this = this as GuestModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GuestModel&&(identical(other.inviteeId, _this.inviteeId) || other.inviteeId == _this.inviteeId)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.whatsappNumber, _this.whatsappNumber) || other.whatsappNumber == _this.whatsappNumber)&&(identical(other.partySize, _this.partySize) || other.partySize == _this.partySize)&&(identical(other.rsvpStatus, _this.rsvpStatus) || other.rsvpStatus == _this.rsvpStatus)&&(identical(other.replied, _this.replied) || other.replied == _this.replied));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GuestModel&&(identical(other.inviteeId, _this.inviteeId) || other.inviteeId == _this.inviteeId)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.whatsappNumber, _this.whatsappNumber) || other.whatsappNumber == _this.whatsappNumber)&&(identical(other.partySize, _this.partySize) || other.partySize == _this.partySize)&&(identical(other.rsvpStatus, _this.rsvpStatus) || other.rsvpStatus == _this.rsvpStatus)&&(identical(other.replied, _this.replied) || other.replied == _this.replied)&&(identical(other.checkinCount, _this.checkinCount) || other.checkinCount == _this.checkinCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as GuestModel;
-  return Object.hash(runtimeType,_this.inviteeId,_this.fullName,_this.firstName,_this.lastName,_this.whatsappNumber,_this.partySize,_this.rsvpStatus,_this.replied);
+  return Object.hash(runtimeType,_this.inviteeId,_this.fullName,_this.firstName,_this.lastName,_this.whatsappNumber,_this.partySize,_this.rsvpStatus,_this.replied,_this.checkinCount);
 }
 
 @override
 String toString() {
   final _this = this as GuestModel;
-  return 'GuestModel(inviteeId: ${_this.inviteeId}, fullName: ${_this.fullName}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, whatsappNumber: ${_this.whatsappNumber}, partySize: ${_this.partySize}, rsvpStatus: ${_this.rsvpStatus}, replied: ${_this.replied})';
+  return 'GuestModel(inviteeId: ${_this.inviteeId}, fullName: ${_this.fullName}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, whatsappNumber: ${_this.whatsappNumber}, partySize: ${_this.partySize}, rsvpStatus: ${_this.rsvpStatus}, replied: ${_this.replied}, checkinCount: ${_this.checkinCount})';
 }
 
 
@@ -482,7 +482,7 @@ abstract mixin class $GuestModelCopyWith<$Res>  {
   factory $GuestModelCopyWith(GuestModel value, $Res Function(GuestModel) _then) = _$GuestModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'invitee_id') String? inviteeId,@JsonKey(name: 'full_name') String? fullName,@JsonKey(name: 'first_name') String? firstName,@JsonKey(name: 'last_name') String? lastName,@JsonKey(name: 'whatsapp_number') String? whatsappNumber,@JsonKey(name: 'party_size') int? partySize,@JsonKey(name: 'rsvp_status') String? rsvpStatus,@JsonKey(name: 'replied') int? replied
+@JsonKey(name: 'invitee_id') String? inviteeId,@JsonKey(name: 'full_name') String? fullName,@JsonKey(name: 'first_name') String? firstName,@JsonKey(name: 'last_name') String? lastName,@JsonKey(name: 'whatsapp_number') String? whatsappNumber,@JsonKey(name: 'party_size') int? partySize,@JsonKey(name: 'rsvp_status') String? rsvpStatus,@JsonKey(name: 'replied') int? replied,@JsonKey(name: 'checkin_count', includeToJson: false) int? checkinCount
 });
 
 
@@ -499,7 +499,7 @@ class _$GuestModelCopyWithImpl<$Res>
 
 /// Create a copy of GuestModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? inviteeId = freezed,Object? fullName = freezed,Object? firstName = freezed,Object? lastName = freezed,Object? whatsappNumber = freezed,Object? partySize = freezed,Object? rsvpStatus = freezed,Object? replied = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? inviteeId = freezed,Object? fullName = freezed,Object? firstName = freezed,Object? lastName = freezed,Object? whatsappNumber = freezed,Object? partySize = freezed,Object? rsvpStatus = freezed,Object? replied = freezed,Object? checkinCount = freezed,}) {
   return _then(GuestModel(
 inviteeId: freezed == inviteeId ? _self.inviteeId : inviteeId // ignore: cast_nullable_to_non_nullable
 as String?,fullName: freezed == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
@@ -509,6 +509,7 @@ as String?,whatsappNumber: freezed == whatsappNumber ? _self.whatsappNumber : wh
 as String?,partySize: freezed == partySize ? _self.partySize : partySize // ignore: cast_nullable_to_non_nullable
 as int?,rsvpStatus: freezed == rsvpStatus ? _self.rsvpStatus : rsvpStatus // ignore: cast_nullable_to_non_nullable
 as String?,replied: freezed == replied ? _self.replied : replied // ignore: cast_nullable_to_non_nullable
+as int?,checkinCount: freezed == checkinCount ? _self.checkinCount : checkinCount // ignore: cast_nullable_to_non_nullable
 as int?,
   ));
 }
@@ -594,10 +595,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'invitee_id')  String? inviteeId, @JsonKey(name: 'full_name')  String? fullName, @JsonKey(name: 'first_name')  String? firstName, @JsonKey(name: 'last_name')  String? lastName, @JsonKey(name: 'whatsapp_number')  String? whatsappNumber, @JsonKey(name: 'party_size')  int? partySize, @JsonKey(name: 'rsvp_status')  String? rsvpStatus, @JsonKey(name: 'replied')  int? replied)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'invitee_id')  String? inviteeId, @JsonKey(name: 'full_name')  String? fullName, @JsonKey(name: 'first_name')  String? firstName, @JsonKey(name: 'last_name')  String? lastName, @JsonKey(name: 'whatsapp_number')  String? whatsappNumber, @JsonKey(name: 'party_size')  int? partySize, @JsonKey(name: 'rsvp_status')  String? rsvpStatus, @JsonKey(name: 'replied')  int? replied, @JsonKey(name: 'checkin_count', includeToJson: false)  int? checkinCount)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GuestModel() when $default != null:
-return $default(_that.inviteeId,_that.fullName,_that.firstName,_that.lastName,_that.whatsappNumber,_that.partySize,_that.rsvpStatus,_that.replied);case _:
+return $default(_that.inviteeId,_that.fullName,_that.firstName,_that.lastName,_that.whatsappNumber,_that.partySize,_that.rsvpStatus,_that.replied,_that.checkinCount);case _:
   return orElse();
 
 }
@@ -615,10 +616,10 @@ return $default(_that.inviteeId,_that.fullName,_that.firstName,_that.lastName,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'invitee_id')  String? inviteeId, @JsonKey(name: 'full_name')  String? fullName, @JsonKey(name: 'first_name')  String? firstName, @JsonKey(name: 'last_name')  String? lastName, @JsonKey(name: 'whatsapp_number')  String? whatsappNumber, @JsonKey(name: 'party_size')  int? partySize, @JsonKey(name: 'rsvp_status')  String? rsvpStatus, @JsonKey(name: 'replied')  int? replied)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'invitee_id')  String? inviteeId, @JsonKey(name: 'full_name')  String? fullName, @JsonKey(name: 'first_name')  String? firstName, @JsonKey(name: 'last_name')  String? lastName, @JsonKey(name: 'whatsapp_number')  String? whatsappNumber, @JsonKey(name: 'party_size')  int? partySize, @JsonKey(name: 'rsvp_status')  String? rsvpStatus, @JsonKey(name: 'replied')  int? replied, @JsonKey(name: 'checkin_count', includeToJson: false)  int? checkinCount)  $default,) {final _that = this;
 switch (_that) {
 case _GuestModel():
-return $default(_that.inviteeId,_that.fullName,_that.firstName,_that.lastName,_that.whatsappNumber,_that.partySize,_that.rsvpStatus,_that.replied);case _:
+return $default(_that.inviteeId,_that.fullName,_that.firstName,_that.lastName,_that.whatsappNumber,_that.partySize,_that.rsvpStatus,_that.replied,_that.checkinCount);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -635,10 +636,10 @@ return $default(_that.inviteeId,_that.fullName,_that.firstName,_that.lastName,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'invitee_id')  String? inviteeId, @JsonKey(name: 'full_name')  String? fullName, @JsonKey(name: 'first_name')  String? firstName, @JsonKey(name: 'last_name')  String? lastName, @JsonKey(name: 'whatsapp_number')  String? whatsappNumber, @JsonKey(name: 'party_size')  int? partySize, @JsonKey(name: 'rsvp_status')  String? rsvpStatus, @JsonKey(name: 'replied')  int? replied)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'invitee_id')  String? inviteeId, @JsonKey(name: 'full_name')  String? fullName, @JsonKey(name: 'first_name')  String? firstName, @JsonKey(name: 'last_name')  String? lastName, @JsonKey(name: 'whatsapp_number')  String? whatsappNumber, @JsonKey(name: 'party_size')  int? partySize, @JsonKey(name: 'rsvp_status')  String? rsvpStatus, @JsonKey(name: 'replied')  int? replied, @JsonKey(name: 'checkin_count', includeToJson: false)  int? checkinCount)?  $default,) {final _that = this;
 switch (_that) {
 case _GuestModel() when $default != null:
-return $default(_that.inviteeId,_that.fullName,_that.firstName,_that.lastName,_that.whatsappNumber,_that.partySize,_that.rsvpStatus,_that.replied);case _:
+return $default(_that.inviteeId,_that.fullName,_that.firstName,_that.lastName,_that.whatsappNumber,_that.partySize,_that.rsvpStatus,_that.replied,_that.checkinCount);case _:
   return null;
 
 }
@@ -650,7 +651,7 @@ return $default(_that.inviteeId,_that.fullName,_that.firstName,_that.lastName,_t
 @JsonSerializable()
 
 class _GuestModel implements GuestModel {
-  const _GuestModel({@JsonKey(name: 'invitee_id') this.inviteeId, @JsonKey(name: 'full_name') this.fullName, @JsonKey(name: 'first_name') this.firstName, @JsonKey(name: 'last_name') this.lastName, @JsonKey(name: 'whatsapp_number') this.whatsappNumber, @JsonKey(name: 'party_size') this.partySize, @JsonKey(name: 'rsvp_status') this.rsvpStatus, @JsonKey(name: 'replied') this.replied});
+  const _GuestModel({@JsonKey(name: 'invitee_id') this.inviteeId, @JsonKey(name: 'full_name') this.fullName, @JsonKey(name: 'first_name') this.firstName, @JsonKey(name: 'last_name') this.lastName, @JsonKey(name: 'whatsapp_number') this.whatsappNumber, @JsonKey(name: 'party_size') this.partySize, @JsonKey(name: 'rsvp_status') this.rsvpStatus, @JsonKey(name: 'replied') this.replied, @JsonKey(name: 'checkin_count', includeToJson: false) this.checkinCount});
   factory _GuestModel.fromJson(Map<String, dynamic> json) => _$GuestModelFromJson(json);
 
 @override@JsonKey(name: 'invitee_id') final  String? inviteeId;
@@ -661,6 +662,7 @@ class _GuestModel implements GuestModel {
 @override@JsonKey(name: 'party_size') final  int? partySize;
 @override@JsonKey(name: 'rsvp_status') final  String? rsvpStatus;
 @override@JsonKey(name: 'replied') final  int? replied;
+@override@JsonKey(name: 'checkin_count', includeToJson: false) final  int? checkinCount;
 
 /// Create a copy of GuestModel
 /// with the given fields replaced by the non-null parameter values.
@@ -675,18 +677,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GuestModel&&(identical(other.inviteeId, inviteeId) || other.inviteeId == inviteeId)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.whatsappNumber, whatsappNumber) || other.whatsappNumber == whatsappNumber)&&(identical(other.partySize, partySize) || other.partySize == partySize)&&(identical(other.rsvpStatus, rsvpStatus) || other.rsvpStatus == rsvpStatus)&&(identical(other.replied, replied) || other.replied == replied));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GuestModel&&(identical(other.inviteeId, inviteeId) || other.inviteeId == inviteeId)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.whatsappNumber, whatsappNumber) || other.whatsappNumber == whatsappNumber)&&(identical(other.partySize, partySize) || other.partySize == partySize)&&(identical(other.rsvpStatus, rsvpStatus) || other.rsvpStatus == rsvpStatus)&&(identical(other.replied, replied) || other.replied == replied)&&(identical(other.checkinCount, checkinCount) || other.checkinCount == checkinCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,inviteeId,fullName,firstName,lastName,whatsappNumber,partySize,rsvpStatus,replied);
+    return Object.hash(runtimeType,inviteeId,fullName,firstName,lastName,whatsappNumber,partySize,rsvpStatus,replied,checkinCount);
 }
 
 @override
 String toString() {
-    return 'GuestModel(inviteeId: $inviteeId, fullName: $fullName, firstName: $firstName, lastName: $lastName, whatsappNumber: $whatsappNumber, partySize: $partySize, rsvpStatus: $rsvpStatus, replied: $replied)';
+    return 'GuestModel(inviteeId: $inviteeId, fullName: $fullName, firstName: $firstName, lastName: $lastName, whatsappNumber: $whatsappNumber, partySize: $partySize, rsvpStatus: $rsvpStatus, replied: $replied, checkinCount: $checkinCount)';
 }
 
 
@@ -697,7 +699,7 @@ abstract mixin class _$GuestModelCopyWith<$Res> implements $GuestModelCopyWith<$
   factory _$GuestModelCopyWith(_GuestModel value, $Res Function(_GuestModel) _then) = __$GuestModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'invitee_id') String? inviteeId,@JsonKey(name: 'full_name') String? fullName,@JsonKey(name: 'first_name') String? firstName,@JsonKey(name: 'last_name') String? lastName,@JsonKey(name: 'whatsapp_number') String? whatsappNumber,@JsonKey(name: 'party_size') int? partySize,@JsonKey(name: 'rsvp_status') String? rsvpStatus,@JsonKey(name: 'replied') int? replied
+@JsonKey(name: 'invitee_id') String? inviteeId,@JsonKey(name: 'full_name') String? fullName,@JsonKey(name: 'first_name') String? firstName,@JsonKey(name: 'last_name') String? lastName,@JsonKey(name: 'whatsapp_number') String? whatsappNumber,@JsonKey(name: 'party_size') int? partySize,@JsonKey(name: 'rsvp_status') String? rsvpStatus,@JsonKey(name: 'replied') int? replied,@JsonKey(name: 'checkin_count', includeToJson: false) int? checkinCount
 });
 
 
@@ -714,7 +716,7 @@ class __$GuestModelCopyWithImpl<$Res>
 
 /// Create a copy of GuestModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? inviteeId = freezed,Object? fullName = freezed,Object? firstName = freezed,Object? lastName = freezed,Object? whatsappNumber = freezed,Object? partySize = freezed,Object? rsvpStatus = freezed,Object? replied = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? inviteeId = freezed,Object? fullName = freezed,Object? firstName = freezed,Object? lastName = freezed,Object? whatsappNumber = freezed,Object? partySize = freezed,Object? rsvpStatus = freezed,Object? replied = freezed,Object? checkinCount = freezed,}) {
   return _then(_GuestModel(
 inviteeId: freezed == inviteeId ? _self.inviteeId : inviteeId // ignore: cast_nullable_to_non_nullable
 as String?,fullName: freezed == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
@@ -724,6 +726,7 @@ as String?,whatsappNumber: freezed == whatsappNumber ? _self.whatsappNumber : wh
 as String?,partySize: freezed == partySize ? _self.partySize : partySize // ignore: cast_nullable_to_non_nullable
 as int?,rsvpStatus: freezed == rsvpStatus ? _self.rsvpStatus : rsvpStatus // ignore: cast_nullable_to_non_nullable
 as String?,replied: freezed == replied ? _self.replied : replied // ignore: cast_nullable_to_non_nullable
+as int?,checkinCount: freezed == checkinCount ? _self.checkinCount : checkinCount // ignore: cast_nullable_to_non_nullable
 as int?,
   ));
 }
