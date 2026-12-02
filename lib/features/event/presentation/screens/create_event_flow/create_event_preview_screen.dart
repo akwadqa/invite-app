@@ -162,9 +162,7 @@ class _CreateEventPreviewScreenChat extends ConsumerWidget {
               .map((button) => button.buttonLabel)
               .nonNulls
               .toList(),
-          // TODO(backend): templates have no footer field; this is the
-          // design's fixed footer line.
-          footer: 'create_preview_kindly_reply'.tr(),
+          footer: template.footer,
         ),
       );
     }

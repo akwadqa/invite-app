@@ -6,6 +6,7 @@ abstract class AppColors {
   static const Color primary = Color(0xFF5E1A22);
   static const Color secondPrimary = Color(0xFF4E5133);
   static const Color primaryOpacity = Color(0xFFD9C2C5);
+  /// Splash background (native and animated).
   static const Color background = Color(0xFFE4D8C7);
   static const Color fieldBackground = Color(0xFFF6F2EC);
   static const Color dividerColor = Color(0xFFEEE8DF);
@@ -120,7 +121,7 @@ abstract class AppColors {
   static const Color buttonBackground = Color(0xFFD8CEC0);
 
   // Redesign palette, named by role.
-  /// Titles, primary buttons, strong text, focused borders, logo guests.
+  /// Titles, strong text and focused borders.
   static const Color ink = Color(0xFF2A1A17);
 
   /// Descriptions and paragraphs.
@@ -135,7 +136,7 @@ abstract class AppColors {
   /// Screen background behind the content.
   static const Color pageBackground = Color(0xFFFFFFFF);
 
-  /// Hero header, splash background, icon circles.
+  /// Hero header, loading card, icon circles.
   static const Color mist = Color(0xFFF4EEE6);
 
   /// Round secondary buttons and disabled badges.

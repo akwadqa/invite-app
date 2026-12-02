@@ -3,13 +3,13 @@
 # the Flutter SplashScreen is seamless.
 # Regenerate after changes with: dart run flutter_native_splash:create
 flutter_native_splash:
-  color: "#DBE3E9"
+  color: "#E4D8C7"
 
   # Android 12+ always draws an icon on the launch screen; a fully transparent
   # image hides it so only the color shows. This file is only read by the
   # generator and is not bundled with the app.
   android_12:
-    color: "#DBE3E9"
+    color: "#E4D8C7"
     image: assets/native_splash/android12_transparent.png
 
   android: true

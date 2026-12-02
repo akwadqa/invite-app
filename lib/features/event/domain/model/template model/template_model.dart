@@ -12,6 +12,7 @@ abstract class TemplateModel with _$TemplateModel {
     @JsonKey(name: 'occasion_type') String? occasionType,
     @JsonKey(name: 'header_type') String? headerType,
     String? message,
+    String? footer,
     String? image,
     List<TemplateButton>? buttons,
   }) = _TemplateModel;

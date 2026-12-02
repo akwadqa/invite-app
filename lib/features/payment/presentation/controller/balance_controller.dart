@@ -44,8 +44,8 @@ class BalanceController extends _$BalanceController {
           ?.remainingBalance
           ?.toInt(),
       // TODO(backend): the number of guests that still need a reminder across
-      // the user's events has no endpoint; this is a stand-in.
-      guestsToRemind: 55,
+      // the user's events has no endpoint. Until it exists the "not enough"
+      // warning stays hidden (0) instead of showing a made-up number.
     );
   }
 

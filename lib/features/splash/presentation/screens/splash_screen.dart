@@ -83,7 +83,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: AppColors.mist,
+        backgroundColor: AppColors.background,
         // Brand artwork: English and left-to-right in every language.
         body: Directionality(
           textDirection: TextDirection.ltr,

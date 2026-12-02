@@ -87,7 +87,7 @@ class _ScatteredPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.translate((size.width - _designWidth) / 2, 0);
-    final guest = Paint()..color = AppColors.ink.withValues(alpha: 0.8);
+    final guest = Paint()..color = AppColors.primary.withValues(alpha: 0.8);
     for (final center in _large) {
       canvas.drawCircle(center, 9, guest);
     }

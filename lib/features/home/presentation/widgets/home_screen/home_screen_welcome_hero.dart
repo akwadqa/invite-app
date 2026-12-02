@@ -112,7 +112,7 @@ class _HomeScreenWelcomeRingsPainter extends CustomPainter {
       );
     }
 
-    final muted = AppColors.ink.withValues(alpha: _mutedDotOpacity);
+    final muted = AppColors.primary.withValues(alpha: _mutedDotOpacity);
     final dots = <(double, double, double, Color)>[
       (91, 187, 7, AppColors.accentSecondary),
       (325, 214, 5, AppColors.accent),

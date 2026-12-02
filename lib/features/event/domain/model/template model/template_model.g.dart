@@ -13,6 +13,7 @@ _TemplateModel _$TemplateModelFromJson(Map<String, dynamic> json) =>
       occasionType: json['occasion_type'] as String?,
       headerType: json['header_type'] as String?,
       message: json['message'] as String?,
+      footer: json['footer'] as String?,
       image: json['image'] as String?,
       buttons: (json['buttons'] as List<dynamic>?)
           ?.map((e) => TemplateButton.fromJson(e as Map<String, dynamic>))
@@ -26,6 +27,7 @@ Map<String, dynamic> _$TemplateModelToJson(_TemplateModel instance) =>
       'occasion_type': instance.occasionType,
       'header_type': instance.headerType,
       'message': instance.message,
+      'footer': instance.footer,
       'image': instance.image,
       'buttons': instance.buttons,
     };

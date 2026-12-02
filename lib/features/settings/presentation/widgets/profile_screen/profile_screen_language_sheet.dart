@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:invit/features/home/presentation/controller/home_controller.dart';
 import 'package:invit/gen/assets.gen.dart';
 import 'package:invit/src/core/localization/current_language.dart';
 import 'package:invit/src/core/shared_widgets/app_round_icon_button.dart';
@@ -50,16 +51,19 @@ class ProfileScreenLanguageSheet extends ConsumerWidget {
     );
   }
 
-  void _select(
+  Future<void> _select(
     BuildContext context,
     WidgetRef ref,
     ProfileScreenLanguage language,
-  ) {
-    if (language != ProfileScreenLanguage.of(context.locale)) {
-      ref
-          .read(currentLanguageProvider.notifier)
-          .changeLanguage(context, language.code);
-    }
+  ) async {
+    if (language == ProfileScreenLanguage.of(context.locale)) return;
+    // keepAlive notifiers: read before the await.
+    final homeController = ref.read(homeControllerProvider.notifier);
+    await ref
+        .read(currentLanguageProvider.notifier)
+        .changeLanguage(context, language.code);
+    // The home feed is translated by the server: reload it in the new language.
+    await homeController.refresh();
   }
 
   @override

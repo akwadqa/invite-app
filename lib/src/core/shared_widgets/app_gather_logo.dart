@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:invit/src/core/utils/animation/keyframe_track.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 
-/// The animated invite logo: seven guests gather one by one around the host
+/// The animated invite logo: seven guests (primary dots) gather one by one around the host
 /// (accent dot), then the core pops in the middle. Drawn in the SVG's 100×100
 /// viewBox and scaled to [size]. Used by the splash and the loading dialog.
 ///
@@ -176,7 +176,7 @@ class _AppGatherLogoPainter extends CustomPainter {
         paint,
         center: Offset(guest.cx + guest.dx * k, guest.cy + guest.dy * k),
         radius: _guestRadius * (t == null ? 1.0 : tracks.scale.transform(t)),
-        color: AppColors.ink,
+        color: AppColors.primary,
         opacity: t == null ? 1.0 : tracks.opacity.transform(t),
       );
     }

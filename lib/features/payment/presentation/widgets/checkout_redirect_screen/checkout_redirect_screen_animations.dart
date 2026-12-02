@@ -222,7 +222,7 @@ class _GatherPainter extends CustomPainter {
         scale = _track(_scale, local, _curve);
         opacity = _track(_opacity, local, _curve);
       }
-      paint.color = AppColors.ink.withValues(alpha: opacity.clamp(0.0, 1.0));
+      paint.color = AppColors.primary.withValues(alpha: opacity.clamp(0.0, 1.0));
       canvas.drawCircle(
         _center + (_guests[i] - _center) * scale,
         _guestRadius * scale,

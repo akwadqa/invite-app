@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TemplateModel {
 
- String? get name;@JsonKey(name: 'template_name') String? get templateName;@JsonKey(name: 'occasion_type') String? get occasionType;@JsonKey(name: 'header_type') String? get headerType; String? get message; String? get image; List<TemplateButton>? get buttons;
+ String? get name;@JsonKey(name: 'template_name') String? get templateName;@JsonKey(name: 'occasion_type') String? get occasionType;@JsonKey(name: 'header_type') String? get headerType; String? get message; String? get footer; String? get image; List<TemplateButton>? get buttons;
 /// Create a copy of TemplateModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $TemplateModelCopyWith<TemplateModel> get copyWith => _$TemplateModelCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as TemplateModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TemplateModel&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.templateName, _this.templateName) || other.templateName == _this.templateName)&&(identical(other.occasionType, _this.occasionType) || other.occasionType == _this.occasionType)&&(identical(other.headerType, _this.headerType) || other.headerType == _this.headerType)&&(identical(other.message, _this.message) || other.message == _this.message)&&(identical(other.image, _this.image) || other.image == _this.image)&&const DeepCollectionEquality().equals(other.buttons, _this.buttons));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TemplateModel&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.templateName, _this.templateName) || other.templateName == _this.templateName)&&(identical(other.occasionType, _this.occasionType) || other.occasionType == _this.occasionType)&&(identical(other.headerType, _this.headerType) || other.headerType == _this.headerType)&&(identical(other.message, _this.message) || other.message == _this.message)&&(identical(other.footer, _this.footer) || other.footer == _this.footer)&&(identical(other.image, _this.image) || other.image == _this.image)&&const DeepCollectionEquality().equals(other.buttons, _this.buttons));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as TemplateModel;
-  return Object.hash(runtimeType,_this.name,_this.templateName,_this.occasionType,_this.headerType,_this.message,_this.image,const DeepCollectionEquality().hash(_this.buttons));
+  return Object.hash(runtimeType,_this.name,_this.templateName,_this.occasionType,_this.headerType,_this.message,_this.footer,_this.image,const DeepCollectionEquality().hash(_this.buttons));
 }
 
 @override
 String toString() {
   final _this = this as TemplateModel;
-  return 'TemplateModel(name: ${_this.name}, templateName: ${_this.templateName}, occasionType: ${_this.occasionType}, headerType: ${_this.headerType}, message: ${_this.message}, image: ${_this.image}, buttons: ${_this.buttons})';
+  return 'TemplateModel(name: ${_this.name}, templateName: ${_this.templateName}, occasionType: ${_this.occasionType}, headerType: ${_this.headerType}, message: ${_this.message}, footer: ${_this.footer}, image: ${_this.image}, buttons: ${_this.buttons})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $TemplateModelCopyWith<$Res>  {
   factory $TemplateModelCopyWith(TemplateModel value, $Res Function(TemplateModel) _then) = _$TemplateModelCopyWithImpl;
 @useResult
 $Res call({
- String? name,@JsonKey(name: 'template_name') String? templateName,@JsonKey(name: 'occasion_type') String? occasionType,@JsonKey(name: 'header_type') String? headerType, String? message, String? image, List<TemplateButton>? buttons
+ String? name,@JsonKey(name: 'template_name') String? templateName,@JsonKey(name: 'occasion_type') String? occasionType,@JsonKey(name: 'header_type') String? headerType, String? message, String? footer, String? image, List<TemplateButton>? buttons
 });
 
 
@@ -71,13 +71,14 @@ class _$TemplateModelCopyWithImpl<$Res>
 
 /// Create a copy of TemplateModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? templateName = freezed,Object? occasionType = freezed,Object? headerType = freezed,Object? message = freezed,Object? image = freezed,Object? buttons = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? templateName = freezed,Object? occasionType = freezed,Object? headerType = freezed,Object? message = freezed,Object? footer = freezed,Object? image = freezed,Object? buttons = freezed,}) {
   return _then(TemplateModel(
 name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,templateName: freezed == templateName ? _self.templateName : templateName // ignore: cast_nullable_to_non_nullable
 as String?,occasionType: freezed == occasionType ? _self.occasionType : occasionType // ignore: cast_nullable_to_non_nullable
 as String?,headerType: freezed == headerType ? _self.headerType : headerType // ignore: cast_nullable_to_non_nullable
 as String?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String?,footer: freezed == footer ? _self.footer : footer // ignore: cast_nullable_to_non_nullable
 as String?,image: freezed == image ? _self.image : image // ignore: cast_nullable_to_non_nullable
 as String?,buttons: freezed == buttons ? _self.buttons : buttons // ignore: cast_nullable_to_non_nullable
 as List<TemplateButton>?,
@@ -165,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? name, @JsonKey(name: 'template_name')  String? templateName, @JsonKey(name: 'occasion_type')  String? occasionType, @JsonKey(name: 'header_type')  String? headerType,  String? message,  String? image,  List<TemplateButton>? buttons)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? name, @JsonKey(name: 'template_name')  String? templateName, @JsonKey(name: 'occasion_type')  String? occasionType, @JsonKey(name: 'header_type')  String? headerType,  String? message,  String? footer,  String? image,  List<TemplateButton>? buttons)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TemplateModel() when $default != null:
-return $default(_that.name,_that.templateName,_that.occasionType,_that.headerType,_that.message,_that.image,_that.buttons);case _:
+return $default(_that.name,_that.templateName,_that.occasionType,_that.headerType,_that.message,_that.footer,_that.image,_that.buttons);case _:
   return orElse();
 
 }
@@ -186,10 +187,10 @@ return $default(_that.name,_that.templateName,_that.occasionType,_that.headerTyp
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? name, @JsonKey(name: 'template_name')  String? templateName, @JsonKey(name: 'occasion_type')  String? occasionType, @JsonKey(name: 'header_type')  String? headerType,  String? message,  String? image,  List<TemplateButton>? buttons)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? name, @JsonKey(name: 'template_name')  String? templateName, @JsonKey(name: 'occasion_type')  String? occasionType, @JsonKey(name: 'header_type')  String? headerType,  String? message,  String? footer,  String? image,  List<TemplateButton>? buttons)  $default,) {final _that = this;
 switch (_that) {
 case _TemplateModel():
-return $default(_that.name,_that.templateName,_that.occasionType,_that.headerType,_that.message,_that.image,_that.buttons);case _:
+return $default(_that.name,_that.templateName,_that.occasionType,_that.headerType,_that.message,_that.footer,_that.image,_that.buttons);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +207,10 @@ return $default(_that.name,_that.templateName,_that.occasionType,_that.headerTyp
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? name, @JsonKey(name: 'template_name')  String? templateName, @JsonKey(name: 'occasion_type')  String? occasionType, @JsonKey(name: 'header_type')  String? headerType,  String? message,  String? image,  List<TemplateButton>? buttons)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? name, @JsonKey(name: 'template_name')  String? templateName, @JsonKey(name: 'occasion_type')  String? occasionType, @JsonKey(name: 'header_type')  String? headerType,  String? message,  String? footer,  String? image,  List<TemplateButton>? buttons)?  $default,) {final _that = this;
 switch (_that) {
 case _TemplateModel() when $default != null:
-return $default(_that.name,_that.templateName,_that.occasionType,_that.headerType,_that.message,_that.image,_that.buttons);case _:
+return $default(_that.name,_that.templateName,_that.occasionType,_that.headerType,_that.message,_that.footer,_that.image,_that.buttons);case _:
   return null;
 
 }
@@ -221,7 +222,7 @@ return $default(_that.name,_that.templateName,_that.occasionType,_that.headerTyp
 @JsonSerializable()
 
 class _TemplateModel implements TemplateModel {
-  const _TemplateModel({this.name, @JsonKey(name: 'template_name') this.templateName, @JsonKey(name: 'occasion_type') this.occasionType, @JsonKey(name: 'header_type') this.headerType, this.message, this.image,  List<TemplateButton>? buttons}): _buttons = buttons;
+  const _TemplateModel({this.name, @JsonKey(name: 'template_name') this.templateName, @JsonKey(name: 'occasion_type') this.occasionType, @JsonKey(name: 'header_type') this.headerType, this.message, this.footer, this.image,  List<TemplateButton>? buttons}): _buttons = buttons;
   factory _TemplateModel.fromJson(Map<String, dynamic> json) => _$TemplateModelFromJson(json);
 
 @override final  String? name;
@@ -229,6 +230,7 @@ class _TemplateModel implements TemplateModel {
 @override@JsonKey(name: 'occasion_type') final  String? occasionType;
 @override@JsonKey(name: 'header_type') final  String? headerType;
 @override final  String? message;
+@override final  String? footer;
 @override final  String? image;
  final  List<TemplateButton>? _buttons;
 @override List<TemplateButton>? get buttons {
@@ -253,18 +255,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TemplateModel&&(identical(other.name, name) || other.name == name)&&(identical(other.templateName, templateName) || other.templateName == templateName)&&(identical(other.occasionType, occasionType) || other.occasionType == occasionType)&&(identical(other.headerType, headerType) || other.headerType == headerType)&&(identical(other.message, message) || other.message == message)&&(identical(other.image, image) || other.image == image)&&const DeepCollectionEquality().equals(other.buttons, _buttons));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TemplateModel&&(identical(other.name, name) || other.name == name)&&(identical(other.templateName, templateName) || other.templateName == templateName)&&(identical(other.occasionType, occasionType) || other.occasionType == occasionType)&&(identical(other.headerType, headerType) || other.headerType == headerType)&&(identical(other.message, message) || other.message == message)&&(identical(other.footer, footer) || other.footer == footer)&&(identical(other.image, image) || other.image == image)&&const DeepCollectionEquality().equals(other.buttons, _buttons));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,name,templateName,occasionType,headerType,message,image,const DeepCollectionEquality().hash(_buttons));
+    return Object.hash(runtimeType,name,templateName,occasionType,headerType,message,footer,image,const DeepCollectionEquality().hash(_buttons));
 }
 
 @override
 String toString() {
-    return 'TemplateModel(name: $name, templateName: $templateName, occasionType: $occasionType, headerType: $headerType, message: $message, image: $image, buttons: $buttons)';
+    return 'TemplateModel(name: $name, templateName: $templateName, occasionType: $occasionType, headerType: $headerType, message: $message, footer: $footer, image: $image, buttons: $buttons)';
 }
 
 
@@ -275,7 +277,7 @@ abstract mixin class _$TemplateModelCopyWith<$Res> implements $TemplateModelCopy
   factory _$TemplateModelCopyWith(_TemplateModel value, $Res Function(_TemplateModel) _then) = __$TemplateModelCopyWithImpl;
 @override @useResult
 $Res call({
- String? name,@JsonKey(name: 'template_name') String? templateName,@JsonKey(name: 'occasion_type') String? occasionType,@JsonKey(name: 'header_type') String? headerType, String? message, String? image, List<TemplateButton>? buttons
+ String? name,@JsonKey(name: 'template_name') String? templateName,@JsonKey(name: 'occasion_type') String? occasionType,@JsonKey(name: 'header_type') String? headerType, String? message, String? footer, String? image, List<TemplateButton>? buttons
 });
 
 
@@ -292,13 +294,14 @@ class __$TemplateModelCopyWithImpl<$Res>
 
 /// Create a copy of TemplateModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = freezed,Object? templateName = freezed,Object? occasionType = freezed,Object? headerType = freezed,Object? message = freezed,Object? image = freezed,Object? buttons = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = freezed,Object? templateName = freezed,Object? occasionType = freezed,Object? headerType = freezed,Object? message = freezed,Object? footer = freezed,Object? image = freezed,Object? buttons = freezed,}) {
   return _then(_TemplateModel(
 name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,templateName: freezed == templateName ? _self.templateName : templateName // ignore: cast_nullable_to_non_nullable
 as String?,occasionType: freezed == occasionType ? _self.occasionType : occasionType // ignore: cast_nullable_to_non_nullable
 as String?,headerType: freezed == headerType ? _self.headerType : headerType // ignore: cast_nullable_to_non_nullable
 as String?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String?,footer: freezed == footer ? _self.footer : footer // ignore: cast_nullable_to_non_nullable
 as String?,image: freezed == image ? _self.image : image // ignore: cast_nullable_to_non_nullable
 as String?,buttons: freezed == buttons ? _self._buttons : buttons // ignore: cast_nullable_to_non_nullable
 as List<TemplateButton>?,
