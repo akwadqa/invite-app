@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:invit/features/event/presentation/controller/create_event_flow/create_event_flow_controller.dart';
+import 'package:invit/features/event/presentation/utils/map_pin_icon.dart';
 import 'package:invit/gen/assets.gen.dart';
 import 'package:invit/src/application/router/app_routes.dart';
 import 'package:invit/src/core/utils/functions/helper_methods.dart';
@@ -15,8 +16,6 @@ class CreateEventDetailsScreenLocationCard extends ConsumerWidget {
 
   static const double _radius = 18;
   static const double _mapHeight = 104;
-  static const double _markerWidth = 34;
-  static const double _markerHeight = 42;
   static const double _borderWidth = 1.5;
   static const double _markerTop = 22;
   static const double _badgeSize = 28;
@@ -63,10 +62,7 @@ class CreateEventDetailsScreenLocationCard extends ConsumerWidget {
                         alignment: Alignment.topCenter,
                         child: Padding(
                           padding: const EdgeInsets.only(top: _markerTop),
-                          child: Assets.icons.mapMarkerIc.svg(
-                            width: _markerWidth,
-                            height: _markerHeight,
-                          ),
+                          child: const MapPinIconView(),
                         ),
                       ),
                   ],

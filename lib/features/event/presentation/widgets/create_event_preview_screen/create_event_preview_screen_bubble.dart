@@ -152,18 +152,18 @@ class _CreateEventPreviewScreenMessageText extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (title.isNotEmpty) ...[
-            SizedBox(
-              width: double.infinity,
-              child: Text(
-                title,
-                textDirection: title.textDirection,
-                style: AppTextStyle.outfitSemiBold15.copyWith(
-                  color: AppColors.whatsappText,
-                  height: _lineHeight,
-                ),
-              ),
-            ),
-            const SizedBox(height: _titleGap),
+            // SizedBox(
+            //   width: double.infinity,
+            //   child: Text(
+            //     title,
+            //     textDirection: title.textDirection,
+            //     style: AppTextStyle.outfitSemiBold15.copyWith(
+            //       color: AppColors.whatsappText,
+            //       height: _lineHeight,
+            //     ),
+            //   ),
+            // ),
+            // const SizedBox(height: _titleGap),
           ],
           SizedBox(
             width: double.infinity,

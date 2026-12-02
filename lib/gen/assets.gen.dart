@@ -194,10 +194,6 @@ class $AssetsIconsGen {
   SvgGenImage get logoutWithCornerIc =>
       const SvgGenImage('assets/icons/logout_with_corner_ic.svg');
 
-  /// File path: assets/icons/map_marker_ic.svg
-  SvgGenImage get mapMarkerIc =>
-      const SvgGenImage('assets/icons/map_marker_ic.svg');
-
   /// File path: assets/icons/map_pin_ic.svg
   SvgGenImage get mapPinIc => const SvgGenImage('assets/icons/map_pin_ic.svg');
 
@@ -407,7 +403,6 @@ class $AssetsIconsGen {
     lockIc,
     logoutIc,
     logoutWithCornerIc,
-    mapMarkerIc,
     mapPinIc,
     mapPreviewBg,
     messagesIc,

@@ -1,11 +1,11 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 
-/// The app's map pin (black with the accent dot, as in the event details
-/// location card), drawn once as a map marker icon.
+/// The app's map pin (primary color with the accent dot), drawn once as a
+/// map marker icon, or as a widget through [MapPinIconView].
 abstract class MapPinIcon {
   static const double width = 34;
   static const double height = 42;
@@ -16,13 +16,8 @@ abstract class MapPinIcon {
   static const Offset _dotCenter = Offset(12, 11);
   static const double _dotRadius = 4;
 
-  static Future<BitmapDescriptor> create({required double pixelRatio}) async {
-    final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder)
-      ..scale(
-        pixelRatio * width / _gridWidth,
-        pixelRatio * height / _gridHeight,
-      );
+  /// Draws the pin on its 24×30 grid.
+  static void _paintPin(Canvas canvas) {
     final paint = Paint()..isAntiAlias = true;
 
     paint.color = AppColors.primary;
@@ -41,6 +36,16 @@ abstract class MapPinIcon {
     );
     paint.color = AppColors.accent;
     canvas.drawCircle(_dotCenter, _dotRadius, paint);
+  }
+
+  static Future<BitmapDescriptor> create({required double pixelRatio}) async {
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder)
+      ..scale(
+        pixelRatio * width / _gridWidth,
+        pixelRatio * height / _gridHeight,
+      );
+    _paintPin(canvas);
 
     final image = await recorder.endRecording().toImage(
       (width * pixelRatio).round(),
@@ -54,4 +59,31 @@ abstract class MapPinIcon {
       height: height,
     );
   }
+}
+
+/// The same pin as [MapPinIcon], as a widget.
+class MapPinIconView extends StatelessWidget {
+  const MapPinIconView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: const Size(MapPinIcon.width, MapPinIcon.height),
+      painter: _MapPinPainter(),
+    );
+  }
+}
+
+class _MapPinPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(
+      size.width / MapPinIcon._gridWidth,
+      size.height / MapPinIcon._gridHeight,
+    );
+    MapPinIcon._paintPin(canvas);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

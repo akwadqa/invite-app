@@ -91,15 +91,10 @@ class _EventDetailsScreenReplyBarState extends State<EventDetailsScreenReplyBar>
     super.dispose();
   }
 
-  /// Bar color and the color of the percentage written on it.
-  (Color, Color) get _colors => switch (widget.status) {
-    GuestReplyStatus.noReply => (widget.status.dot, AppColors.ink),
-    _ => (widget.status.dot, AppColors.white),
-  };
-
   @override
   Widget build(BuildContext context) {
-    final (barColor, textColor) = _colors;
+    final barColor = widget.status.dot;
+    const textColor = AppColors.white;
     final barHeight = widget.trackHeight * widget.fill.clamp(0.0, 1.0);
 
     return GestureDetector(
@@ -149,18 +144,18 @@ class _EventDetailsScreenReplyBarState extends State<EventDetailsScreenReplyBar>
             ),
           ),
           SizedBox(height: widget.labelGap),
-          // "Not delivered" is wider than the column; it overflows centered
-          // instead of being cut, as in the design.
+          // Room for two lines so a long label wraps instead of being cut on
+          // narrow phones; a short label stays centered in the same space.
           SizedBox(
             width: double.infinity,
-            height: EventDetailsScreenReplyBar._labelHeight,
-            child: OverflowBox(
-              minWidth: 0,
-              maxWidth: double.infinity,
+            height: EventDetailsScreenReplyBar._labelHeight * 2,
+            child: Align(
+              alignment: Alignment.topCenter,
               child: Text(
                 widget.status.titleKey.tr(),
-                maxLines: 1,
-                softWrap: false,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
                 style: AppTextStyle.outfitMedium14.copyWith(
                   color: AppColors.ink,
                   height: EventDetailsScreenReplyBar._lineHeight,
@@ -168,13 +163,18 @@ class _EventDetailsScreenReplyBarState extends State<EventDetailsScreenReplyBar>
               ),
             ),
           ),
-          Text(
-            'details_guests_count'.tr(args: ['${widget.count}']),
-            maxLines: 1,
-            softWrap: false,
-            style: AppTextStyle.outfitRegular12_5.copyWith(
-              color: AppColors.inkLabel,
-              height: EventDetailsScreenReplyBar._lineHeight,
+          SizedBox(
+            width: double.infinity,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                'details_guests_count'.tr(args: ['${widget.count}']),
+                maxLines: 1,
+                style: AppTextStyle.outfitRegular12_5.copyWith(
+                  color: AppColors.inkLabel,
+                  height: EventDetailsScreenReplyBar._lineHeight,
+                ),
+              ),
             ),
           ),
         ],
