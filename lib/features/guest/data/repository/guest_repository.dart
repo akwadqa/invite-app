@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:invit/features/event/domain/model/event_model/event_model.dart';
+import 'package:invit/features/event_details/domain/exceptions/not_enough_messages_exception.dart';
 import 'package:invit/features/guest/data/datasource/guest_remote_data_source.dart';
 import 'package:invit/features/guest/domain/model/add_guest_response/add_guest_response.dart';
 import 'package:invit/features/guest/domain/model/delete_guest_response/delete_guest_response.dart';
@@ -48,13 +49,17 @@ class GuestRepository {
     throw AppException(response.message);
   }
 
+  /// Throws [NotEnoughMessagesException] when [send] needs more messages
+  /// than the balance holds.
   Future<ApiResponse<UpdateGuestListResponse>> updateGuestList({
     required String occasionId,
     required List<GuestModel> guests,
+    bool send = false,
   }) async {
     final response = await _remoteDataSource.updateGuestList(
       occasionId: occasionId,
       guests: guests,
+      send: send,
     );
 
     if (response.status == 200) {

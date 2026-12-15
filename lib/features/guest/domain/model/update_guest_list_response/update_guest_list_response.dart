@@ -10,7 +10,15 @@ abstract class UpdateGuestListResponse with _$UpdateGuestListResponse {
     @JsonKey(name: 'added_count') required int addedCount,
     @JsonKey(name: 'skipped_count') required int skippedCount,
     @JsonKey(name: 'added_invitees')
-    required List<AddedInviteeModel> addedInvitees,
+    @Default(<AddedInviteeModel>[])
+    List<AddedInviteeModel> addedInvitees,
+
+    /// Messages charged by this update: one per new guest invited when the
+    /// list of a confirmed event is updated with `send`.
+    @JsonKey(name: 'messages_used') @Default(0) int messagesUsed,
+
+    /// The balance left after this update.
+    @JsonKey(name: 'messages_left') int? messagesLeft,
   }) = _UpdateGuestListResponse;
 
   factory UpdateGuestListResponse.fromJson(Map<String, dynamic> json) =>

@@ -40,11 +40,16 @@ class SelectedContact extends Equatable {
   final String id;
   final String? code;
 
+  /// An existing guest of a confirmed event: already invited, so it stays in
+  /// the list (it keeps its reply and QR code) and only its seats change.
+  final bool isInvited;
+
   const SelectedContact({
     required this.contact,
     this.count = 0,
     this.code,
     required this.id,
+    this.isInvited = false,
   });
 
   SelectedContact copyWith({
@@ -52,15 +57,17 @@ class SelectedContact extends Equatable {
     int? count,
     String? id,
     String? code,
+    bool? isInvited,
   }) {
     return SelectedContact(
       contact: contact ?? this.contact,
       count: count ?? this.count,
       id: id ?? this.id,
       code: code ?? this.code,
+      isInvited: isInvited ?? this.isInvited,
     );
   }
 
   @override
-  List<Object?> get props => [id, contact, code, count];
+  List<Object?> get props => [id, contact, code, count, isInvited];
 }

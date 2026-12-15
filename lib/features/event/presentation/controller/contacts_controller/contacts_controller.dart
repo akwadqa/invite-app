@@ -2,9 +2,11 @@ import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:invit/features/event/domain/model/event_model/event_model.dart';
 import 'package:invit/features/event/presentation/controller/contacts_controller/contacts_state.dart';
 import 'package:invit/features/event/presentation/controller/update_event/update_event_controller.dart';
+import 'package:invit/features/event/presentation/utils/event_status.dart';
 import 'package:invit/features/event_details/presentation/controller/event_details_controller.dart';
 import 'package:invit/features/guest/data/repository/guest_repository.dart';
 import 'package:invit/features/guest/domain/model/update_guest_list_response/update_guest_list_response.dart';
+import 'package:invit/features/home/presentation/controller/home_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
@@ -16,15 +18,23 @@ class ContactsController extends _$ContactsController {
   FutureOr<ContactsState> build(String? occasionId) {
     if (occasionId != null) {
       state = AsyncData(ContactsState.init());
-      final list = ref
+      final event = ref
           .watch(eventDetailsControllerProvider(ocassionId: occasionId))
-          .value
-          ?.guestList!
-          .where((guest) => guest.rsvpStatus == 'Not Sent')
+          .value;
+      final isConfirmed = event?.isConfirmed ?? false;
+      // A confirmed event sends its whole list back so the invited guests are
+      // kept; a draft only edits the guests who were never sent.
+      final list = event?.guestList
+          ?.where(
+            (guest) => isConfirmed || guest.rsvpStatus == notSentRsvpStatus,
+          )
           .toList();
 
       if (list != null && list.isNotEmpty) {
-        final selected = convertGuestModelsToSelectedContacts(list);
+        final selected = convertGuestModelsToSelectedContacts(
+          list,
+          isInvited: isConfirmed,
+        );
 
         return ContactsState.init().copyWith(selectedContacts: selected);
       } else {
@@ -159,48 +169,57 @@ class ContactsController extends _$ContactsController {
     );
   }
 
+  /// Guests already invited to a confirmed event: they are never unselected.
+  List<SelectedContact> get _invitedContacts =>
+      state.value?.selectedContacts.where((c) => c.isInvited).toList() ??
+      const [];
+
   void unselectAll() {
     final currentState = state.value!;
-    state = AsyncData(currentState.copyWith(selectedContacts: []));
+    state = AsyncData(
+      currentState.copyWith(selectedContacts: _invitedContacts),
+    );
   }
 
   void selectAll() {
     final currentState = state.value!;
-    List<SelectedContact> selectedList = currentState.selectedContacts!;
     final contacts = currentState.contacts;
 
-    selectedList = contacts.map((contact) {
-      final code =
-          contact.phones.first.number.startsWith('+') ||
-              contact.phones.first.number.replaceAll(' ', '').length > 11
-          ? contact.phones.first.number.replaceAll(' ', '').substring(1, 4)
-          : '974';
+    final selectedList = [
+      ..._invitedContacts,
+      ...contacts.map((contact) {
+        final code =
+            contact.phones.first.number.startsWith('+') ||
+                contact.phones.first.number.replaceAll(' ', '').length > 11
+            ? contact.phones.first.number.replaceAll(' ', '').substring(1, 4)
+            : '974';
 
-      final number =
-          contact.phones.first.number.startsWith('+') ||
-              contact.phones.first.number.replaceAll(' ', '').length > 11
-          ? contact.phones.first.number.replaceAll(' ', '').substring(4)
-          : contact.phones.first.number.startsWith('0')
-          ? contact.phones.first.number.replaceAll(' ', '').substring(1)
-          : contact.phones.first.number;
+        final number =
+            contact.phones.first.number.startsWith('+') ||
+                contact.phones.first.number.replaceAll(' ', '').length > 11
+            ? contact.phones.first.number.replaceAll(' ', '').substring(4)
+            : contact.phones.first.number.startsWith('0')
+            ? contact.phones.first.number.replaceAll(' ', '').substring(1)
+            : contact.phones.first.number;
 
-      final newContact = Contact(
-        id: contact.id,
-        displayName: contact.displayName,
-        name: contact.name,
-        phones: [Phone(number)],
-        emails: contact.emails
-            .map((e) => Email(e.address, label: e.label))
-            .toList(),
-      );
+        final newContact = Contact(
+          id: contact.id,
+          displayName: contact.displayName,
+          name: contact.name,
+          phones: [Phone(number)],
+          emails: contact.emails
+              .map((e) => Email(e.address, label: e.label))
+              .toList(),
+        );
 
-      return SelectedContact(
-        contact: newContact,
-        count: 0,
-        id: const Uuid().v4(),
-        code: code,
-      );
-    }).toList();
+        return SelectedContact(
+          contact: newContact,
+          count: 0,
+          id: const Uuid().v4(),
+          code: code,
+        );
+      }),
+    ];
 
     state = AsyncData(currentState.copyWith(selectedContacts: selectedList));
   }
@@ -283,37 +302,45 @@ class ContactsController extends _$ContactsController {
     }).toList();
   }
 
+  /// Phone codes in the guest list are 3 digits (e.g. `974`).
+  static const int _phoneCodeLength = 3;
+
   List<SelectedContact> convertGuestModelsToSelectedContacts(
-    List<GuestModel> guests,
-  ) {
-    final newList = guests.map((g) {
-      String? first = g.firstName;
-      String? last = g.lastName;
+    List<GuestModel> guests, {
+    bool isInvited = false,
+  }) {
+    final newList = guests
+        .where((g) => (g.whatsappNumber?.length ?? 0) > _phoneCodeLength)
+        .map((g) {
+          String? first = g.firstName;
+          String? last = g.lastName;
 
-      if ((first == null || first.isEmpty) &&
-          (last == null || last.isEmpty) &&
-          g.fullName != null) {
-        final parts = g.fullName!.trim().split(" ");
-        first = parts.isNotEmpty ? parts.first : "";
-        last = parts.length > 1 ? parts.sublist(1).join(" ") : "";
-      }
+          if ((first == null || first.isEmpty) &&
+              (last == null || last.isEmpty) &&
+              g.fullName != null) {
+            final parts = g.fullName!.trim().split(" ");
+            first = parts.isNotEmpty ? parts.first : "";
+            last = parts.length > 1 ? parts.sublist(1).join(" ") : "";
+          }
 
-      final number = g.whatsappNumber ?? "";
+          final number = g.whatsappNumber ?? "";
 
-      final contact = Contact(
-        id: const Uuid().v4(),
-        name: Name(first: first ?? "", last: last ?? ""),
-        phones: [Phone(number.substring(3))],
-        displayName: "${first ?? ''} ${last ?? ''}".trim(),
-      );
+          final contact = Contact(
+            id: const Uuid().v4(),
+            name: Name(first: first ?? "", last: last ?? ""),
+            phones: [Phone(number.substring(_phoneCodeLength))],
+            displayName: "${first ?? ''} ${last ?? ''}".trim(),
+          );
 
-      return SelectedContact(
-        contact: contact,
-        count: g.partySize ?? 0,
-        id: contact.id,
-        code: g.whatsappNumber!.substring(0, 3),
-      );
-    }).toList();
+          return SelectedContact(
+            contact: contact,
+            count: g.partySize ?? 0,
+            id: contact.id,
+            code: number.substring(0, _phoneCodeLength),
+            isInvited: isInvited,
+          );
+        })
+        .toList();
 
     state = AsyncData(state.value!.copyWith(selectedContacts: newList));
 
@@ -343,45 +370,61 @@ class ContactsController extends _$ContactsController {
     state = AsyncData(state.value!.copyWith(selectedContacts: newGusts));
   }
 
+  /// Saves the guest list. On a confirmed event the new guests are invited
+  /// right away (one message each); a low balance settles as an error holding
+  /// a `NotEnoughMessagesException`.
   Future<UpdateGuestListResponse?> updateGuestList({
     required String occasionId,
   }) async {
+    final current = state.value;
+    if (current == null || current.updateGuestListRespone is AsyncLoading) {
+      return null;
+    }
+    final repo = ref.read(guestRepositoryProvider);
+    final send =
+        ref
+            .read(eventDetailsControllerProvider(ocassionId: occasionId))
+            .value
+            ?.isConfirmed ??
+        false;
+    state = AsyncData(
+      current.copyWith(updateGuestListRespone: const AsyncLoading()),
+    );
     try {
-      state = AsyncData(
-        state.value!.copyWith(updateGuestListRespone: AsyncLoading()),
-      );
-      final repo = ref.read(guestRepositoryProvider);
       final response = await repo.updateGuestList(
         occasionId: occasionId,
-        guests: setGuestListFromContacts()!,
+        guests: setGuestListFromContacts() ?? const [],
+        send: send,
       );
+      if (!ref.mounted) return null;
 
-      if (response.hasFailed) {
-        state = AsyncData(
-          state.value!.copyWith(
-            updateGuestListRespone: AsyncError(
-              response.message ?? '',
-              StackTrace.fromString(response.message ?? ''),
-            ),
+      final data = response.data;
+      if (response.hasFailed || data == null) {
+        _emitUpdateResult(
+          AsyncError(
+            response.message ?? '',
+            StackTrace.fromString(response.message ?? ''),
           ),
         );
-
         return null;
       }
 
-      state = AsyncData(
-        state.value!.copyWith(
-          updateGuestListRespone: AsyncData(response.data!),
-        ),
-      );
-      return response.data;
+      _emitUpdateResult(AsyncData(data));
+      // The balance changed by the messages sent to the new guests.
+      if (data.messagesUsed > 0) {
+        ref.read(homeControllerProvider.notifier).refresh();
+      }
+      return data;
     } catch (e, st) {
-      state = AsyncData(
-        state.value!.copyWith(
-          updateGuestListRespone: AsyncError(e.toString(), st),
-        ),
-      );
+      if (!ref.mounted) return null;
+      _emitUpdateResult(AsyncError(e, st));
       return null;
     }
+  }
+
+  void _emitUpdateResult(AsyncValue<UpdateGuestListResponse> result) {
+    final current = state.value;
+    if (current == null) return;
+    state = AsyncData(current.copyWith(updateGuestListRespone: result));
   }
 }

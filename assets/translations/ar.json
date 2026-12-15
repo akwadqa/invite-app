@@ -565,5 +565,10 @@
     "low_balance_of" : "{} من {}",
     "low_balance_missing" : "ينقصك {} رسالة",
     "low_balance_not_now" : "ليس الآن",
-    "low_balance_recharge" : "اشحن الرصيد"
+    "low_balance_recharge" : "اشحن الرصيد",
+    "guest_list_send_hint" : "ستصل الدعوات للضيوف الجدد عند الحفظ (رسالة لكل ضيف). يحتفظ الضيوف المدعوون بردودهم ورموز QR الخاصة بهم.",
+    "guest_list_save_send" : "حفظ وإرسال للضيوف الجدد",
+    "guest_list_invites_sent" : "أُرسلت الدعوات إلى {} ضيف جديد. المتبقي {} رسالة.",
+    "low_balance_new_guests" : "دعوة الضيوف الجدد تحتاج {} رسالة. رصيدك {}.",
+    "guest_list_invites_sent_short" : "أُرسلت الدعوات إلى {} ضيف جديد."
 }

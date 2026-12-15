@@ -12,9 +12,13 @@ _UpdateGuestListResponse _$UpdateGuestListResponseFromJson(
   occasionId: json['occasion_id'] as String,
   addedCount: (json['added_count'] as num).toInt(),
   skippedCount: (json['skipped_count'] as num).toInt(),
-  addedInvitees: (json['added_invitees'] as List<dynamic>)
-      .map((e) => AddedInviteeModel.fromJson(e as Map<String, dynamic>))
-      .toList(),
+  addedInvitees:
+      (json['added_invitees'] as List<dynamic>?)
+          ?.map((e) => AddedInviteeModel.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <AddedInviteeModel>[],
+  messagesUsed: (json['messages_used'] as num?)?.toInt() ?? 0,
+  messagesLeft: (json['messages_left'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$UpdateGuestListResponseToJson(
@@ -24,6 +28,8 @@ Map<String, dynamic> _$UpdateGuestListResponseToJson(
   'added_count': instance.addedCount,
   'skipped_count': instance.skippedCount,
   'added_invitees': instance.addedInvitees,
+  'messages_used': instance.messagesUsed,
+  'messages_left': instance.messagesLeft,
 };
 
 _AddedInviteeModel _$AddedInviteeModelFromJson(Map<String, dynamic> json) =>

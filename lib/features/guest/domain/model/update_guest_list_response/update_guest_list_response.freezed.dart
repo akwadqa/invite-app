@@ -16,7 +16,10 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UpdateGuestListResponse {
 
-@JsonKey(name: 'occasion_id') String get occasionId;@JsonKey(name: 'added_count') int get addedCount;@JsonKey(name: 'skipped_count') int get skippedCount;@JsonKey(name: 'added_invitees') List<AddedInviteeModel> get addedInvitees;
+@JsonKey(name: 'occasion_id') String get occasionId;@JsonKey(name: 'added_count') int get addedCount;@JsonKey(name: 'skipped_count') int get skippedCount;@JsonKey(name: 'added_invitees') List<AddedInviteeModel> get addedInvitees;/// Messages charged by this update: one per new guest invited when the
+/// list of a confirmed event is updated with `send`.
+@JsonKey(name: 'messages_used') int get messagesUsed;/// The balance left after this update.
+@JsonKey(name: 'messages_left') int? get messagesLeft;
 /// Create a copy of UpdateGuestListResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +33,20 @@ $UpdateGuestListResponseCopyWith<UpdateGuestListResponse> get copyWith => _$Upda
 @override
 bool operator ==(Object other) {
   final _this = this as UpdateGuestListResponse;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateGuestListResponse&&(identical(other.occasionId, _this.occasionId) || other.occasionId == _this.occasionId)&&(identical(other.addedCount, _this.addedCount) || other.addedCount == _this.addedCount)&&(identical(other.skippedCount, _this.skippedCount) || other.skippedCount == _this.skippedCount)&&const DeepCollectionEquality().equals(other.addedInvitees, _this.addedInvitees));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateGuestListResponse&&(identical(other.occasionId, _this.occasionId) || other.occasionId == _this.occasionId)&&(identical(other.addedCount, _this.addedCount) || other.addedCount == _this.addedCount)&&(identical(other.skippedCount, _this.skippedCount) || other.skippedCount == _this.skippedCount)&&const DeepCollectionEquality().equals(other.addedInvitees, _this.addedInvitees)&&(identical(other.messagesUsed, _this.messagesUsed) || other.messagesUsed == _this.messagesUsed)&&(identical(other.messagesLeft, _this.messagesLeft) || other.messagesLeft == _this.messagesLeft));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as UpdateGuestListResponse;
-  return Object.hash(runtimeType,_this.occasionId,_this.addedCount,_this.skippedCount,const DeepCollectionEquality().hash(_this.addedInvitees));
+  return Object.hash(runtimeType,_this.occasionId,_this.addedCount,_this.skippedCount,const DeepCollectionEquality().hash(_this.addedInvitees),_this.messagesUsed,_this.messagesLeft);
 }
 
 @override
 String toString() {
   final _this = this as UpdateGuestListResponse;
-  return 'UpdateGuestListResponse(occasionId: ${_this.occasionId}, addedCount: ${_this.addedCount}, skippedCount: ${_this.skippedCount}, addedInvitees: ${_this.addedInvitees})';
+  return 'UpdateGuestListResponse(occasionId: ${_this.occasionId}, addedCount: ${_this.addedCount}, skippedCount: ${_this.skippedCount}, addedInvitees: ${_this.addedInvitees}, messagesUsed: ${_this.messagesUsed}, messagesLeft: ${_this.messagesLeft})';
 }
 
 
@@ -54,7 +57,7 @@ abstract mixin class $UpdateGuestListResponseCopyWith<$Res>  {
   factory $UpdateGuestListResponseCopyWith(UpdateGuestListResponse value, $Res Function(UpdateGuestListResponse) _then) = _$UpdateGuestListResponseCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'occasion_id') String occasionId,@JsonKey(name: 'added_count') int addedCount,@JsonKey(name: 'skipped_count') int skippedCount,@JsonKey(name: 'added_invitees') List<AddedInviteeModel> addedInvitees
+@JsonKey(name: 'occasion_id') String occasionId,@JsonKey(name: 'added_count') int addedCount,@JsonKey(name: 'skipped_count') int skippedCount,@JsonKey(name: 'added_invitees') List<AddedInviteeModel> addedInvitees,@JsonKey(name: 'messages_used') int messagesUsed,@JsonKey(name: 'messages_left') int? messagesLeft
 });
 
 
@@ -71,13 +74,15 @@ class _$UpdateGuestListResponseCopyWithImpl<$Res>
 
 /// Create a copy of UpdateGuestListResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? occasionId = null,Object? addedCount = null,Object? skippedCount = null,Object? addedInvitees = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? occasionId = null,Object? addedCount = null,Object? skippedCount = null,Object? addedInvitees = null,Object? messagesUsed = null,Object? messagesLeft = freezed,}) {
   return _then(UpdateGuestListResponse(
 occasionId: null == occasionId ? _self.occasionId : occasionId // ignore: cast_nullable_to_non_nullable
 as String,addedCount: null == addedCount ? _self.addedCount : addedCount // ignore: cast_nullable_to_non_nullable
 as int,skippedCount: null == skippedCount ? _self.skippedCount : skippedCount // ignore: cast_nullable_to_non_nullable
 as int,addedInvitees: null == addedInvitees ? _self.addedInvitees : addedInvitees // ignore: cast_nullable_to_non_nullable
-as List<AddedInviteeModel>,
+as List<AddedInviteeModel>,messagesUsed: null == messagesUsed ? _self.messagesUsed : messagesUsed // ignore: cast_nullable_to_non_nullable
+as int,messagesLeft: freezed == messagesLeft ? _self.messagesLeft : messagesLeft // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -162,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'occasion_id')  String occasionId, @JsonKey(name: 'added_count')  int addedCount, @JsonKey(name: 'skipped_count')  int skippedCount, @JsonKey(name: 'added_invitees')  List<AddedInviteeModel> addedInvitees)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'occasion_id')  String occasionId, @JsonKey(name: 'added_count')  int addedCount, @JsonKey(name: 'skipped_count')  int skippedCount, @JsonKey(name: 'added_invitees')  List<AddedInviteeModel> addedInvitees, @JsonKey(name: 'messages_used')  int messagesUsed, @JsonKey(name: 'messages_left')  int? messagesLeft)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UpdateGuestListResponse() when $default != null:
-return $default(_that.occasionId,_that.addedCount,_that.skippedCount,_that.addedInvitees);case _:
+return $default(_that.occasionId,_that.addedCount,_that.skippedCount,_that.addedInvitees,_that.messagesUsed,_that.messagesLeft);case _:
   return orElse();
 
 }
@@ -183,10 +188,10 @@ return $default(_that.occasionId,_that.addedCount,_that.skippedCount,_that.added
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'occasion_id')  String occasionId, @JsonKey(name: 'added_count')  int addedCount, @JsonKey(name: 'skipped_count')  int skippedCount, @JsonKey(name: 'added_invitees')  List<AddedInviteeModel> addedInvitees)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'occasion_id')  String occasionId, @JsonKey(name: 'added_count')  int addedCount, @JsonKey(name: 'skipped_count')  int skippedCount, @JsonKey(name: 'added_invitees')  List<AddedInviteeModel> addedInvitees, @JsonKey(name: 'messages_used')  int messagesUsed, @JsonKey(name: 'messages_left')  int? messagesLeft)  $default,) {final _that = this;
 switch (_that) {
 case _UpdateGuestListResponse():
-return $default(_that.occasionId,_that.addedCount,_that.skippedCount,_that.addedInvitees);case _:
+return $default(_that.occasionId,_that.addedCount,_that.skippedCount,_that.addedInvitees,_that.messagesUsed,_that.messagesLeft);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +208,10 @@ return $default(_that.occasionId,_that.addedCount,_that.skippedCount,_that.added
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'occasion_id')  String occasionId, @JsonKey(name: 'added_count')  int addedCount, @JsonKey(name: 'skipped_count')  int skippedCount, @JsonKey(name: 'added_invitees')  List<AddedInviteeModel> addedInvitees)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'occasion_id')  String occasionId, @JsonKey(name: 'added_count')  int addedCount, @JsonKey(name: 'skipped_count')  int skippedCount, @JsonKey(name: 'added_invitees')  List<AddedInviteeModel> addedInvitees, @JsonKey(name: 'messages_used')  int messagesUsed, @JsonKey(name: 'messages_left')  int? messagesLeft)?  $default,) {final _that = this;
 switch (_that) {
 case _UpdateGuestListResponse() when $default != null:
-return $default(_that.occasionId,_that.addedCount,_that.skippedCount,_that.addedInvitees);case _:
+return $default(_that.occasionId,_that.addedCount,_that.skippedCount,_that.addedInvitees,_that.messagesUsed,_that.messagesLeft);case _:
   return null;
 
 }
@@ -218,7 +223,7 @@ return $default(_that.occasionId,_that.addedCount,_that.skippedCount,_that.added
 @JsonSerializable()
 
 class _UpdateGuestListResponse implements UpdateGuestListResponse {
-  const _UpdateGuestListResponse({@JsonKey(name: 'occasion_id') required this.occasionId, @JsonKey(name: 'added_count') required this.addedCount, @JsonKey(name: 'skipped_count') required this.skippedCount, @JsonKey(name: 'added_invitees') required  List<AddedInviteeModel> addedInvitees}): _addedInvitees = addedInvitees;
+  const _UpdateGuestListResponse({@JsonKey(name: 'occasion_id') required this.occasionId, @JsonKey(name: 'added_count') required this.addedCount, @JsonKey(name: 'skipped_count') required this.skippedCount, @JsonKey(name: 'added_invitees')  List<AddedInviteeModel> addedInvitees = const <AddedInviteeModel>[], @JsonKey(name: 'messages_used') this.messagesUsed = 0, @JsonKey(name: 'messages_left') this.messagesLeft}): _addedInvitees = addedInvitees;
   factory _UpdateGuestListResponse.fromJson(Map<String, dynamic> json) => _$UpdateGuestListResponseFromJson(json);
 
 @override@JsonKey(name: 'occasion_id') final  String occasionId;
@@ -231,6 +236,11 @@ class _UpdateGuestListResponse implements UpdateGuestListResponse {
   return EqualUnmodifiableListView(_addedInvitees);
 }
 
+/// Messages charged by this update: one per new guest invited when the
+/// list of a confirmed event is updated with `send`.
+@override@JsonKey(name: 'messages_used') final  int messagesUsed;
+/// The balance left after this update.
+@override@JsonKey(name: 'messages_left') final  int? messagesLeft;
 
 /// Create a copy of UpdateGuestListResponse
 /// with the given fields replaced by the non-null parameter values.
@@ -245,18 +255,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateGuestListResponse&&(identical(other.occasionId, occasionId) || other.occasionId == occasionId)&&(identical(other.addedCount, addedCount) || other.addedCount == addedCount)&&(identical(other.skippedCount, skippedCount) || other.skippedCount == skippedCount)&&const DeepCollectionEquality().equals(other.addedInvitees, _addedInvitees));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateGuestListResponse&&(identical(other.occasionId, occasionId) || other.occasionId == occasionId)&&(identical(other.addedCount, addedCount) || other.addedCount == addedCount)&&(identical(other.skippedCount, skippedCount) || other.skippedCount == skippedCount)&&const DeepCollectionEquality().equals(other.addedInvitees, _addedInvitees)&&(identical(other.messagesUsed, messagesUsed) || other.messagesUsed == messagesUsed)&&(identical(other.messagesLeft, messagesLeft) || other.messagesLeft == messagesLeft));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,occasionId,addedCount,skippedCount,const DeepCollectionEquality().hash(_addedInvitees));
+    return Object.hash(runtimeType,occasionId,addedCount,skippedCount,const DeepCollectionEquality().hash(_addedInvitees),messagesUsed,messagesLeft);
 }
 
 @override
 String toString() {
-    return 'UpdateGuestListResponse(occasionId: $occasionId, addedCount: $addedCount, skippedCount: $skippedCount, addedInvitees: $addedInvitees)';
+    return 'UpdateGuestListResponse(occasionId: $occasionId, addedCount: $addedCount, skippedCount: $skippedCount, addedInvitees: $addedInvitees, messagesUsed: $messagesUsed, messagesLeft: $messagesLeft)';
 }
 
 
@@ -267,7 +277,7 @@ abstract mixin class _$UpdateGuestListResponseCopyWith<$Res> implements $UpdateG
   factory _$UpdateGuestListResponseCopyWith(_UpdateGuestListResponse value, $Res Function(_UpdateGuestListResponse) _then) = __$UpdateGuestListResponseCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'occasion_id') String occasionId,@JsonKey(name: 'added_count') int addedCount,@JsonKey(name: 'skipped_count') int skippedCount,@JsonKey(name: 'added_invitees') List<AddedInviteeModel> addedInvitees
+@JsonKey(name: 'occasion_id') String occasionId,@JsonKey(name: 'added_count') int addedCount,@JsonKey(name: 'skipped_count') int skippedCount,@JsonKey(name: 'added_invitees') List<AddedInviteeModel> addedInvitees,@JsonKey(name: 'messages_used') int messagesUsed,@JsonKey(name: 'messages_left') int? messagesLeft
 });
 
 
@@ -284,13 +294,15 @@ class __$UpdateGuestListResponseCopyWithImpl<$Res>
 
 /// Create a copy of UpdateGuestListResponse
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? occasionId = null,Object? addedCount = null,Object? skippedCount = null,Object? addedInvitees = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? occasionId = null,Object? addedCount = null,Object? skippedCount = null,Object? addedInvitees = null,Object? messagesUsed = null,Object? messagesLeft = freezed,}) {
   return _then(_UpdateGuestListResponse(
 occasionId: null == occasionId ? _self.occasionId : occasionId // ignore: cast_nullable_to_non_nullable
 as String,addedCount: null == addedCount ? _self.addedCount : addedCount // ignore: cast_nullable_to_non_nullable
 as int,skippedCount: null == skippedCount ? _self.skippedCount : skippedCount // ignore: cast_nullable_to_non_nullable
 as int,addedInvitees: null == addedInvitees ? _self._addedInvitees : addedInvitees // ignore: cast_nullable_to_non_nullable
-as List<AddedInviteeModel>,
+as List<AddedInviteeModel>,messagesUsed: null == messagesUsed ? _self.messagesUsed : messagesUsed // ignore: cast_nullable_to_non_nullable
+as int,messagesLeft: freezed == messagesLeft ? _self.messagesLeft : messagesLeft // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 

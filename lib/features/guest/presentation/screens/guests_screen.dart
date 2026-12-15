@@ -23,9 +23,6 @@ import 'package:invit/src/core/shared_widgets/app_screen_header.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-/// Status of an event whose invitations were sent, as sent by the backend.
-const String _confirmedStatus = 'Confirmed';
-
 /// An event's guests with search, reply filters and a details sheet.
 class GuestsScreen extends ConsumerStatefulWidget {
   const GuestsScreen({super.key, required this.args});
@@ -85,8 +82,9 @@ class _GuestsScreenState extends ConsumerState<GuestsScreen> {
     // Once the event is over its guests can no longer be opened, changed or
     // reminded.
     final isPast = event.value != null && HomeEventFormat.isPast(event.value!);
-    final canAddGuests =
-        event.hasValue && !isPast && event.value?.status != _confirmedStatus;
+    // Guests can be added after the invitations were sent too: the new ones
+    // are invited when the list is saved.
+    final canAddGuests = event.hasValue && !isPast;
 
     final filter = ref.watch(
       guestsScreenControllerProvider(_occasionId).select((s) => s.filter),

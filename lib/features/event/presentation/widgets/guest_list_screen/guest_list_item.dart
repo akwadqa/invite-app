@@ -47,10 +47,12 @@ class GuestListItem extends StatelessWidget {
           ),
           Spacer(),
           GuestItemCountButtons(contact: contact, occasionId: occasionId),
-          GuestItemDeleteButton(
-            contact: contact.contact,
-            occasionId: occasionId,
-          ),
+          // Invited guests are removed from the guests screen instead.
+          if (!contact.isInvited)
+            GuestItemDeleteButton(
+              contact: contact.contact,
+              occasionId: occasionId,
+            ),
         ],
       ),
     );
