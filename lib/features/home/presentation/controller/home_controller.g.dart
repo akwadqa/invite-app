@@ -10,23 +10,38 @@ part of 'home_controller.dart';
 // ignore_for_file: type=lint, type=warning
 /// Home feed: the user's events (paginated), balance, bundles and occasion
 /// types. Other screens read the balance, bundles and types from it.
+///
+/// Kept alive for the whole signed-in session through a keep-alive link.
+/// [endSession] releases it on logout so the provider is disposed with its
+/// data: the next account starts from a clean loading state instead of
+/// showing the previous account's events while its own load.
 
 @ProviderFor(HomeController)
 final homeControllerProvider = HomeControllerProvider._();
 
 /// Home feed: the user's events (paginated), balance, bundles and occasion
 /// types. Other screens read the balance, bundles and types from it.
+///
+/// Kept alive for the whole signed-in session through a keep-alive link.
+/// [endSession] releases it on logout so the provider is disposed with its
+/// data: the next account starts from a clean loading state instead of
+/// showing the previous account's events while its own load.
 final class HomeControllerProvider
     extends $AsyncNotifierProvider<HomeController, HomeModel> {
   /// Home feed: the user's events (paginated), balance, bundles and occasion
   /// types. Other screens read the balance, bundles and types from it.
+  ///
+  /// Kept alive for the whole signed-in session through a keep-alive link.
+  /// [endSession] releases it on logout so the provider is disposed with its
+  /// data: the next account starts from a clean loading state instead of
+  /// showing the previous account's events while its own load.
   HomeControllerProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'homeControllerProvider',
-        isAutoDispose: false,
+        isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -39,10 +54,15 @@ final class HomeControllerProvider
   HomeController create() => HomeController();
 }
 
-String _$homeControllerHash() => r'c0e83b17b62015882f1f02f990c9b7b636ef29d3';
+String _$homeControllerHash() => r'f389435d5dbd411693e9c2a20efff4b881964d65';
 
 /// Home feed: the user's events (paginated), balance, bundles and occasion
 /// types. Other screens read the balance, bundles and types from it.
+///
+/// Kept alive for the whole signed-in session through a keep-alive link.
+/// [endSession] releases it on logout so the provider is disposed with its
+/// data: the next account starts from a clean loading state instead of
+/// showing the previous account's events while its own load.
 
 abstract class _$HomeController extends $AsyncNotifier<HomeModel> {
   FutureOr<HomeModel> build();

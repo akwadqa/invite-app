@@ -39,7 +39,7 @@ final class BalanceControllerProvider
   BalanceController create() => BalanceController();
 }
 
-String _$balanceControllerHash() => r'fd479d09c9d4b9482036e2ad455806d32f3e1b5a';
+String _$balanceControllerHash() => r'51854e3dd4b6e704eff6a59b0305c9dc3ce5f06e';
 
 /// The balance screen: messages left, the "not enough" warning and the
 /// paginated usage / purchase history, all from the message balance endpoint.

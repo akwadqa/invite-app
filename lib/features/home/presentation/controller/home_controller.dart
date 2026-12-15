@@ -4,15 +4,23 @@ import 'package:invit/features/home/domain/model/home/home_model.dart';
 import 'package:invit/features/home/presentation/utils/home_event_format.dart';
 import 'package:invit/src/infrastructure/api/response/pagination/pagination.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show KeepAliveLink;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'home_controller.g.dart';
 
 /// Home feed: the user's events (paginated), balance, bundles and occasion
 /// types. Other screens read the balance, bundles and types from it.
-@Riverpod(keepAlive: true)
+///
+/// Kept alive for the whole signed-in session through a keep-alive link.
+/// [endSession] releases it on logout so the provider is disposed with its
+/// data: the next account starts from a clean loading state instead of
+/// showing the previous account's events while its own load.
+@riverpod
 class HomeController extends _$HomeController {
   static const int _firstPage = 1;
+
+  KeepAliveLink? _sessionLink;
 
   List<EventModel> _events = const [];
   int _currentPage = _firstPage;
@@ -21,11 +29,22 @@ class HomeController extends _$HomeController {
 
   @override
   Future<HomeModel> build() async {
+    // Links belong to the build's ref, so every build takes a new one.
+    _sessionLink = ref.keepAlive();
     // Any refresh or page load still running belongs to the previous build.
     _latestHomeRequest++;
     final repository = ref.read(homeRepositoryProvider);
     final response = await repository.getHomeData(page: _firstPage);
     return _merge(response.data, response.pagination, _firstPage);
+  }
+
+  /// Called on logout: stops keeping the session's data alive. The provider
+  /// is disposed once no screen listens to it, and any request still running
+  /// is ignored.
+  void endSession() {
+    _latestHomeRequest++;
+    _sessionLink?.close();
+    _sessionLink = null;
   }
 
   /// Reloads the first page after an error.

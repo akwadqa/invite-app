@@ -97,7 +97,12 @@ class LocalStorageService {
   Future<void> logout() async {
     await removeToken();
     await removeUserInfo();
-    ref.invalidate(homeControllerProvider);
+    // Release the signed-in session's home data so the next account never
+    // sees it. Reading the notifier of a provider that is not alive would
+    // start a home request without a token.
+    if (ref.exists(homeControllerProvider)) {
+      ref.read(homeControllerProvider.notifier).endSession();
+    }
   }
 }
 
