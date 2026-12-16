@@ -50,7 +50,7 @@ final class MapControllerProvider
   }
 }
 
-String _$mapControllerHash() => r'35b215335eef2ac8be21af0f4b22df87c908b808';
+String _$mapControllerHash() => r'00ee9c335f4a1dfed02f9ddacef487288cd0d6a4';
 
 final class MapControllerFamily extends $Family
     with

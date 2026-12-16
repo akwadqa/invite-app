@@ -3,58 +3,72 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:invit/features/event/presentation/controller/contacts_controller/contacts_controller.dart';
-import 'package:invit/features/event/presentation/controller/update_event/update_event_controller.dart';
+import 'package:invit/features/event/presentation/controller/contacts_controller/contacts_state.dart';
 import 'package:invit/features/event/presentation/utils/event_status.dart';
-import 'package:invit/features/event/presentation/widgets/guest_list_screen/add_contact_manually_form.dart';
-import 'package:invit/features/event/presentation/widgets/guest_list_screen/guest_list_item.dart';
+import 'package:invit/features/event/presentation/widgets/create_event_quick_add_screen/create_event_quick_add_screen_form.dart';
+import 'package:invit/features/event/presentation/widgets/update_guest_list_screen/update_guest_list_screen_tile.dart';
 import 'package:invit/features/event_details/domain/exceptions/not_enough_messages_exception.dart';
 import 'package:invit/features/event_details/presentation/controller/event_details_controller.dart';
+import 'package:invit/features/guest/domain/model/update_guest_list_response/update_guest_list_response.dart';
 import 'package:invit/features/payment/presentation/utils/offer_recharge.dart';
 import 'package:invit/features/payment/presentation/utils/recharge_request.dart';
 import 'package:invit/gen/assets.gen.dart';
 import 'package:invit/src/application/router/app_routes.dart';
-import 'package:invit/src/core/shared_widgets/app_alert.dart';
-import 'package:invit/src/core/shared_widgets/custom_app_bar.dart';
-import 'package:invit/src/core/shared_widgets/custom_button_widget.dart';
-import 'package:invit/src/core/utils/extenssions/int_extenssion.dart';
+import 'package:invit/src/core/shared_widgets/app_primary_button.dart';
+import 'package:invit/src/core/shared_widgets/app_round_icon_button.dart';
+import 'package:invit/src/core/shared_widgets/app_screen_header.dart';
+import 'package:invit/src/core/shared_widgets/app_toast.dart';
+import 'package:invit/src/core/utils/functions/async_action_listener.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
-import 'package:invit/src/core/shared_widgets/app_toast.dart';
 
-class UpdateGuestListScreen extends StatelessWidget {
+/// The guest list of an existing event: add guests, change seats and save.
+/// On a confirmed event saving also invites the new guests.
+class UpdateGuestListScreen extends ConsumerWidget {
   const UpdateGuestListScreen({super.key, required this.occasionId});
+
   final String occasionId;
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.cardWhite,
-      appBar: CustomDeafultAppbar(
-        title: 'guest_list'.tr(),
-        actionButton: GestureDetector(
-          onTap: () =>
-              context.pushNamed(AppRoutes.contactListScreen, extra: occasionId),
-          child: Assets.icons.contactsIc.svg(),
-        ),
-      ),
-      body: _UpdateGuestListScreenContent(occasionId),
-    );
+  static const EdgeInsets _listPadding = EdgeInsets.fromLTRB(20, 8, 20, 16);
+  static const EdgeInsets _buttonPadding = EdgeInsets.fromLTRB(24, 8, 24, 36);
+  static const double _formGap = 18;
+
+  void _onSaved(
+    BuildContext context,
+    WidgetRef ref,
+    AsyncValue<UpdateGuestListResponse> result,
+  ) {
+    final error = result.error;
+    if (error is NotEnoughMessagesException) {
+      _offerRecharge(context, ref, error);
+      return;
+    }
+    if (result.hasError) {
+      AppToast.errorToast(error.toString());
+      return;
+    }
+    final data = result.value;
+    if (data == null) return;
+    if (data.messagesUsed > 0) {
+      final left = data.messagesLeft;
+      AppToast.doneToast(
+        left == null
+            ? 'guest_list_invites_sent_short'.tr(args: ['${data.addedCount}'])
+            : 'guest_list_invites_sent'.tr(
+                args: ['${data.addedCount}', '$left'],
+              ),
+      );
+    }
+    ref.invalidate(eventDetailsControllerProvider(ocassionId: occasionId));
+    context.goNamed(AppRoutes.eventDetails, extra: data.occasionId);
   }
-}
 
-class _UpdateGuestListScreenContent extends ConsumerStatefulWidget {
-  const _UpdateGuestListScreenContent(this.occasionId);
-  final String occasionId;
-
-  @override
-  ConsumerState<ConsumerStatefulWidget> createState() =>
-      __UpdateGuestListScreenContentState();
-}
-
-class __UpdateGuestListScreenContentState
-    extends ConsumerState<_UpdateGuestListScreenContent> {
   /// Shown when the balance cannot cover the invitations of the new guests.
-  void _offerRecharge(NotEnoughMessagesException error) {
+  void _offerRecharge(
+    BuildContext context,
+    WidgetRef ref,
+    NotEnoughMessagesException error,
+  ) {
     final needed = error.details.needed ?? 0;
     final balance = error.details.available ?? 0;
     offerRecharge(
@@ -62,135 +76,86 @@ class __UpdateGuestListScreenContentState
       ref,
       message: 'low_balance_new_guests'.tr(args: ['$needed', '$balance']),
       balance: balance,
-      request: RechargeRequest(needed: needed, eventId: widget.occasionId),
+      request: RechargeRequest(needed: needed, eventId: occasionId),
     );
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final provider = contactsControllerProvider(occasionId);
     ref.listen(
-      contactsControllerProvider(
-        widget.occasionId,
-      ).select((val) => val.value!.updateGuestListRespone),
-      (previous, next) {
-        if (next is AsyncLoading) {
-          AppAlert.showLoadingDialog(context);
-          return;
-        }
-
-        if (previous is! AsyncLoading || next == null || next.isLoading) {
-          return;
-        }
-        context.pop();
-        final error = next.error;
-        if (error is NotEnoughMessagesException) {
-          _offerRecharge(error);
-          return;
-        }
-        if (next.hasError) {
-          AppToast.errorToast(error.toString());
-          return;
-        }
-        final result = next.value;
-        if (result == null) return;
-        if (result.messagesUsed > 0) {
-          final left = result.messagesLeft;
-          AppToast.doneToast(
-            left == null
-                ? 'guest_list_invites_sent_short'.tr(
-                    args: ['${result.addedCount}'],
-                  )
-                : 'guest_list_invites_sent'.tr(
-                    args: ['${result.addedCount}', '$left'],
-                  ),
-          );
-        }
-        ref.invalidate(
-          eventDetailsControllerProvider(ocassionId: widget.occasionId),
-        );
-        context.goNamed(AppRoutes.eventDetails, extra: result.occasionId);
-      },
+      provider.select((state) => state.value?.updateGuestListRespone),
+      (previous, next) => handleAsyncAction(
+        context,
+        previous,
+        next,
+        onSettled: (result) => _onSaved(context, ref, result),
+      ),
     );
-    final contacts = ref.watch(
-      contactsControllerProvider(
-        widget.occasionId,
-      ).select((val) => val.value!.selectedContacts),
+    final guests = ref.watch(
+      provider.select(
+        (state) => state.value?.selectedContacts ?? const <SelectedContact>[],
+      ),
     );
     final isConfirmed = ref.watch(
       eventDetailsControllerProvider(
-        ocassionId: widget.occasionId,
+        ocassionId: occasionId,
       ).select((event) => event.value?.isConfirmed ?? false),
     );
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 22),
-      child: Column(
+    final seats = guests.fold(0, (sum, guest) => sum + guest.count);
+
+    return Scaffold(
+      backgroundColor: AppColors.pageBackground,
+      body: Column(
         children: [
+          AppScreenHeader(
+            title: 'guest_list'.tr(),
+            subtitle: 'guests_summary'.tr(args: ['${guests.length}', '$seats']),
+            trailing: AppRoundIconButton(
+              icon: Assets.icons.contactsIc,
+              onTap: () => context.pushNamed(
+                AppRoutes.contactListScreen,
+                extra: occasionId,
+              ),
+            ),
+          ),
           Expanded(
-            child: Container(
-              width: double.infinity,
-              padding: EdgeInsetsDirectional.symmetric(
-                horizontal: 10,
-                vertical: 15,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.cardWhite,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                spacing: 13,
-                children: [
-                  contacts!.isNotEmpty
-                      ? Text(
-                          'number_of_coupons'.tr(),
-                          style: AppTextStyle.rubikRegular12,
-                        )
-                      : SizedBox(),
-                  Expanded(
-                    child: ListView.separated(
-                      separatorBuilder: (context, index) => 12.verticalSpace,
-                      itemBuilder: (context, index) {
-                        if (index == contacts.length) {
-                          return AddContactManuallyForm(
-                            occasionId: widget.occasionId,
-                          );
-                        }
-                        return GuestListItem(
-                          contact: contacts[index],
-                          occasionId: widget.occasionId,
-                        );
-                      },
-                      itemCount: contacts.length + 1,
+            child: ListView(
+              padding: _listPadding,
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              children: [
+                CreateEventQuickAddScreenForm(
+                  onAdd: ref.read(provider.notifier).addGuest,
+                ),
+                const SizedBox(height: _formGap),
+                if (guests.isEmpty)
+                  Text(
+                    'create_guests_empty'.tr(),
+                    textAlign: TextAlign.center,
+                    style: AppTextStyle.outfitRegular14.copyWith(
+                      color: AppColors.inkLabel,
                     ),
                   ),
-                ],
-              ),
+                for (final guest in guests)
+                  UpdateGuestListScreenTile(
+                    key: ValueKey(guest.id),
+                    guest: guest,
+                    occasionId: occasionId,
+                  ),
+              ],
             ),
           ),
-          10.verticalSpace,
-          if (isConfirmed) ...[
-            Text(
-              'guest_list_send_hint'.tr(),
-              textAlign: TextAlign.center,
-              style: AppTextStyle.rubikRegular12,
+          Padding(
+            padding: _buttonPadding,
+            child: AppPrimaryButton(
+              label: isConfirmed ? 'guest_list_save_send'.tr() : 'save'.tr(),
+              subtitle: isConfirmed ? 'guest_list_send_hint'.tr() : null,
+              icon: isConfirmed ? Assets.icons.sendIc : null,
+              onPressed: () => ref
+                  .read(provider.notifier)
+                  .updateGuestList(occasionId: occasionId),
             ),
-            10.verticalSpace,
-          ],
-          CustomButtonWidget(
-            text: isConfirmed ? 'guest_list_save_send'.tr() : 'save'.tr(),
-            onTap: () {
-              ref
-                  .read(contactsControllerProvider(widget.occasionId).notifier)
-                  .updateGuestList(occasionId: widget.occasionId);
-            },
-            isFiled: false,
-            style: AppTextStyle.rubikMedium18.copyWith(color: AppColors.white),
-            radius: 10,
-            height: 48,
-            backgroundColor: AppColors.primary,
-            width: double.infinity,
           ),
-          10.verticalSpace,
         ],
       ),
     );

@@ -354,6 +354,8 @@
     "select_location_search_hint" : "Search for a place",
     "select_location_denied" : "Allow location access to use your current location.",
     "select_location_confirm" : "Confirm location",
+    "select_location_link_loading" : "Reading the map link…",
+    "select_location_link_error" : "Couldn't find a location in this link.",
     "import_title" : "Check your list",
     "import_subtitle" : "Fix a few rows, then add everyone",
     "import_rows_found" : "{} rows found",
@@ -567,9 +569,10 @@
     "low_balance_missing" : "{} more messages needed",
     "low_balance_not_now" : "Not now",
     "low_balance_recharge" : "Recharge",
-    "guest_list_send_hint" : "New guests will receive their invitations when you save (1 message each). Invited guests keep their replies and QR codes.",
+    "guest_list_send_hint" : "New guests are invited · 1 message each",
     "guest_list_save_send" : "Save & send to new guests",
     "guest_list_invites_sent" : "Invitations sent to {} new guest(s). {} messages left.",
     "low_balance_new_guests" : "Inviting the new guests needs {} messages. You have {}.",
-    "guest_list_invites_sent_short" : "Invitations sent to {} new guest(s)."
+    "guest_list_invites_sent_short" : "Invitations sent to {} new guest(s).",
+    "guest_list_invited" : "Invited"
 }

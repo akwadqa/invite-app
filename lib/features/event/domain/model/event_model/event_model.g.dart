@@ -20,9 +20,15 @@ _EventModel _$EventModelFromJson(Map<String, dynamic> json) => _EventModel(
   locationName: json['location_name'] as String?,
   showQr: (json['show_qr'] as num?)?.toInt(),
   imageUrl: json['image_url'] as String?,
-  inviteTemplate: json['invite_template'] as String?,
-  confirmedTemplate: json['confirmed_template'] as String?,
-  declinedTemplate: json['declined_template'] as String?,
+  inviteTemplate: const InviteTemplateConverter().fromJson(
+    json['invite_template'],
+  ),
+  confirmedTemplate: const TemplateNameConverter().fromJson(
+    json['confirmed_template'],
+  ),
+  declinedTemplate: const TemplateNameConverter().fromJson(
+    json['declined_template'],
+  ),
   workflowState: json['workflow_state'] as String?,
   isFeatured: (json['is_featured'] as num?)?.toInt(),
   status: json['status'] as String?,
@@ -40,7 +46,9 @@ _EventModel _$EventModelFromJson(Map<String, dynamic> json) => _EventModel(
   guestStats: json['guest_stats'] == null
       ? null
       : GuestStatsModel.fromJson(json['guest_stats'] as Map<String, dynamic>),
-  reminderTemplate: json['reminder_template'] as String?,
+  reminderTemplate: const TemplateNameConverter().fromJson(
+    json['reminder_template'],
+  ),
   isUpcoming: json['is_upcoming'] as bool?,
   checkinStatus: json['checkin_status'] as String?,
 );
@@ -60,9 +68,15 @@ Map<String, dynamic> _$EventModelToJson(_EventModel instance) =>
       'location_name': instance.locationName,
       'show_qr': instance.showQr,
       'image_url': instance.imageUrl,
-      'invite_template': instance.inviteTemplate,
-      'confirmed_template': instance.confirmedTemplate,
-      'declined_template': instance.declinedTemplate,
+      'invite_template': const InviteTemplateConverter().toJson(
+        instance.inviteTemplate,
+      ),
+      'confirmed_template': const TemplateNameConverter().toJson(
+        instance.confirmedTemplate,
+      ),
+      'declined_template': const TemplateNameConverter().toJson(
+        instance.declinedTemplate,
+      ),
       'workflow_state': instance.workflowState,
       'is_featured': instance.isFeatured,
       'status': instance.status,
@@ -70,7 +84,9 @@ Map<String, dynamic> _$EventModelToJson(_EventModel instance) =>
       'guest_report': instance.guestReport,
       'checkin_stats': instance.checkinStats,
       'guest_stats': instance.guestStats,
-      'reminder_template': instance.reminderTemplate,
+      'reminder_template': const TemplateNameConverter().toJson(
+        instance.reminderTemplate,
+      ),
       'is_upcoming': instance.isUpcoming,
       'checkin_status': instance.checkinStatus,
     };

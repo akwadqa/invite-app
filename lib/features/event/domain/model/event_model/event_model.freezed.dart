@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$EventModel {
 
-@JsonKey(name: 'event_id') String? get eventId;@JsonKey(name: 'date_time') String? get dateTime; String? get title;@JsonKey(name: 'hosted_by') String? get hostedBy; String? get type; String? get language; String? get role;@JsonKey(name: 'longitude') String? get mapLongitude;@JsonKey(name: 'latitude') String? get mapLatitude;@JsonKey(name: 'map_link') String? get mapLink;@JsonKey(name: 'location_name') String? get locationName;@JsonKey(name: 'show_qr') int? get showQr;@JsonKey(name: 'image_url') String? get imageUrl;@JsonKey(includeFromJson: false) File? get image;@JsonKey(name: 'invite_template') String? get inviteTemplate;@JsonKey(name: 'confirmed_template') String? get confirmedTemplate;@JsonKey(name: 'declined_template') String? get declinedTemplate;@JsonKey(name: 'workflow_state') String? get workflowState;@JsonKey(name: 'is_featured') int? get isFeatured; String? get status;@JsonKey(name: 'guest_list') List<GuestModel>? get guestList;@JsonKey(name: 'guest_report') GuestReportModel? get guestReport;@JsonKey(name: 'checkin_stats') GuestReportModel? get checkinStats;@JsonKey(name: 'guest_stats') GuestStatsModel? get guestStats;@JsonKey(name: 'reminder_template') String? get reminderTemplate;@JsonKey(name: 'is_upcoming') bool? get isUpcoming;@JsonKey(name: 'checkin_status') String? get checkinStatus;
+@JsonKey(name: 'event_id') String? get eventId;@JsonKey(name: 'date_time') String? get dateTime; String? get title;@JsonKey(name: 'hosted_by') String? get hostedBy; String? get type; String? get language; String? get role;@JsonKey(name: 'longitude') String? get mapLongitude;@JsonKey(name: 'latitude') String? get mapLatitude;@JsonKey(name: 'map_link') String? get mapLink;@JsonKey(name: 'location_name') String? get locationName;@JsonKey(name: 'show_qr') int? get showQr;@JsonKey(name: 'image_url') String? get imageUrl;@JsonKey(includeFromJson: false) File? get image;@InviteTemplateConverter()@JsonKey(name: 'invite_template') TemplateModel? get inviteTemplate;@TemplateNameConverter()@JsonKey(name: 'confirmed_template') String? get confirmedTemplate;@TemplateNameConverter()@JsonKey(name: 'declined_template') String? get declinedTemplate;@JsonKey(name: 'workflow_state') String? get workflowState;@JsonKey(name: 'is_featured') int? get isFeatured; String? get status;@JsonKey(name: 'guest_list') List<GuestModel>? get guestList;@JsonKey(name: 'guest_report') GuestReportModel? get guestReport;@JsonKey(name: 'checkin_stats') GuestReportModel? get checkinStats;@JsonKey(name: 'guest_stats') GuestStatsModel? get guestStats;@TemplateNameConverter()@JsonKey(name: 'reminder_template') String? get reminderTemplate;@JsonKey(name: 'is_upcoming') bool? get isUpcoming;@JsonKey(name: 'checkin_status') String? get checkinStatus;
 /// Create a copy of EventModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,11 +54,11 @@ abstract mixin class $EventModelCopyWith<$Res>  {
   factory $EventModelCopyWith(EventModel value, $Res Function(EventModel) _then) = _$EventModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'event_id') String? eventId,@JsonKey(name: 'date_time') String? dateTime, String? title,@JsonKey(name: 'hosted_by') String? hostedBy, String? type, String? language, String? role,@JsonKey(name: 'longitude') String? mapLongitude,@JsonKey(name: 'latitude') String? mapLatitude,@JsonKey(name: 'map_link') String? mapLink,@JsonKey(name: 'location_name') String? locationName,@JsonKey(name: 'show_qr') int? showQr,@JsonKey(name: 'image_url') String? imageUrl,@JsonKey(includeFromJson: false) File? image,@JsonKey(name: 'invite_template') String? inviteTemplate,@JsonKey(name: 'confirmed_template') String? confirmedTemplate,@JsonKey(name: 'declined_template') String? declinedTemplate,@JsonKey(name: 'workflow_state') String? workflowState,@JsonKey(name: 'is_featured') int? isFeatured, String? status,@JsonKey(name: 'guest_list') List<GuestModel>? guestList,@JsonKey(name: 'guest_report') GuestReportModel? guestReport,@JsonKey(name: 'checkin_stats') GuestReportModel? checkinStats,@JsonKey(name: 'guest_stats') GuestStatsModel? guestStats,@JsonKey(name: 'reminder_template') String? reminderTemplate,@JsonKey(name: 'is_upcoming') bool? isUpcoming,@JsonKey(name: 'checkin_status') String? checkinStatus
+@JsonKey(name: 'event_id') String? eventId,@JsonKey(name: 'date_time') String? dateTime, String? title,@JsonKey(name: 'hosted_by') String? hostedBy, String? type, String? language, String? role,@JsonKey(name: 'longitude') String? mapLongitude,@JsonKey(name: 'latitude') String? mapLatitude,@JsonKey(name: 'map_link') String? mapLink,@JsonKey(name: 'location_name') String? locationName,@JsonKey(name: 'show_qr') int? showQr,@JsonKey(name: 'image_url') String? imageUrl,@JsonKey(includeFromJson: false) File? image,@InviteTemplateConverter()@JsonKey(name: 'invite_template') TemplateModel? inviteTemplate,@TemplateNameConverter()@JsonKey(name: 'confirmed_template') String? confirmedTemplate,@TemplateNameConverter()@JsonKey(name: 'declined_template') String? declinedTemplate,@JsonKey(name: 'workflow_state') String? workflowState,@JsonKey(name: 'is_featured') int? isFeatured, String? status,@JsonKey(name: 'guest_list') List<GuestModel>? guestList,@JsonKey(name: 'guest_report') GuestReportModel? guestReport,@JsonKey(name: 'checkin_stats') GuestReportModel? checkinStats,@JsonKey(name: 'guest_stats') GuestStatsModel? guestStats,@TemplateNameConverter()@JsonKey(name: 'reminder_template') String? reminderTemplate,@JsonKey(name: 'is_upcoming') bool? isUpcoming,@JsonKey(name: 'checkin_status') String? checkinStatus
 });
 
 
-$GuestReportModelCopyWith<$Res>? get guestReport;$GuestReportModelCopyWith<$Res>? get checkinStats;$GuestStatsModelCopyWith<$Res>? get guestStats;
+$TemplateModelCopyWith<$Res>? get inviteTemplate;$GuestReportModelCopyWith<$Res>? get guestReport;$GuestReportModelCopyWith<$Res>? get checkinStats;$GuestStatsModelCopyWith<$Res>? get guestStats;
 
 }
 /// @nodoc
@@ -88,7 +88,7 @@ as String?,showQr: freezed == showQr ? _self.showQr : showQr // ignore: cast_nul
 as int?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,image: freezed == image ? _self.image : image // ignore: cast_nullable_to_non_nullable
 as File?,inviteTemplate: freezed == inviteTemplate ? _self.inviteTemplate : inviteTemplate // ignore: cast_nullable_to_non_nullable
-as String?,confirmedTemplate: freezed == confirmedTemplate ? _self.confirmedTemplate : confirmedTemplate // ignore: cast_nullable_to_non_nullable
+as TemplateModel?,confirmedTemplate: freezed == confirmedTemplate ? _self.confirmedTemplate : confirmedTemplate // ignore: cast_nullable_to_non_nullable
 as String?,declinedTemplate: freezed == declinedTemplate ? _self.declinedTemplate : declinedTemplate // ignore: cast_nullable_to_non_nullable
 as String?,workflowState: freezed == workflowState ? _self.workflowState : workflowState // ignore: cast_nullable_to_non_nullable
 as String?,isFeatured: freezed == isFeatured ? _self.isFeatured : isFeatured // ignore: cast_nullable_to_non_nullable
@@ -104,6 +104,18 @@ as String?,
   ));
 }
 /// Create a copy of EventModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TemplateModelCopyWith<$Res>? get inviteTemplate {
+    if (_self.inviteTemplate == null) {
+    return null;
+  }
+
+  return $TemplateModelCopyWith<$Res>(_self.inviteTemplate!, (value) {
+    return _then(_self.copyWith(inviteTemplate: value));
+  });
+}/// Create a copy of EventModel
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -221,7 +233,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'event_id')  String? eventId, @JsonKey(name: 'date_time')  String? dateTime,  String? title, @JsonKey(name: 'hosted_by')  String? hostedBy,  String? type,  String? language,  String? role, @JsonKey(name: 'longitude')  String? mapLongitude, @JsonKey(name: 'latitude')  String? mapLatitude, @JsonKey(name: 'map_link')  String? mapLink, @JsonKey(name: 'location_name')  String? locationName, @JsonKey(name: 'show_qr')  int? showQr, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(includeFromJson: false)  File? image, @JsonKey(name: 'invite_template')  String? inviteTemplate, @JsonKey(name: 'confirmed_template')  String? confirmedTemplate, @JsonKey(name: 'declined_template')  String? declinedTemplate, @JsonKey(name: 'workflow_state')  String? workflowState, @JsonKey(name: 'is_featured')  int? isFeatured,  String? status, @JsonKey(name: 'guest_list')  List<GuestModel>? guestList, @JsonKey(name: 'guest_report')  GuestReportModel? guestReport, @JsonKey(name: 'checkin_stats')  GuestReportModel? checkinStats, @JsonKey(name: 'guest_stats')  GuestStatsModel? guestStats, @JsonKey(name: 'reminder_template')  String? reminderTemplate, @JsonKey(name: 'is_upcoming')  bool? isUpcoming, @JsonKey(name: 'checkin_status')  String? checkinStatus)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'event_id')  String? eventId, @JsonKey(name: 'date_time')  String? dateTime,  String? title, @JsonKey(name: 'hosted_by')  String? hostedBy,  String? type,  String? language,  String? role, @JsonKey(name: 'longitude')  String? mapLongitude, @JsonKey(name: 'latitude')  String? mapLatitude, @JsonKey(name: 'map_link')  String? mapLink, @JsonKey(name: 'location_name')  String? locationName, @JsonKey(name: 'show_qr')  int? showQr, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(includeFromJson: false)  File? image, @InviteTemplateConverter()@JsonKey(name: 'invite_template')  TemplateModel? inviteTemplate, @TemplateNameConverter()@JsonKey(name: 'confirmed_template')  String? confirmedTemplate, @TemplateNameConverter()@JsonKey(name: 'declined_template')  String? declinedTemplate, @JsonKey(name: 'workflow_state')  String? workflowState, @JsonKey(name: 'is_featured')  int? isFeatured,  String? status, @JsonKey(name: 'guest_list')  List<GuestModel>? guestList, @JsonKey(name: 'guest_report')  GuestReportModel? guestReport, @JsonKey(name: 'checkin_stats')  GuestReportModel? checkinStats, @JsonKey(name: 'guest_stats')  GuestStatsModel? guestStats, @TemplateNameConverter()@JsonKey(name: 'reminder_template')  String? reminderTemplate, @JsonKey(name: 'is_upcoming')  bool? isUpcoming, @JsonKey(name: 'checkin_status')  String? checkinStatus)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EventModel() when $default != null:
 return $default(_that.eventId,_that.dateTime,_that.title,_that.hostedBy,_that.type,_that.language,_that.role,_that.mapLongitude,_that.mapLatitude,_that.mapLink,_that.locationName,_that.showQr,_that.imageUrl,_that.image,_that.inviteTemplate,_that.confirmedTemplate,_that.declinedTemplate,_that.workflowState,_that.isFeatured,_that.status,_that.guestList,_that.guestReport,_that.checkinStats,_that.guestStats,_that.reminderTemplate,_that.isUpcoming,_that.checkinStatus);case _:
@@ -242,7 +254,7 @@ return $default(_that.eventId,_that.dateTime,_that.title,_that.hostedBy,_that.ty
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'event_id')  String? eventId, @JsonKey(name: 'date_time')  String? dateTime,  String? title, @JsonKey(name: 'hosted_by')  String? hostedBy,  String? type,  String? language,  String? role, @JsonKey(name: 'longitude')  String? mapLongitude, @JsonKey(name: 'latitude')  String? mapLatitude, @JsonKey(name: 'map_link')  String? mapLink, @JsonKey(name: 'location_name')  String? locationName, @JsonKey(name: 'show_qr')  int? showQr, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(includeFromJson: false)  File? image, @JsonKey(name: 'invite_template')  String? inviteTemplate, @JsonKey(name: 'confirmed_template')  String? confirmedTemplate, @JsonKey(name: 'declined_template')  String? declinedTemplate, @JsonKey(name: 'workflow_state')  String? workflowState, @JsonKey(name: 'is_featured')  int? isFeatured,  String? status, @JsonKey(name: 'guest_list')  List<GuestModel>? guestList, @JsonKey(name: 'guest_report')  GuestReportModel? guestReport, @JsonKey(name: 'checkin_stats')  GuestReportModel? checkinStats, @JsonKey(name: 'guest_stats')  GuestStatsModel? guestStats, @JsonKey(name: 'reminder_template')  String? reminderTemplate, @JsonKey(name: 'is_upcoming')  bool? isUpcoming, @JsonKey(name: 'checkin_status')  String? checkinStatus)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'event_id')  String? eventId, @JsonKey(name: 'date_time')  String? dateTime,  String? title, @JsonKey(name: 'hosted_by')  String? hostedBy,  String? type,  String? language,  String? role, @JsonKey(name: 'longitude')  String? mapLongitude, @JsonKey(name: 'latitude')  String? mapLatitude, @JsonKey(name: 'map_link')  String? mapLink, @JsonKey(name: 'location_name')  String? locationName, @JsonKey(name: 'show_qr')  int? showQr, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(includeFromJson: false)  File? image, @InviteTemplateConverter()@JsonKey(name: 'invite_template')  TemplateModel? inviteTemplate, @TemplateNameConverter()@JsonKey(name: 'confirmed_template')  String? confirmedTemplate, @TemplateNameConverter()@JsonKey(name: 'declined_template')  String? declinedTemplate, @JsonKey(name: 'workflow_state')  String? workflowState, @JsonKey(name: 'is_featured')  int? isFeatured,  String? status, @JsonKey(name: 'guest_list')  List<GuestModel>? guestList, @JsonKey(name: 'guest_report')  GuestReportModel? guestReport, @JsonKey(name: 'checkin_stats')  GuestReportModel? checkinStats, @JsonKey(name: 'guest_stats')  GuestStatsModel? guestStats, @TemplateNameConverter()@JsonKey(name: 'reminder_template')  String? reminderTemplate, @JsonKey(name: 'is_upcoming')  bool? isUpcoming, @JsonKey(name: 'checkin_status')  String? checkinStatus)  $default,) {final _that = this;
 switch (_that) {
 case _EventModel():
 return $default(_that.eventId,_that.dateTime,_that.title,_that.hostedBy,_that.type,_that.language,_that.role,_that.mapLongitude,_that.mapLatitude,_that.mapLink,_that.locationName,_that.showQr,_that.imageUrl,_that.image,_that.inviteTemplate,_that.confirmedTemplate,_that.declinedTemplate,_that.workflowState,_that.isFeatured,_that.status,_that.guestList,_that.guestReport,_that.checkinStats,_that.guestStats,_that.reminderTemplate,_that.isUpcoming,_that.checkinStatus);case _:
@@ -262,7 +274,7 @@ return $default(_that.eventId,_that.dateTime,_that.title,_that.hostedBy,_that.ty
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'event_id')  String? eventId, @JsonKey(name: 'date_time')  String? dateTime,  String? title, @JsonKey(name: 'hosted_by')  String? hostedBy,  String? type,  String? language,  String? role, @JsonKey(name: 'longitude')  String? mapLongitude, @JsonKey(name: 'latitude')  String? mapLatitude, @JsonKey(name: 'map_link')  String? mapLink, @JsonKey(name: 'location_name')  String? locationName, @JsonKey(name: 'show_qr')  int? showQr, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(includeFromJson: false)  File? image, @JsonKey(name: 'invite_template')  String? inviteTemplate, @JsonKey(name: 'confirmed_template')  String? confirmedTemplate, @JsonKey(name: 'declined_template')  String? declinedTemplate, @JsonKey(name: 'workflow_state')  String? workflowState, @JsonKey(name: 'is_featured')  int? isFeatured,  String? status, @JsonKey(name: 'guest_list')  List<GuestModel>? guestList, @JsonKey(name: 'guest_report')  GuestReportModel? guestReport, @JsonKey(name: 'checkin_stats')  GuestReportModel? checkinStats, @JsonKey(name: 'guest_stats')  GuestStatsModel? guestStats, @JsonKey(name: 'reminder_template')  String? reminderTemplate, @JsonKey(name: 'is_upcoming')  bool? isUpcoming, @JsonKey(name: 'checkin_status')  String? checkinStatus)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'event_id')  String? eventId, @JsonKey(name: 'date_time')  String? dateTime,  String? title, @JsonKey(name: 'hosted_by')  String? hostedBy,  String? type,  String? language,  String? role, @JsonKey(name: 'longitude')  String? mapLongitude, @JsonKey(name: 'latitude')  String? mapLatitude, @JsonKey(name: 'map_link')  String? mapLink, @JsonKey(name: 'location_name')  String? locationName, @JsonKey(name: 'show_qr')  int? showQr, @JsonKey(name: 'image_url')  String? imageUrl, @JsonKey(includeFromJson: false)  File? image, @InviteTemplateConverter()@JsonKey(name: 'invite_template')  TemplateModel? inviteTemplate, @TemplateNameConverter()@JsonKey(name: 'confirmed_template')  String? confirmedTemplate, @TemplateNameConverter()@JsonKey(name: 'declined_template')  String? declinedTemplate, @JsonKey(name: 'workflow_state')  String? workflowState, @JsonKey(name: 'is_featured')  int? isFeatured,  String? status, @JsonKey(name: 'guest_list')  List<GuestModel>? guestList, @JsonKey(name: 'guest_report')  GuestReportModel? guestReport, @JsonKey(name: 'checkin_stats')  GuestReportModel? checkinStats, @JsonKey(name: 'guest_stats')  GuestStatsModel? guestStats, @TemplateNameConverter()@JsonKey(name: 'reminder_template')  String? reminderTemplate, @JsonKey(name: 'is_upcoming')  bool? isUpcoming, @JsonKey(name: 'checkin_status')  String? checkinStatus)?  $default,) {final _that = this;
 switch (_that) {
 case _EventModel() when $default != null:
 return $default(_that.eventId,_that.dateTime,_that.title,_that.hostedBy,_that.type,_that.language,_that.role,_that.mapLongitude,_that.mapLatitude,_that.mapLink,_that.locationName,_that.showQr,_that.imageUrl,_that.image,_that.inviteTemplate,_that.confirmedTemplate,_that.declinedTemplate,_that.workflowState,_that.isFeatured,_that.status,_that.guestList,_that.guestReport,_that.checkinStats,_that.guestStats,_that.reminderTemplate,_that.isUpcoming,_that.checkinStatus);case _:
@@ -277,7 +289,7 @@ return $default(_that.eventId,_that.dateTime,_that.title,_that.hostedBy,_that.ty
 @JsonSerializable()
 
 class _EventModel implements EventModel {
-  const _EventModel({@JsonKey(name: 'event_id') this.eventId, @JsonKey(name: 'date_time') this.dateTime, this.title, @JsonKey(name: 'hosted_by') this.hostedBy, this.type, this.language, this.role, @JsonKey(name: 'longitude') this.mapLongitude, @JsonKey(name: 'latitude') this.mapLatitude, @JsonKey(name: 'map_link') this.mapLink, @JsonKey(name: 'location_name') this.locationName, @JsonKey(name: 'show_qr') this.showQr, @JsonKey(name: 'image_url') this.imageUrl, @JsonKey(includeFromJson: false) this.image, @JsonKey(name: 'invite_template') this.inviteTemplate, @JsonKey(name: 'confirmed_template') this.confirmedTemplate, @JsonKey(name: 'declined_template') this.declinedTemplate, @JsonKey(name: 'workflow_state') this.workflowState, @JsonKey(name: 'is_featured') this.isFeatured, this.status, @JsonKey(name: 'guest_list')  List<GuestModel>? guestList, @JsonKey(name: 'guest_report') this.guestReport, @JsonKey(name: 'checkin_stats') this.checkinStats, @JsonKey(name: 'guest_stats') this.guestStats, @JsonKey(name: 'reminder_template') this.reminderTemplate, @JsonKey(name: 'is_upcoming') this.isUpcoming, @JsonKey(name: 'checkin_status') this.checkinStatus}): _guestList = guestList;
+  const _EventModel({@JsonKey(name: 'event_id') this.eventId, @JsonKey(name: 'date_time') this.dateTime, this.title, @JsonKey(name: 'hosted_by') this.hostedBy, this.type, this.language, this.role, @JsonKey(name: 'longitude') this.mapLongitude, @JsonKey(name: 'latitude') this.mapLatitude, @JsonKey(name: 'map_link') this.mapLink, @JsonKey(name: 'location_name') this.locationName, @JsonKey(name: 'show_qr') this.showQr, @JsonKey(name: 'image_url') this.imageUrl, @JsonKey(includeFromJson: false) this.image, @InviteTemplateConverter()@JsonKey(name: 'invite_template') this.inviteTemplate, @TemplateNameConverter()@JsonKey(name: 'confirmed_template') this.confirmedTemplate, @TemplateNameConverter()@JsonKey(name: 'declined_template') this.declinedTemplate, @JsonKey(name: 'workflow_state') this.workflowState, @JsonKey(name: 'is_featured') this.isFeatured, this.status, @JsonKey(name: 'guest_list')  List<GuestModel>? guestList, @JsonKey(name: 'guest_report') this.guestReport, @JsonKey(name: 'checkin_stats') this.checkinStats, @JsonKey(name: 'guest_stats') this.guestStats, @TemplateNameConverter()@JsonKey(name: 'reminder_template') this.reminderTemplate, @JsonKey(name: 'is_upcoming') this.isUpcoming, @JsonKey(name: 'checkin_status') this.checkinStatus}): _guestList = guestList;
   factory _EventModel.fromJson(Map<String, dynamic> json) => _$EventModelFromJson(json);
 
 @override@JsonKey(name: 'event_id') final  String? eventId;
@@ -294,9 +306,9 @@ class _EventModel implements EventModel {
 @override@JsonKey(name: 'show_qr') final  int? showQr;
 @override@JsonKey(name: 'image_url') final  String? imageUrl;
 @override@JsonKey(includeFromJson: false) final  File? image;
-@override@JsonKey(name: 'invite_template') final  String? inviteTemplate;
-@override@JsonKey(name: 'confirmed_template') final  String? confirmedTemplate;
-@override@JsonKey(name: 'declined_template') final  String? declinedTemplate;
+@override@InviteTemplateConverter()@JsonKey(name: 'invite_template') final  TemplateModel? inviteTemplate;
+@override@TemplateNameConverter()@JsonKey(name: 'confirmed_template') final  String? confirmedTemplate;
+@override@TemplateNameConverter()@JsonKey(name: 'declined_template') final  String? declinedTemplate;
 @override@JsonKey(name: 'workflow_state') final  String? workflowState;
 @override@JsonKey(name: 'is_featured') final  int? isFeatured;
 @override final  String? status;
@@ -312,7 +324,7 @@ class _EventModel implements EventModel {
 @override@JsonKey(name: 'guest_report') final  GuestReportModel? guestReport;
 @override@JsonKey(name: 'checkin_stats') final  GuestReportModel? checkinStats;
 @override@JsonKey(name: 'guest_stats') final  GuestStatsModel? guestStats;
-@override@JsonKey(name: 'reminder_template') final  String? reminderTemplate;
+@override@TemplateNameConverter()@JsonKey(name: 'reminder_template') final  String? reminderTemplate;
 @override@JsonKey(name: 'is_upcoming') final  bool? isUpcoming;
 @override@JsonKey(name: 'checkin_status') final  String? checkinStatus;
 
@@ -351,11 +363,11 @@ abstract mixin class _$EventModelCopyWith<$Res> implements $EventModelCopyWith<$
   factory _$EventModelCopyWith(_EventModel value, $Res Function(_EventModel) _then) = __$EventModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'event_id') String? eventId,@JsonKey(name: 'date_time') String? dateTime, String? title,@JsonKey(name: 'hosted_by') String? hostedBy, String? type, String? language, String? role,@JsonKey(name: 'longitude') String? mapLongitude,@JsonKey(name: 'latitude') String? mapLatitude,@JsonKey(name: 'map_link') String? mapLink,@JsonKey(name: 'location_name') String? locationName,@JsonKey(name: 'show_qr') int? showQr,@JsonKey(name: 'image_url') String? imageUrl,@JsonKey(includeFromJson: false) File? image,@JsonKey(name: 'invite_template') String? inviteTemplate,@JsonKey(name: 'confirmed_template') String? confirmedTemplate,@JsonKey(name: 'declined_template') String? declinedTemplate,@JsonKey(name: 'workflow_state') String? workflowState,@JsonKey(name: 'is_featured') int? isFeatured, String? status,@JsonKey(name: 'guest_list') List<GuestModel>? guestList,@JsonKey(name: 'guest_report') GuestReportModel? guestReport,@JsonKey(name: 'checkin_stats') GuestReportModel? checkinStats,@JsonKey(name: 'guest_stats') GuestStatsModel? guestStats,@JsonKey(name: 'reminder_template') String? reminderTemplate,@JsonKey(name: 'is_upcoming') bool? isUpcoming,@JsonKey(name: 'checkin_status') String? checkinStatus
+@JsonKey(name: 'event_id') String? eventId,@JsonKey(name: 'date_time') String? dateTime, String? title,@JsonKey(name: 'hosted_by') String? hostedBy, String? type, String? language, String? role,@JsonKey(name: 'longitude') String? mapLongitude,@JsonKey(name: 'latitude') String? mapLatitude,@JsonKey(name: 'map_link') String? mapLink,@JsonKey(name: 'location_name') String? locationName,@JsonKey(name: 'show_qr') int? showQr,@JsonKey(name: 'image_url') String? imageUrl,@JsonKey(includeFromJson: false) File? image,@InviteTemplateConverter()@JsonKey(name: 'invite_template') TemplateModel? inviteTemplate,@TemplateNameConverter()@JsonKey(name: 'confirmed_template') String? confirmedTemplate,@TemplateNameConverter()@JsonKey(name: 'declined_template') String? declinedTemplate,@JsonKey(name: 'workflow_state') String? workflowState,@JsonKey(name: 'is_featured') int? isFeatured, String? status,@JsonKey(name: 'guest_list') List<GuestModel>? guestList,@JsonKey(name: 'guest_report') GuestReportModel? guestReport,@JsonKey(name: 'checkin_stats') GuestReportModel? checkinStats,@JsonKey(name: 'guest_stats') GuestStatsModel? guestStats,@TemplateNameConverter()@JsonKey(name: 'reminder_template') String? reminderTemplate,@JsonKey(name: 'is_upcoming') bool? isUpcoming,@JsonKey(name: 'checkin_status') String? checkinStatus
 });
 
 
-@override $GuestReportModelCopyWith<$Res>? get guestReport;@override $GuestReportModelCopyWith<$Res>? get checkinStats;@override $GuestStatsModelCopyWith<$Res>? get guestStats;
+@override $TemplateModelCopyWith<$Res>? get inviteTemplate;@override $GuestReportModelCopyWith<$Res>? get guestReport;@override $GuestReportModelCopyWith<$Res>? get checkinStats;@override $GuestStatsModelCopyWith<$Res>? get guestStats;
 
 }
 /// @nodoc
@@ -385,7 +397,7 @@ as String?,showQr: freezed == showQr ? _self.showQr : showQr // ignore: cast_nul
 as int?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,image: freezed == image ? _self.image : image // ignore: cast_nullable_to_non_nullable
 as File?,inviteTemplate: freezed == inviteTemplate ? _self.inviteTemplate : inviteTemplate // ignore: cast_nullable_to_non_nullable
-as String?,confirmedTemplate: freezed == confirmedTemplate ? _self.confirmedTemplate : confirmedTemplate // ignore: cast_nullable_to_non_nullable
+as TemplateModel?,confirmedTemplate: freezed == confirmedTemplate ? _self.confirmedTemplate : confirmedTemplate // ignore: cast_nullable_to_non_nullable
 as String?,declinedTemplate: freezed == declinedTemplate ? _self.declinedTemplate : declinedTemplate // ignore: cast_nullable_to_non_nullable
 as String?,workflowState: freezed == workflowState ? _self.workflowState : workflowState // ignore: cast_nullable_to_non_nullable
 as String?,isFeatured: freezed == isFeatured ? _self.isFeatured : isFeatured // ignore: cast_nullable_to_non_nullable
@@ -402,6 +414,18 @@ as String?,
 }
 
 /// Create a copy of EventModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TemplateModelCopyWith<$Res>? get inviteTemplate {
+    if (_self.inviteTemplate == null) {
+    return null;
+  }
+
+  return $TemplateModelCopyWith<$Res>(_self.inviteTemplate!, (value) {
+    return _then(_self.copyWith(inviteTemplate: value));
+  });
+}/// Create a copy of EventModel
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')

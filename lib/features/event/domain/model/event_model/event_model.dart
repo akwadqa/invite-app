@@ -3,6 +3,9 @@ import 'dart:io';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:invit/features/event_details/domain/model/guest_report_model.dart';
 import 'package:invit/features/event_details/domain/model/guest_stats_model.dart';
+import 'package:invit/features/event/domain/model/event_model/invite_template_converter.dart';
+import 'package:invit/features/event/domain/model/event_model/template_name_converter.dart';
+import 'package:invit/features/event/domain/model/template%20model/template_model.dart';
 
 part 'event_model.g.dart';
 part 'event_model.freezed.dart';
@@ -24,9 +27,15 @@ abstract class EventModel with _$EventModel {
     @JsonKey(name: 'show_qr') int? showQr,
     @JsonKey(name: 'image_url') String? imageUrl,
     @JsonKey(includeFromJson: false) File? image,
-    @JsonKey(name: 'invite_template') String? inviteTemplate,
-    @JsonKey(name: 'confirmed_template') String? confirmedTemplate,
-    @JsonKey(name: 'declined_template') String? declinedTemplate,
+    @InviteTemplateConverter()
+    @JsonKey(name: 'invite_template')
+    TemplateModel? inviteTemplate,
+    @TemplateNameConverter()
+    @JsonKey(name: 'confirmed_template')
+    String? confirmedTemplate,
+    @TemplateNameConverter()
+    @JsonKey(name: 'declined_template')
+    String? declinedTemplate,
     @JsonKey(name: 'workflow_state') String? workflowState,
     @JsonKey(name: 'is_featured') int? isFeatured,
     String? status,
@@ -36,7 +45,9 @@ abstract class EventModel with _$EventModel {
     @JsonKey(name: 'guest_report') GuestReportModel? guestReport,
     @JsonKey(name: 'checkin_stats') GuestReportModel? checkinStats,
     @JsonKey(name: 'guest_stats') GuestStatsModel? guestStats,
-    @JsonKey(name: 'reminder_template') String? reminderTemplate,
+    @TemplateNameConverter()
+    @JsonKey(name: 'reminder_template')
+    String? reminderTemplate,
     @JsonKey(name: 'is_upcoming') bool? isUpcoming,
     @JsonKey(name: 'checkin_status') String? checkinStatus,
     // @JsonKey(name: 'operators') List<HandlerModel>? operators,

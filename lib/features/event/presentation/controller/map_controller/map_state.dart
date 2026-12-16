@@ -15,12 +15,17 @@ class MapState {
   /// "Use my location" action; `AsyncData(null)` means idle.
   final AsyncValue<LatLng?> currentLocation;
 
+  /// The place of a Google Maps link (or `lat, lng`) pasted in the search;
+  /// `AsyncData(null)` when the search holds no link.
+  final AsyncValue<PastedPlace?> pastedPlace;
+
   MapState({
     required this.latLng,
     required this.initialLatLng,
     required this.selectedPlace,
     required this.predictions,
     this.currentLocation = const AsyncData(null),
+    this.pastedPlace = const AsyncData(null),
   });
 
   factory MapState.init() => MapState(
@@ -36,6 +41,7 @@ class MapState {
     AsyncValue<SelectedPlace>? selectedPlace,
     AsyncValue<List<Prediction>>? predictions,
     AsyncValue<LatLng?>? currentLocation,
+    AsyncValue<PastedPlace?>? pastedPlace,
   }) {
     return MapState(
       latLng: latLng ?? this.latLng,
@@ -43,6 +49,7 @@ class MapState {
       selectedPlace: selectedPlace ?? this.selectedPlace,
       predictions: predictions ?? this.predictions,
       currentLocation: currentLocation ?? this.currentLocation,
+      pastedPlace: pastedPlace ?? this.pastedPlace,
     );
   }
 }
@@ -57,4 +64,12 @@ class SelectedPlace {
     required this.mapLink,
     required this.locationName,
   });
+}
+
+/// A point read from a pasted Google Maps link, with the name to show.
+class PastedPlace {
+  const PastedPlace({required this.latLng, required this.name});
+
+  final LatLng latLng;
+  final String name;
 }

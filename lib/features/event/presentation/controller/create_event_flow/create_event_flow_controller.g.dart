@@ -48,7 +48,7 @@ final class CreateEventFlowControllerProvider
 }
 
 String _$createEventFlowControllerHash() =>
-    r'c6a9e73f9fda7d2a563883e32d0dd1f0b1467a87';
+    r'cfeffcc52b9861c45bc2a1c10c353863457845ab';
 
 /// Holds everything the six "create event" screens collect. It lives while
 /// any of those screens is on the stack, so leaving the flow resets it.

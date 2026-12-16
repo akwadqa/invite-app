@@ -453,7 +453,7 @@ class CreateEventFlowController extends _$CreateEventFlowController {
       mapLongitude: location?.longitude,
       mapLink: location?.mapLink,
       hostedBy: state.hostedBy,
-      inviteTemplate: state.templateName,
+      inviteTemplate: state.selectedTemplate,
       image: state.image,
       guestList: state.guests.map(_toGuestModel).toList(),
     );

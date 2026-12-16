@@ -2,7 +2,9 @@ import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:invit/features/event/domain/model/event_model/event_model.dart';
 import 'package:invit/features/event/presentation/controller/contacts_controller/contacts_state.dart';
 import 'package:invit/features/event/presentation/controller/update_event/update_event_controller.dart';
+import 'package:invit/features/event/presentation/utils/create_event_flow_constants.dart';
 import 'package:invit/features/event/presentation/utils/event_status.dart';
+import 'package:invit/features/event/presentation/utils/guest_phone_number.dart';
 import 'package:invit/features/event_details/presentation/controller/event_details_controller.dart';
 import 'package:invit/features/guest/data/repository/guest_repository.dart';
 import 'package:invit/features/guest/domain/model/update_guest_list_response/update_guest_list_response.dart';
@@ -126,6 +128,80 @@ class ContactsController extends _$ContactsController {
         .toList();
 
     state = AsyncData(currentState.copyWith(selectedContacts: updatedList));
+  }
+
+  static final RegExp _whitespace = RegExp(r'\s+');
+
+  /// Adds a guest typed in the add form, with a Qatari [nationalNumber].
+  AddGuestResult addGuest({
+    required String name,
+    required String nationalNumber,
+    required int seats,
+  }) {
+    final current = state.value;
+    if (current == null) return AddGuestResult.missingName;
+    final trimmedName = name.trim().replaceAll(_whitespace, ' ');
+    if (trimmedName.isEmpty) return AddGuestResult.missingName;
+    final phone = GuestPhoneNumber.fromQatarNumber(nationalNumber);
+    if (phone == null) return AddGuestResult.invalidPhone;
+    final exists = current.selectedContacts.any(
+      (guest) => _whatsappNumberOf(guest) == phone.whatsappNumber,
+    );
+    if (exists) return AddGuestResult.duplicate;
+
+    final id = const Uuid().v4();
+    final parts = trimmedName.split(' ');
+    final guest = SelectedContact(
+      id: id,
+      code: phone.dialCode,
+      count: seats,
+      contact: Contact(
+        id: id,
+        displayName: trimmedName,
+        name: Name(first: parts.first, last: parts.skip(1).join(' ')),
+        phones: [Phone(phone.number)],
+      ),
+    );
+    state = AsyncData(
+      current.copyWith(selectedContacts: [...current.selectedContacts, guest]),
+    );
+    return AddGuestResult.added;
+  }
+
+  /// Changes the seats of the guest [id], never below one.
+  void setSeats(String id, int seats) {
+    final current = state.value;
+    if (current == null || seats < CreateEventFlowConstants.defaultSeats) {
+      return;
+    }
+    state = AsyncData(
+      current.copyWith(
+        selectedContacts: [
+          for (final guest in current.selectedContacts)
+            guest.id == id ? guest.copyWith(count: seats) : guest,
+        ],
+      ),
+    );
+  }
+
+  /// Removes a guest who was not invited yet.
+  void removeGuest(String id) {
+    final current = state.value;
+    if (current == null) return;
+    state = AsyncData(
+      current.copyWith(
+        selectedContacts: current.selectedContacts
+            .where((guest) => guest.id != id || guest.isInvited)
+            .toList(),
+      ),
+    );
+  }
+
+  /// The `whatsapp_number` sent for [guest] (dial code and number).
+  String? _whatsappNumberOf(SelectedContact guest) {
+    final number = guest.contact.phones.firstOrNull?.number.replaceAll(' ', '');
+    if (number == null) return null;
+    return number.length > 11 ? number : '${guest.code ?? ''}$number';
   }
 
   Future<void> getContacts(String? search) async {
@@ -286,11 +362,7 @@ class ContactsController extends _$ContactsController {
           ? nameParts.sublist(1).join(' ')
           : null;
 
-      final number = (s.contact.phones.isNotEmpty)
-          ? s.contact.phones.first.number.replaceAll(' ', '').length > 11
-                ? s.contact.phones.first.number.replaceAll(' ', '')
-                : '${s.code}${s.contact.phones.first.number.replaceAll(' ', '')}'
-          : null;
+      final number = _whatsappNumberOf(s);
 
       return GuestModel(
         firstName: firstName,

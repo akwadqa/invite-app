@@ -20,7 +20,16 @@ import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 /// Name, mobile number and seats; Enter on the number adds the guest and
 /// moves back to the name for the next one.
 class CreateEventQuickAddScreenForm extends ConsumerStatefulWidget {
-  const CreateEventQuickAddScreenForm({super.key});
+  const CreateEventQuickAddScreenForm({super.key, this.onAdd});
+
+  /// Adds the guest somewhere else than the create event flow (e.g. the
+  /// guest list of an existing event).
+  final AddGuestResult Function({
+    required String name,
+    required String nationalNumber,
+    required int seats,
+  })?
+  onAdd;
 
   @override
   ConsumerState<CreateEventQuickAddScreenForm> createState() =>
@@ -80,9 +89,9 @@ class _CreateEventQuickAddScreenFormState
       );
       return;
     }
-    final result = ref
-        .read(createEventFlowControllerProvider.notifier)
-        .addGuest(
+    final result =
+        (widget.onAdd ??
+        ref.read(createEventFlowControllerProvider.notifier).addGuest)(
           name: _name.text,
           nationalNumber: QatarPhoneInputFormatter.digitsOf(_phone.text),
           seats: seats,
