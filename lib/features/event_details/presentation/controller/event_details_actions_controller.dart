@@ -10,7 +10,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'event_details_actions_controller.g.dart';
 
 /// One-off actions on an event: send a draft, resend failed invitations,
-/// resend one guest's invitation and remove a guest. Each one reloads the event when it succeeds.
+/// resend one guest's invitation, remove a guest and cancel a scheduled
+/// reminder. Each one reloads the event when it succeeds.
 @riverpod
 class EventDetailsActionsController extends _$EventDetailsActionsController {
   @override
@@ -86,6 +87,22 @@ class EventDetailsActionsController extends _$EventDetailsActionsController {
     } catch (error, stackTrace) {
       if (!ref.mounted) return;
       state = state.copyWith(removeGuest: AsyncError(error, stackTrace));
+    }
+  }
+
+  /// Cancels a reminder that has not been sent; nothing was charged for it.
+  Future<void> cancelScheduledReminder(String reminderId) async {
+    if (state.cancelReminder.isLoading) return;
+    final repository = ref.read(eventDetailsRepositoryProvider);
+    state = state.copyWith(cancelReminder: const AsyncLoading());
+    try {
+      await repository.cancelScheduledReminder(reminderId);
+      if (!ref.mounted) return;
+      state = state.copyWith(cancelReminder: AsyncData(reminderId));
+      _reloadEvent();
+    } catch (error, stackTrace) {
+      if (!ref.mounted) return;
+      state = state.copyWith(cancelReminder: AsyncError(error, stackTrace));
     }
   }
 

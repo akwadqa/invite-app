@@ -51,6 +51,9 @@ _EventModel _$EventModelFromJson(Map<String, dynamic> json) => _EventModel(
   ),
   isUpcoming: json['is_upcoming'] as bool?,
   checkinStatus: json['checkin_status'] as String?,
+  scheduledReminders: (json['scheduled_reminders'] as List<dynamic>?)
+      ?.map((e) => ScheduledReminderModel.fromJson(e as Map<String, dynamic>))
+      .toList(),
 );
 
 Map<String, dynamic> _$EventModelToJson(_EventModel instance) =>
@@ -89,6 +92,7 @@ Map<String, dynamic> _$EventModelToJson(_EventModel instance) =>
       ),
       'is_upcoming': instance.isUpcoming,
       'checkin_status': instance.checkinStatus,
+      'scheduled_reminders': instance.scheduledReminders,
     };
 
 _GuestModel _$GuestModelFromJson(Map<String, dynamic> json) => _GuestModel(

@@ -8,8 +8,11 @@ import 'package:invit/features/event/presentation/screens/update_event/update_ev
 import 'package:invit/features/event/presentation/screens/update_event/update_guest_list_screen.dart';
 import 'package:invit/features/event_details/presentation/screens/event_details_screen.dart';
 import 'package:invit/features/event_details/presentation/screens/resend_failed_screen.dart';
+import 'package:invit/features/event_details/presentation/screens/schedule_reminder_screen.dart';
+import 'package:invit/features/event_details/presentation/screens/scheduled_reminders_screen.dart';
 import 'package:invit/features/event_details/presentation/screens/send_reminder_screen.dart';
 import 'package:invit/features/event_details/presentation/utils/reminder_audience.dart';
+import 'package:invit/features/event_details/presentation/utils/schedule_reminder_screen_args.dart';
 import 'package:invit/features/guest/presentation/screens/edit_guest_screen.dart';
 import 'package:invit/features/guest/presentation/utils/edit_guest_screen_args.dart';
 import 'package:invit/features/guest/presentation/screens/guests_screen.dart';
@@ -293,6 +296,16 @@ class AppRouter {
         _createEventRouteFrom(
           AppRoutes.resendFailedScreen,
           (state) => ResendFailedScreen(occasionId: '${state.extra}'),
+        ),
+        _createEventRouteFrom(
+          AppRoutes.scheduledRemindersScreen,
+          (state) => ScheduledRemindersScreen(occasionId: '${state.extra}'),
+        ),
+        _createEventRouteFrom(
+          AppRoutes.scheduleReminderScreen,
+          (state) => ScheduleReminderScreen(
+            args: ScheduleReminderScreenArgs.from(state.extra),
+          ),
         ),
         GoRoute(
           path: AppRoutes.guestsScreen,

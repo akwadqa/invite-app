@@ -212,7 +212,7 @@ class _ConfirmDialog extends StatelessWidget {
         ),
         FilledButton(
           style: destructive
-              ? FilledButton.styleFrom(backgroundColor: Colors.red)
+              ? FilledButton.styleFrom(backgroundColor: AppColors.dangerInk)
               : null,
           onPressed: () => Navigator.pop(context, true),
           child: Text(confirmText),

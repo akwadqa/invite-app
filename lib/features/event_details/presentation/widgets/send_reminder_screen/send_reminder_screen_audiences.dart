@@ -1,38 +1,29 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:invit/features/event_details/domain/model/guest_report_model.dart';
-import 'package:invit/features/event_details/presentation/controller/event_details_controller.dart';
-import 'package:invit/features/event_details/presentation/controller/send_reminder_controller.dart';
 import 'package:invit/features/event_details/presentation/utils/reminder_audience.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 
-/// The options for who gets the message, two to a row.
-class SendReminderScreenAudiences extends ConsumerWidget {
-  const SendReminderScreenAudiences({super.key, required this.args});
+/// The options for who gets the message, two to a row, with the number of
+/// guests of [report] in each.
+class SendReminderScreenAudiences extends StatelessWidget {
+  const SendReminderScreenAudiences({
+    super.key,
+    required this.report,
+    required this.selected,
+    required this.onSelected,
+  });
 
-  final SendReminderScreenArgs args;
+  final GuestReportModel report;
+  final ReminderAudience selected;
+  final ValueChanged<ReminderAudience> onSelected;
 
   static const int _perRow = 2;
   static const double _gap = 8;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final report = ref.watch(
-      eventDetailsControllerProvider(
-        ocassionId: args.occasionId,
-      ).select((event) => event.value?.guestReport ?? const GuestReportModel()),
-    );
-    final selected = ref.watch(
-      sendReminderControllerProvider(
-        args.occasionId,
-        args.audience,
-      ).select((state) => state.audience),
-    );
-    final notifier = ref.read(
-      sendReminderControllerProvider(args.occasionId, args.audience).notifier,
-    );
+  Widget build(BuildContext context) {
     // Only the guests who have not replied and the confirmed ones are offered.
     const audiences = [ReminderAudience.noReply, ReminderAudience.confirmed];
 
@@ -52,7 +43,7 @@ class SendReminderScreenAudiences extends ConsumerWidget {
                             audience: audiences[start + i],
                             count: audiences[start + i].countIn(report),
                             isSelected: audiences[start + i] == selected,
-                            onTap: () => notifier.select(audiences[start + i]),
+                            onTap: () => onSelected(audiences[start + i]),
                           )
                         : const SizedBox.shrink(),
                   ),

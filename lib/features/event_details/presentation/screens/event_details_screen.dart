@@ -10,6 +10,7 @@ import 'package:invit/features/event_details/presentation/widgets/event_details_
 import 'package:invit/features/event_details/presentation/widgets/event_details_screen/event_details_screen_replies_card.dart';
 import 'package:invit/features/event_details/presentation/widgets/event_details_screen/event_details_screen_tiles.dart';
 import 'package:invit/features/event_details/presentation/utils/reminder_audience.dart';
+import 'package:invit/features/event_details/presentation/utils/scheduled_reminder_status.dart';
 import 'package:invit/features/guest/presentation/utils/guest_reply_status.dart';
 import 'package:invit/features/guest/presentation/utils/guests_screen_args.dart';
 import 'package:invit/features/home/presentation/controller/home_controller.dart';
@@ -198,6 +199,15 @@ class _EventDetailsScreenBody extends ConsumerWidget {
     final report = event.guestReport ?? const GuestReportModel();
     final isDraft = event.status == _draftStatus;
     final noReply = report.pending + report.notSent;
+    final scheduled =
+        event.scheduledReminders
+            ?.where(
+              (reminder) =>
+                  ScheduledReminderStatus.of(reminder.status) ==
+                  ScheduledReminderStatus.scheduled,
+            )
+            .length ??
+        0;
     final balance = ref.watch(
       homeControllerProvider.select((home) => home.value?.remainingBalance),
     );
@@ -275,6 +285,18 @@ class _EventDetailsScreenBody extends ConsumerWidget {
               message: noReply > 0 ? 'details_remind_suffix'.tr() : '',
               actionLabel: 'details_remind'.tr(),
               onAction: () => _openReminder(context, ReminderAudience.noReply),
+            ),
+            const SizedBox(height: _gap),
+            EventDetailsScreenTile(
+              icon: Assets.icons.clockIc,
+              title: 'scheduled_title'.tr(),
+              subtitle: scheduled > 0
+                  ? 'scheduled_tile_count'.tr(args: ['$scheduled'])
+                  : 'scheduled_tile_none'.tr(),
+              onTap: () => context.push(
+                AppRoutes.scheduledRemindersScreen,
+                extra: occasionId,
+              ),
             ),
           ],
         ],

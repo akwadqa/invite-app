@@ -19,7 +19,8 @@ mixin _$EventDetailsActionsState {
  AsyncValue<bool?> get sendInvitations;/// Resends the invitations that were not delivered.
  AsyncValue<RetryBulkResponse?> get resendFailed;/// Resends one guest's invitation.
  AsyncValue<ResendInvitationResultModel?> get resendInvitation;/// Removes one guest from the event.
- AsyncValue<String?> get removeGuest;
+ AsyncValue<String?> get removeGuest;/// Cancels one scheduled reminder; holds its id once cancelled.
+ AsyncValue<String?> get cancelReminder;
 /// Create a copy of EventDetailsActionsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,20 +32,20 @@ $EventDetailsActionsStateCopyWith<EventDetailsActionsState> get copyWith => _$Ev
 @override
 bool operator ==(Object other) {
   final _this = this as EventDetailsActionsState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventDetailsActionsState&&(identical(other.sendInvitations, _this.sendInvitations) || other.sendInvitations == _this.sendInvitations)&&(identical(other.resendFailed, _this.resendFailed) || other.resendFailed == _this.resendFailed)&&(identical(other.resendInvitation, _this.resendInvitation) || other.resendInvitation == _this.resendInvitation)&&(identical(other.removeGuest, _this.removeGuest) || other.removeGuest == _this.removeGuest));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventDetailsActionsState&&(identical(other.sendInvitations, _this.sendInvitations) || other.sendInvitations == _this.sendInvitations)&&(identical(other.resendFailed, _this.resendFailed) || other.resendFailed == _this.resendFailed)&&(identical(other.resendInvitation, _this.resendInvitation) || other.resendInvitation == _this.resendInvitation)&&(identical(other.removeGuest, _this.removeGuest) || other.removeGuest == _this.removeGuest)&&(identical(other.cancelReminder, _this.cancelReminder) || other.cancelReminder == _this.cancelReminder));
 }
 
 
 @override
 int get hashCode {
   final _this = this as EventDetailsActionsState;
-  return Object.hash(runtimeType,_this.sendInvitations,_this.resendFailed,_this.resendInvitation,_this.removeGuest);
+  return Object.hash(runtimeType,_this.sendInvitations,_this.resendFailed,_this.resendInvitation,_this.removeGuest,_this.cancelReminder);
 }
 
 @override
 String toString() {
   final _this = this as EventDetailsActionsState;
-  return 'EventDetailsActionsState(sendInvitations: ${_this.sendInvitations}, resendFailed: ${_this.resendFailed}, resendInvitation: ${_this.resendInvitation}, removeGuest: ${_this.removeGuest})';
+  return 'EventDetailsActionsState(sendInvitations: ${_this.sendInvitations}, resendFailed: ${_this.resendFailed}, resendInvitation: ${_this.resendInvitation}, removeGuest: ${_this.removeGuest}, cancelReminder: ${_this.cancelReminder})';
 }
 
 
@@ -55,7 +56,7 @@ abstract mixin class $EventDetailsActionsStateCopyWith<$Res>  {
   factory $EventDetailsActionsStateCopyWith(EventDetailsActionsState value, $Res Function(EventDetailsActionsState) _then) = _$EventDetailsActionsStateCopyWithImpl;
 @useResult
 $Res call({
- AsyncValue<bool?> sendInvitations, AsyncValue<RetryBulkResponse?> resendFailed, AsyncValue<ResendInvitationResultModel?> resendInvitation, AsyncValue<String?> removeGuest
+ AsyncValue<bool?> sendInvitations, AsyncValue<RetryBulkResponse?> resendFailed, AsyncValue<ResendInvitationResultModel?> resendInvitation, AsyncValue<String?> removeGuest, AsyncValue<String?> cancelReminder
 });
 
 
@@ -72,12 +73,13 @@ class _$EventDetailsActionsStateCopyWithImpl<$Res>
 
 /// Create a copy of EventDetailsActionsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? sendInvitations = null,Object? resendFailed = null,Object? resendInvitation = null,Object? removeGuest = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? sendInvitations = null,Object? resendFailed = null,Object? resendInvitation = null,Object? removeGuest = null,Object? cancelReminder = null,}) {
   return _then(EventDetailsActionsState(
 sendInvitations: null == sendInvitations ? _self.sendInvitations : sendInvitations // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool?>,resendFailed: null == resendFailed ? _self.resendFailed : resendFailed // ignore: cast_nullable_to_non_nullable
 as AsyncValue<RetryBulkResponse?>,resendInvitation: null == resendInvitation ? _self.resendInvitation : resendInvitation // ignore: cast_nullable_to_non_nullable
 as AsyncValue<ResendInvitationResultModel?>,removeGuest: null == removeGuest ? _self.removeGuest : removeGuest // ignore: cast_nullable_to_non_nullable
+as AsyncValue<String?>,cancelReminder: null == cancelReminder ? _self.cancelReminder : cancelReminder // ignore: cast_nullable_to_non_nullable
 as AsyncValue<String?>,
   ));
 }
@@ -163,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AsyncValue<bool?> sendInvitations,  AsyncValue<RetryBulkResponse?> resendFailed,  AsyncValue<ResendInvitationResultModel?> resendInvitation,  AsyncValue<String?> removeGuest)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AsyncValue<bool?> sendInvitations,  AsyncValue<RetryBulkResponse?> resendFailed,  AsyncValue<ResendInvitationResultModel?> resendInvitation,  AsyncValue<String?> removeGuest,  AsyncValue<String?> cancelReminder)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EventDetailsActionsState() when $default != null:
-return $default(_that.sendInvitations,_that.resendFailed,_that.resendInvitation,_that.removeGuest);case _:
+return $default(_that.sendInvitations,_that.resendFailed,_that.resendInvitation,_that.removeGuest,_that.cancelReminder);case _:
   return orElse();
 
 }
@@ -184,10 +186,10 @@ return $default(_that.sendInvitations,_that.resendFailed,_that.resendInvitation,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AsyncValue<bool?> sendInvitations,  AsyncValue<RetryBulkResponse?> resendFailed,  AsyncValue<ResendInvitationResultModel?> resendInvitation,  AsyncValue<String?> removeGuest)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AsyncValue<bool?> sendInvitations,  AsyncValue<RetryBulkResponse?> resendFailed,  AsyncValue<ResendInvitationResultModel?> resendInvitation,  AsyncValue<String?> removeGuest,  AsyncValue<String?> cancelReminder)  $default,) {final _that = this;
 switch (_that) {
 case _EventDetailsActionsState():
-return $default(_that.sendInvitations,_that.resendFailed,_that.resendInvitation,_that.removeGuest);case _:
+return $default(_that.sendInvitations,_that.resendFailed,_that.resendInvitation,_that.removeGuest,_that.cancelReminder);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +206,10 @@ return $default(_that.sendInvitations,_that.resendFailed,_that.resendInvitation,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AsyncValue<bool?> sendInvitations,  AsyncValue<RetryBulkResponse?> resendFailed,  AsyncValue<ResendInvitationResultModel?> resendInvitation,  AsyncValue<String?> removeGuest)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AsyncValue<bool?> sendInvitations,  AsyncValue<RetryBulkResponse?> resendFailed,  AsyncValue<ResendInvitationResultModel?> resendInvitation,  AsyncValue<String?> removeGuest,  AsyncValue<String?> cancelReminder)?  $default,) {final _that = this;
 switch (_that) {
 case _EventDetailsActionsState() when $default != null:
-return $default(_that.sendInvitations,_that.resendFailed,_that.resendInvitation,_that.removeGuest);case _:
+return $default(_that.sendInvitations,_that.resendFailed,_that.resendInvitation,_that.removeGuest,_that.cancelReminder);case _:
   return null;
 
 }
@@ -219,7 +221,7 @@ return $default(_that.sendInvitations,_that.resendFailed,_that.resendInvitation,
 
 
 class _EventDetailsActionsState implements EventDetailsActionsState {
-  const _EventDetailsActionsState({this.sendInvitations = const AsyncData(null), this.resendFailed = const AsyncData(null), this.resendInvitation = const AsyncData(null), this.removeGuest = const AsyncData(null)});
+  const _EventDetailsActionsState({this.sendInvitations = const AsyncData(null), this.resendFailed = const AsyncData(null), this.resendInvitation = const AsyncData(null), this.removeGuest = const AsyncData(null), this.cancelReminder = const AsyncData(null)});
   
 
 /// Sends a draft event's invitations.
@@ -230,6 +232,8 @@ class _EventDetailsActionsState implements EventDetailsActionsState {
 @override@JsonKey() final  AsyncValue<ResendInvitationResultModel?> resendInvitation;
 /// Removes one guest from the event.
 @override@JsonKey() final  AsyncValue<String?> removeGuest;
+/// Cancels one scheduled reminder; holds its id once cancelled.
+@override@JsonKey() final  AsyncValue<String?> cancelReminder;
 
 /// Create a copy of EventDetailsActionsState
 /// with the given fields replaced by the non-null parameter values.
@@ -241,18 +245,18 @@ _$EventDetailsActionsStateCopyWith<_EventDetailsActionsState> get copyWith => __
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventDetailsActionsState&&(identical(other.sendInvitations, sendInvitations) || other.sendInvitations == sendInvitations)&&(identical(other.resendFailed, resendFailed) || other.resendFailed == resendFailed)&&(identical(other.resendInvitation, resendInvitation) || other.resendInvitation == resendInvitation)&&(identical(other.removeGuest, removeGuest) || other.removeGuest == removeGuest));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventDetailsActionsState&&(identical(other.sendInvitations, sendInvitations) || other.sendInvitations == sendInvitations)&&(identical(other.resendFailed, resendFailed) || other.resendFailed == resendFailed)&&(identical(other.resendInvitation, resendInvitation) || other.resendInvitation == resendInvitation)&&(identical(other.removeGuest, removeGuest) || other.removeGuest == removeGuest)&&(identical(other.cancelReminder, cancelReminder) || other.cancelReminder == cancelReminder));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,sendInvitations,resendFailed,resendInvitation,removeGuest);
+    return Object.hash(runtimeType,sendInvitations,resendFailed,resendInvitation,removeGuest,cancelReminder);
 }
 
 @override
 String toString() {
-    return 'EventDetailsActionsState(sendInvitations: $sendInvitations, resendFailed: $resendFailed, resendInvitation: $resendInvitation, removeGuest: $removeGuest)';
+    return 'EventDetailsActionsState(sendInvitations: $sendInvitations, resendFailed: $resendFailed, resendInvitation: $resendInvitation, removeGuest: $removeGuest, cancelReminder: $cancelReminder)';
 }
 
 
@@ -263,7 +267,7 @@ abstract mixin class _$EventDetailsActionsStateCopyWith<$Res> implements $EventD
   factory _$EventDetailsActionsStateCopyWith(_EventDetailsActionsState value, $Res Function(_EventDetailsActionsState) _then) = __$EventDetailsActionsStateCopyWithImpl;
 @override @useResult
 $Res call({
- AsyncValue<bool?> sendInvitations, AsyncValue<RetryBulkResponse?> resendFailed, AsyncValue<ResendInvitationResultModel?> resendInvitation, AsyncValue<String?> removeGuest
+ AsyncValue<bool?> sendInvitations, AsyncValue<RetryBulkResponse?> resendFailed, AsyncValue<ResendInvitationResultModel?> resendInvitation, AsyncValue<String?> removeGuest, AsyncValue<String?> cancelReminder
 });
 
 
@@ -280,12 +284,13 @@ class __$EventDetailsActionsStateCopyWithImpl<$Res>
 
 /// Create a copy of EventDetailsActionsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? sendInvitations = null,Object? resendFailed = null,Object? resendInvitation = null,Object? removeGuest = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? sendInvitations = null,Object? resendFailed = null,Object? resendInvitation = null,Object? removeGuest = null,Object? cancelReminder = null,}) {
   return _then(_EventDetailsActionsState(
 sendInvitations: null == sendInvitations ? _self.sendInvitations : sendInvitations // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool?>,resendFailed: null == resendFailed ? _self.resendFailed : resendFailed // ignore: cast_nullable_to_non_nullable
 as AsyncValue<RetryBulkResponse?>,resendInvitation: null == resendInvitation ? _self.resendInvitation : resendInvitation // ignore: cast_nullable_to_non_nullable
 as AsyncValue<ResendInvitationResultModel?>,removeGuest: null == removeGuest ? _self.removeGuest : removeGuest // ignore: cast_nullable_to_non_nullable
+as AsyncValue<String?>,cancelReminder: null == cancelReminder ? _self.cancelReminder : cancelReminder // ignore: cast_nullable_to_non_nullable
 as AsyncValue<String?>,
   ));
 }

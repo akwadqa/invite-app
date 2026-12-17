@@ -20,5 +20,8 @@ abstract class EventDetailsActionsState with _$EventDetailsActionsState {
 
     /// Removes one guest from the event.
     @Default(AsyncData(null)) AsyncValue<String?> removeGuest,
+
+    /// Cancels one scheduled reminder; holds its id once cancelled.
+    @Default(AsyncData(null)) AsyncValue<String?> cancelReminder,
   }) = _EventDetailsActionsState;
 }

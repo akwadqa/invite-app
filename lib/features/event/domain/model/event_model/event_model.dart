@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:invit/features/event_details/domain/model/guest_report_model.dart';
 import 'package:invit/features/event_details/domain/model/guest_stats_model.dart';
+import 'package:invit/features/event_details/domain/model/scheduled_reminder_model.dart';
 import 'package:invit/features/event/domain/model/event_model/invite_template_converter.dart';
 import 'package:invit/features/event/domain/model/event_model/template_name_converter.dart';
 import 'package:invit/features/event/domain/model/template%20model/template_model.dart';
@@ -50,6 +51,10 @@ abstract class EventModel with _$EventModel {
     String? reminderTemplate,
     @JsonKey(name: 'is_upcoming') bool? isUpcoming,
     @JsonKey(name: 'checkin_status') String? checkinStatus,
+
+    /// Every reminder of the event that is not cancelled, by time.
+    @JsonKey(name: 'scheduled_reminders')
+    List<ScheduledReminderModel>? scheduledReminders,
     // @JsonKey(name: 'operators') List<HandlerModel>? operators,
     // @JsonKey(name: 'handlers') List<HandlerModel>? handlers,
   }) = _EventModel;

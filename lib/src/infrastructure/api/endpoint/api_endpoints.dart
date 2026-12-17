@@ -44,6 +44,12 @@ class ApiEndPoints {
   //? --- Reminders & resending ---
   static const String sendReminder = 'invite.api.api.send_reminder';
   static const String resendInvitation = 'invite.api.api.resend_invitation';
+  static const String scheduleReminder =
+      'invite.api.reminder.schedule_reminder';
+  static const String updateScheduledReminder =
+      'invite.api.reminder.update_scheduled_reminder';
+  static const String cancelScheduledReminder =
+      'invite.api.reminder.cancel_scheduled_reminder';
 
   //? --- QR SCAN ---
   static String scanQr = 'invite.api.api.check_in';

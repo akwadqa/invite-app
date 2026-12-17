@@ -55,7 +55,7 @@ class CreateEventDetailsScreenPickers extends ConsumerWidget {
         Expanded(
           child: CreateEventFlowFieldLabel(
             label: 'create_details_date'.tr(),
-            child: _CreateEventDetailsScreenPickerField(
+            child: CreateEventDetailsScreenPickerField(
               icon: Assets.icons.calendarIc,
               value: date == null
                   ? null
@@ -68,7 +68,7 @@ class CreateEventDetailsScreenPickers extends ConsumerWidget {
         Expanded(
           child: CreateEventFlowFieldLabel(
             label: 'create_details_time'.tr(),
-            child: _CreateEventDetailsScreenPickerField(
+            child: CreateEventDetailsScreenPickerField(
               icon: Assets.icons.clockIc,
               value: time == null
                   ? null
@@ -85,8 +85,10 @@ class CreateEventDetailsScreenPickers extends ConsumerWidget {
   }
 }
 
-class _CreateEventDetailsScreenPickerField extends StatelessWidget {
-  const _CreateEventDetailsScreenPickerField({
+/// A tappable field with an icon showing the picked value or a [hint].
+class CreateEventDetailsScreenPickerField extends StatelessWidget {
+  const CreateEventDetailsScreenPickerField({
+    super.key,
     required this.icon,
     required this.value,
     required this.hint,

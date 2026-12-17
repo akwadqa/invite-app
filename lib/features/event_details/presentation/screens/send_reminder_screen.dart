@@ -11,6 +11,7 @@ import 'package:invit/features/event_details/presentation/controller/send_remind
 import 'package:invit/features/event_details/presentation/utils/reminder_audience.dart';
 import 'package:invit/features/event_details/presentation/widgets/send_reminder_screen/send_reminder_screen_audiences.dart';
 import 'package:invit/features/event_details/presentation/widgets/send_reminder_screen/send_reminder_screen_cost.dart';
+import 'package:invit/features/event_details/presentation/widgets/send_reminder_screen/send_reminder_screen_label.dart';
 import 'package:invit/features/event_details/presentation/widgets/send_reminder_screen/send_reminder_screen_preview.dart';
 import 'package:invit/features/home/presentation/controller/home_controller.dart';
 import 'package:invit/features/payment/presentation/utils/offer_recharge.dart';
@@ -21,7 +22,6 @@ import 'package:invit/src/core/shared_widgets/app_screen_header.dart';
 import 'package:invit/src/core/shared_widgets/app_toast.dart';
 import 'package:invit/src/core/utils/functions/async_action_listener.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
-import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 
 /// Remind the guests who have not replied or the confirmed ones, after
 /// checking the message and its cost.
@@ -31,7 +31,6 @@ class SendReminderScreen extends ConsumerWidget {
   final SendReminderScreenArgs args;
 
   static const EdgeInsets _padding = EdgeInsets.fromLTRB(16, 8, 16, 24);
-  static const EdgeInsets _labelPadding = EdgeInsets.fromLTRB(8, 0, 8, 8);
   static const EdgeInsets _bottomPadding = EdgeInsets.fromLTRB(24, 8, 24, 0);
   static const EdgeInsets _bottomInset = EdgeInsets.only(bottom: 36);
   static const double _sectionGap = 20;
@@ -161,11 +160,18 @@ class SendReminderScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _SendReminderScreenLabel('reminder_who'.tr()),
-                    SendReminderScreenAudiences(args: args),
+                    SendReminderScreenLabel('reminder_who'.tr()),
+                    SendReminderScreenAudiences(
+                      report: report,
+                      selected: state.audience,
+                      onSelected: ref.read(_provider.notifier).select,
+                    ),
                     const SizedBox(height: _sectionGap),
-                    _SendReminderScreenLabel('reminder_what'.tr()),
-                    SendReminderScreenPreview(args: args),
+                    SendReminderScreenLabel('reminder_what'.tr()),
+                    SendReminderScreenPreview(
+                      occasionId: args.occasionId,
+                      audience: state.audience,
+                    ),
                     const SizedBox(height: _blockGap),
                     SendReminderScreenCost(
                       cost: cost.cost,
@@ -191,23 +197,6 @@ class SendReminderScreen extends ConsumerWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _SendReminderScreenLabel extends StatelessWidget {
-  const _SendReminderScreenLabel(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: SendReminderScreen._labelPadding,
-      child: Text(
-        text,
-        style: AppTextStyle.outfitMedium13.copyWith(color: AppColors.inkLabel),
       ),
     );
   }

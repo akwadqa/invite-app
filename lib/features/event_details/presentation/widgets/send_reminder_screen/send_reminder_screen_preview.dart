@@ -5,18 +5,22 @@ import 'package:invit/features/event/presentation/utils/template_header_type.dar
 import 'package:invit/features/event/presentation/widgets/create_event_preview_screen/create_event_preview_screen_bubble.dart';
 import 'package:invit/features/event/presentation/widgets/create_event_preview_screen/create_event_preview_screen_message.dart';
 import 'package:invit/features/event_details/presentation/controller/event_details_controller.dart';
-import 'package:invit/features/event_details/presentation/controller/send_reminder_controller.dart';
 import 'package:invit/features/event_details/presentation/utils/reminder_audience.dart';
 import 'package:invit/features/home/domain/model/reminder_templates/reminder_templates_model.dart';
 import 'package:invit/features/home/presentation/controller/home_controller.dart';
 import 'package:invit/features/home/presentation/utils/home_event_format.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 
-/// The WhatsApp message the selected guests will get.
+/// The WhatsApp message the guests of [audience] will get.
 class SendReminderScreenPreview extends ConsumerWidget {
-  const SendReminderScreenPreview({super.key, required this.args});
+  const SendReminderScreenPreview({
+    super.key,
+    required this.occasionId,
+    required this.audience,
+  });
 
-  final SendReminderScreenArgs args;
+  final String occasionId;
+  final ReminderAudience audience;
 
   static const double _radius = 22;
   static const EdgeInsets _padding = EdgeInsets.all(14);
@@ -64,12 +68,6 @@ class SendReminderScreenPreview extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final audience = ref.watch(
-      sendReminderControllerProvider(
-        args.occasionId,
-        args.audience,
-      ).select((state) => state.audience),
-    );
     final template = ref.watch(
       homeControllerProvider.select(
         (home) => switch (audience) {
@@ -80,7 +78,7 @@ class SendReminderScreenPreview extends ConsumerWidget {
       ),
     );
     final event = ref
-        .watch(eventDetailsControllerProvider(ocassionId: args.occasionId))
+        .watch(eventDetailsControllerProvider(ocassionId: occasionId))
         .value;
     final date = event == null ? null : HomeEventFormat.dateOf(event);
     final venue = event?.locationName?.trim() ?? '';

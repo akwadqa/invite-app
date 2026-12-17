@@ -1,4 +1,5 @@
 import 'package:flutter/painting.dart';
+import 'package:invit/features/event/presentation/utils/create_event_flow_constants.dart';
 import 'package:invit/features/event_details/domain/model/guest_report_model.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 
@@ -50,11 +51,20 @@ enum ReminderAudience {
   /// "Reminding the {} guests … needs {} messages. You have {}."
   final String lowBalanceKey;
 
+  /// The audience of an API value; the backend default is `no_reply`.
+  static ReminderAudience of(String? apiValue) =>
+      values.where((audience) => audience.apiValue == apiValue).firstOrNull ??
+      noReply;
+
   /// How many guests of [report] belong to this audience.
   int countIn(GuestReportModel report) => switch (this) {
     ReminderAudience.noReply => report.pending + report.notSent,
     ReminderAudience.confirmed => report.confirmed,
   };
+
+  /// Messages reminding the guests of [report] in this audience costs.
+  int costIn(GuestReportModel report) =>
+      countIn(report) * CreateEventFlowConstants.messagesPerGuest;
 }
 
 /// Route extra of the "Send a reminder" screen.

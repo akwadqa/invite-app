@@ -9,14 +9,16 @@ part of 'event_details_actions_controller.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// One-off actions on an event: send a draft, resend failed invitations,
-/// resend one guest's invitation and remove a guest. Each one reloads the event when it succeeds.
+/// resend one guest's invitation, remove a guest and cancel a scheduled
+/// reminder. Each one reloads the event when it succeeds.
 
 @ProviderFor(EventDetailsActionsController)
 final eventDetailsActionsControllerProvider =
     EventDetailsActionsControllerFamily._();
 
 /// One-off actions on an event: send a draft, resend failed invitations,
-/// resend one guest's invitation and remove a guest. Each one reloads the event when it succeeds.
+/// resend one guest's invitation, remove a guest and cancel a scheduled
+/// reminder. Each one reloads the event when it succeeds.
 final class EventDetailsActionsControllerProvider
     extends
         $NotifierProvider<
@@ -24,7 +26,8 @@ final class EventDetailsActionsControllerProvider
           EventDetailsActionsState
         > {
   /// One-off actions on an event: send a draft, resend failed invitations,
-  /// resend one guest's invitation and remove a guest. Each one reloads the event when it succeeds.
+  /// resend one guest's invitation, remove a guest and cancel a scheduled
+  /// reminder. Each one reloads the event when it succeeds.
   EventDetailsActionsControllerProvider._({
     required EventDetailsActionsControllerFamily super.from,
     required String super.argument,
@@ -71,10 +74,11 @@ final class EventDetailsActionsControllerProvider
 }
 
 String _$eventDetailsActionsControllerHash() =>
-    r'955dbe45d11bbd986719aa42f3f68f9e0f6a7285';
+    r'aa709d064dbe4f837e1c91f33ba3bb2804e83fe6';
 
 /// One-off actions on an event: send a draft, resend failed invitations,
-/// resend one guest's invitation and remove a guest. Each one reloads the event when it succeeds.
+/// resend one guest's invitation, remove a guest and cancel a scheduled
+/// reminder. Each one reloads the event when it succeeds.
 
 final class EventDetailsActionsControllerFamily extends $Family
     with
@@ -95,7 +99,8 @@ final class EventDetailsActionsControllerFamily extends $Family
       );
 
   /// One-off actions on an event: send a draft, resend failed invitations,
-  /// resend one guest's invitation and remove a guest. Each one reloads the event when it succeeds.
+  /// resend one guest's invitation, remove a guest and cancel a scheduled
+  /// reminder. Each one reloads the event when it succeeds.
 
   EventDetailsActionsControllerProvider call(String occasionId) =>
       EventDetailsActionsControllerProvider._(argument: occasionId, from: this);
@@ -105,7 +110,8 @@ final class EventDetailsActionsControllerFamily extends $Family
 }
 
 /// One-off actions on an event: send a draft, resend failed invitations,
-/// resend one guest's invitation and remove a guest. Each one reloads the event when it succeeds.
+/// resend one guest's invitation, remove a guest and cancel a scheduled
+/// reminder. Each one reloads the event when it succeeds.
 
 abstract class _$EventDetailsActionsController
     extends $Notifier<EventDetailsActionsState> {
