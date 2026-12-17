@@ -164,11 +164,15 @@ class ScheduleReminderController extends _$ScheduleReminderController {
               audience: audience,
             );
       if (!ref.mounted) return null;
-      state = state.copyWith(submit: AsyncData(result));
-      ref
+      ref.read(homeControllerProvider.notifier).refresh();
+      // The reminders list comes from the event: settle only once it is
+      // reloaded, so the screen we return to already shows the change.
+      // refresh never throws; a failed reload keeps the shown data.
+      await ref
           .read(eventDetailsControllerProvider(ocassionId: occasionId).notifier)
           .refresh();
-      ref.read(homeControllerProvider.notifier).refresh();
+      if (!ref.mounted) return null;
+      state = state.copyWith(submit: AsyncData(result));
     } catch (error, stackTrace) {
       if (!ref.mounted) return null;
       state = state.copyWith(submit: AsyncError(error, stackTrace));

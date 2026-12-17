@@ -1,6 +1,7 @@
 import 'package:invit/features/notifications/data/datasources/notifications_datasource.dart';
 import 'package:invit/features/notifications/domain/model/app_notifications_model.dart';
 import 'package:invit/src/infrastructure/api/response/api_response.dart';
+import 'package:invit/src/infrastructure/network/exception/dio_exceptions.dart';
 import 'package:invit/src/infrastructure/network/services/dio_client.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -17,27 +18,16 @@ class AppNotificationsRepository {
 
   AppNotificationsRepository(this._remoteDataSource);
 
-  Future<ApiResponse<List<AppNotificationsModel>>> getAllOrdersNotifications({
+  /// Throws [AppException] when the request fails.
+  Future<ApiResponse<List<AppNotificationsModel>>> getNotifications({
     required int page,
-    String? quickOrderOfferId,
+    required int limit,
   }) async {
-    try {
-      final result = await _remoteDataSource.getAllNotification(
-        page,
-        quickOrderOfferId,
-      );
-      if (result.hasFailed) {
-        throw Exception(
-          result.message ?? 'Failed to fetch OrdersOfferNotifications',
-        );
-      }
-      // if (result.status == 200) {
-      return result;
-      // }
-    } catch (e) {
-      throw Exception('Failed to Get OrdersOfferNotifications: $e');
-    }
+    final result = await _remoteDataSource.getNotifications(
+      page: page,
+      limit: limit,
+    );
+    if (result.hasFailed) throw AppException(result.message);
+    return result;
   }
-
-  // }
 }

@@ -198,7 +198,8 @@ class _EventDetailsScreenBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final report = event.guestReport ?? const GuestReportModel();
     final isDraft = event.status == _draftStatus;
-    final noReply = report.pending + report.notSent;
+    // The guests a reminder reaches: the invitation got to them.
+    final noReply = ReminderAudience.noReply.countIn(report);
     final scheduled =
         event.scheduledReminders
             ?.where(

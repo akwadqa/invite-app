@@ -8,17 +8,20 @@ part of 'app_notifications_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// The user's notifications, newest first, loaded page by page.
 
 @ProviderFor(AppNotificationsController)
 final appNotificationsControllerProvider =
     AppNotificationsControllerProvider._();
 
+/// The user's notifications, newest first, loaded page by page.
 final class AppNotificationsControllerProvider
     extends
         $AsyncNotifierProvider<
           AppNotificationsController,
           List<AppNotificationsModel>
         > {
+  /// The user's notifications, newest first, loaded page by page.
   AppNotificationsControllerProvider._()
     : super(
         from: null,
@@ -39,7 +42,9 @@ final class AppNotificationsControllerProvider
 }
 
 String _$appNotificationsControllerHash() =>
-    r'0f843947b7597b8d442e75ff4825cabd00293d21';
+    r'fd4d4b0e0ca13eb49a08756b2ba637d8a25b77e9';
+
+/// The user's notifications, newest first, loaded page by page.
 
 abstract class _$AppNotificationsController
     extends $AsyncNotifier<List<AppNotificationsModel>> {

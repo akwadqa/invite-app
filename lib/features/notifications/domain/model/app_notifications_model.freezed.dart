@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AppNotificationsModel {
 
-@JsonKey(name: 'content') String get emailContent; String get subject;@JsonKey(name: "creation") DateTime get creation;
+ String? get subject; String? get content; String? get creation;
 /// Create a copy of AppNotificationsModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $AppNotificationsModelCopyWith<AppNotificationsModel> get copyWith => _$AppNotif
 @override
 bool operator ==(Object other) {
   final _this = this as AppNotificationsModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppNotificationsModel&&(identical(other.emailContent, _this.emailContent) || other.emailContent == _this.emailContent)&&(identical(other.subject, _this.subject) || other.subject == _this.subject)&&(identical(other.creation, _this.creation) || other.creation == _this.creation));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppNotificationsModel&&(identical(other.subject, _this.subject) || other.subject == _this.subject)&&(identical(other.content, _this.content) || other.content == _this.content)&&(identical(other.creation, _this.creation) || other.creation == _this.creation));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as AppNotificationsModel;
-  return Object.hash(runtimeType,_this.emailContent,_this.subject,_this.creation);
+  return Object.hash(runtimeType,_this.subject,_this.content,_this.creation);
 }
 
 @override
 String toString() {
   final _this = this as AppNotificationsModel;
-  return 'AppNotificationsModel(emailContent: ${_this.emailContent}, subject: ${_this.subject}, creation: ${_this.creation})';
+  return 'AppNotificationsModel(subject: ${_this.subject}, content: ${_this.content}, creation: ${_this.creation})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $AppNotificationsModelCopyWith<$Res>  {
   factory $AppNotificationsModelCopyWith(AppNotificationsModel value, $Res Function(AppNotificationsModel) _then) = _$AppNotificationsModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'content') String emailContent, String subject,@JsonKey(name: "creation") DateTime creation
+ String? subject, String? content, String? creation
 });
 
 
@@ -71,12 +71,12 @@ class _$AppNotificationsModelCopyWithImpl<$Res>
 
 /// Create a copy of AppNotificationsModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? emailContent = null,Object? subject = null,Object? creation = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? subject = freezed,Object? content = freezed,Object? creation = freezed,}) {
   return _then(AppNotificationsModel(
-emailContent: null == emailContent ? _self.emailContent : emailContent // ignore: cast_nullable_to_non_nullable
-as String,subject: null == subject ? _self.subject : subject // ignore: cast_nullable_to_non_nullable
-as String,creation: null == creation ? _self.creation : creation // ignore: cast_nullable_to_non_nullable
-as DateTime,
+subject: freezed == subject ? _self.subject : subject // ignore: cast_nullable_to_non_nullable
+as String?,content: freezed == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as String?,creation: freezed == creation ? _self.creation : creation // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -161,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'content')  String emailContent,  String subject, @JsonKey(name: "creation")  DateTime creation)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? subject,  String? content,  String? creation)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AppNotificationsModel() when $default != null:
-return $default(_that.emailContent,_that.subject,_that.creation);case _:
+return $default(_that.subject,_that.content,_that.creation);case _:
   return orElse();
 
 }
@@ -182,10 +182,10 @@ return $default(_that.emailContent,_that.subject,_that.creation);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'content')  String emailContent,  String subject, @JsonKey(name: "creation")  DateTime creation)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? subject,  String? content,  String? creation)  $default,) {final _that = this;
 switch (_that) {
 case _AppNotificationsModel():
-return $default(_that.emailContent,_that.subject,_that.creation);case _:
+return $default(_that.subject,_that.content,_that.creation);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +202,10 @@ return $default(_that.emailContent,_that.subject,_that.creation);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'content')  String emailContent,  String subject, @JsonKey(name: "creation")  DateTime creation)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? subject,  String? content,  String? creation)?  $default,) {final _that = this;
 switch (_that) {
 case _AppNotificationsModel() when $default != null:
-return $default(_that.emailContent,_that.subject,_that.creation);case _:
+return $default(_that.subject,_that.content,_that.creation);case _:
   return null;
 
 }
@@ -217,12 +217,12 @@ return $default(_that.emailContent,_that.subject,_that.creation);case _:
 @JsonSerializable()
 
 class _AppNotificationsModel implements AppNotificationsModel {
-  const _AppNotificationsModel({@JsonKey(name: 'content') required this.emailContent, required this.subject, @JsonKey(name: "creation") required this.creation});
+  const _AppNotificationsModel({this.subject, this.content, this.creation});
   factory _AppNotificationsModel.fromJson(Map<String, dynamic> json) => _$AppNotificationsModelFromJson(json);
 
-@override@JsonKey(name: 'content') final  String emailContent;
-@override final  String subject;
-@override@JsonKey(name: "creation") final  DateTime creation;
+@override final  String? subject;
+@override final  String? content;
+@override final  String? creation;
 
 /// Create a copy of AppNotificationsModel
 /// with the given fields replaced by the non-null parameter values.
@@ -237,18 +237,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppNotificationsModel&&(identical(other.emailContent, emailContent) || other.emailContent == emailContent)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.creation, creation) || other.creation == creation));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppNotificationsModel&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.content, content) || other.content == content)&&(identical(other.creation, creation) || other.creation == creation));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,emailContent,subject,creation);
+    return Object.hash(runtimeType,subject,content,creation);
 }
 
 @override
 String toString() {
-    return 'AppNotificationsModel(emailContent: $emailContent, subject: $subject, creation: $creation)';
+    return 'AppNotificationsModel(subject: $subject, content: $content, creation: $creation)';
 }
 
 
@@ -259,7 +259,7 @@ abstract mixin class _$AppNotificationsModelCopyWith<$Res> implements $AppNotifi
   factory _$AppNotificationsModelCopyWith(_AppNotificationsModel value, $Res Function(_AppNotificationsModel) _then) = __$AppNotificationsModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'content') String emailContent, String subject,@JsonKey(name: "creation") DateTime creation
+ String? subject, String? content, String? creation
 });
 
 
@@ -276,12 +276,12 @@ class __$AppNotificationsModelCopyWithImpl<$Res>
 
 /// Create a copy of AppNotificationsModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? emailContent = null,Object? subject = null,Object? creation = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? subject = freezed,Object? content = freezed,Object? creation = freezed,}) {
   return _then(_AppNotificationsModel(
-emailContent: null == emailContent ? _self.emailContent : emailContent // ignore: cast_nullable_to_non_nullable
-as String,subject: null == subject ? _self.subject : subject // ignore: cast_nullable_to_non_nullable
-as String,creation: null == creation ? _self.creation : creation // ignore: cast_nullable_to_non_nullable
-as DateTime,
+subject: freezed == subject ? _self.subject : subject // ignore: cast_nullable_to_non_nullable
+as String?,content: freezed == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
+as String?,creation: freezed == creation ? _self.creation : creation // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

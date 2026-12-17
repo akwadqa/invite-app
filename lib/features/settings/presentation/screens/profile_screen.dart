@@ -88,6 +88,18 @@ class ProfileScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 16),
                           ProfileScreenSection(
+                            title: 'profile_section_activity'.tr(),
+                            rows: [
+                              ProfileScreenRowData(
+                                glyph: ProfileScreenGlyph.bell,
+                                label: 'profile_notifications'.tr(),
+                                onTap: () => context.push(
+                                  AppRoutes.notificationScreen,
+                                ),
+                              ),
+                            ],
+                          ),                          const SizedBox(height: 16),
+                          ProfileScreenSection(
                             title: 'profile_section_payments'.tr(),
                             rows: [
                               ProfileScreenRowData(

@@ -67,7 +67,7 @@ final class ScheduleReminderControllerProvider
 }
 
 String _$scheduleReminderControllerHash() =>
-    r'2187dca6e960dfe5c4b7b40ff6957a49df57a3a2';
+    r'ad04bfbdb74e8ba512709d23b3ccff5aba498ccd';
 
 /// The "Schedule a reminder" form: who gets it and when. Edits [editing]
 /// when given, else schedules a new reminder.

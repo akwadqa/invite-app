@@ -621,5 +621,13 @@
     "schedule_time_title" : "اختر الوقت",
     "schedule_time_range" : "بين {} و {}",
     "schedule_time_done" : "تم",
-    "schedule_no_time_left" : "لم يبقَ وقت متاح في هذا اليوم قبل المناسبة. اختر يوماً آخر."
+    "schedule_no_time_left" : "لم يبقَ وقت متاح في هذا اليوم قبل المناسبة. اختر يوماً آخر.",
+    "profile_section_activity" : "النشاط",
+    "profile_notifications" : "الإشعارات",
+    "notifications_title" : "الإشعارات",
+    "notifications_subtitle" : "تحديثات عن مناسباتك",
+    "notifications_empty_title" : "لا توجد إشعارات بعد",
+    "notifications_empty_hint" : "سننبهك هنا عندما يحتاج أمر ما لانتباهك، مثل تذكير لم يُرسل.",
+    "notifications_yesterday" : "أمس",
+    "notifications_earlier" : "سابقاً"
 }

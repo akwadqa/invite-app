@@ -4,62 +4,71 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_notifications_controller.g.dart';
 
+/// The user's notifications, newest first, loaded page by page.
 @riverpod
 class AppNotificationsController extends _$AppNotificationsController {
-  List<AppNotificationsModel> _notifications = [];
-  int _currentPage = 1;
-  int _totalPages = 1;
+  static const int _firstPage = 1;
+  static const int _pageSize = 10;
+
+  int _currentPage = _firstPage;
+  int _totalPages = _firstPage;
+  int _latestRequest = 0;
 
   @override
-  FutureOr<List<AppNotificationsModel>> build() async {
-    return await fetchOrdersOffersNotifications(page: 1);
+  Future<List<AppNotificationsModel>> build() {
+    final requestId = ++_latestRequest;
+    return _fetch(_firstPage, requestId);
   }
 
-  Future<List<AppNotificationsModel>> fetchOrdersOffersNotifications({
-    required int page,
-    bool showLoading = true,
-  }) async {
+  /// Pull to refresh: reloads the first page, keeping the list meanwhile.
+  Future<bool> refresh() async {
+    final requestId = ++_latestRequest;
     try {
-      if (showLoading) state = const AsyncLoading();
-
-      final repo = ref.read(appNotificationsRepositoryProvider);
-      final response = await repo.getAllOrdersNotifications(page: page);
-
-      // افترض أن الدالة ترجع كائن يحتوي على:
-      // data: List<AppNotificationsModel>
-      // pagination: {...}
-      _currentPage = response.pagination!.currentPage;
-      _totalPages = response.pagination!.totalPages;
-
-      if (page == 1) {
-        _notifications = List.from(response.data!);
-      } else {
-        _notifications.addAll(response.data!);
-      }
-
-      state = AsyncData(_notifications);
-      return _notifications;
-    } catch (e, st) {
-      state = AsyncError(e, st);
-      return [];
+      final items = await _fetch(_firstPage, requestId);
+      if (!ref.mounted || requestId != _latestRequest) return false;
+      state = AsyncData(items);
+      return true;
+    } catch (error, stackTrace) {
+      if (!ref.mounted || requestId != _latestRequest) return false;
+      if (!state.hasValue) state = AsyncError(error, stackTrace);
+      return false;
     }
   }
 
-  Future<bool> loadNextPage() async {
-    if (_currentPage >= _totalPages) return false;
-    final nextPage = _currentPage + 1;
-    final result = await fetchOrdersOffersNotifications(
-      page: nextPage,
-      showLoading: false,
-    );
-    return result.isNotEmpty;
+  /// Reloads after an error, showing the loading skeleton.
+  Future<void> retry() async {
+    state = const AsyncLoading();
+    await refresh();
   }
 
-  Future<bool> refreshOrders() async {
-    _notifications.clear();
-    _currentPage = 1;
-    _totalPages = 1;
-    await fetchOrdersOffersNotifications(page: 1);
-    return true;
+  /// Appends the next page. Returns whether more pages remain, for the
+  /// pagination footer.
+  Future<bool> loadNextPage() async {
+    final current = state.value;
+    if (current == null || _currentPage >= _totalPages) return false;
+    final requestId = ++_latestRequest;
+    try {
+      final items = await _fetch(_currentPage + 1, requestId);
+      if (!ref.mounted || requestId != _latestRequest) return false;
+      state = AsyncData([...current, ...items]);
+      return _currentPage < _totalPages;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Loads [page] and, if it is still the latest request, remembers where
+  /// the pagination is.
+  Future<List<AppNotificationsModel>> _fetch(int page, int requestId) async {
+    final repository = ref.read(appNotificationsRepositoryProvider);
+    final response = await repository.getNotifications(
+      page: page,
+      limit: _pageSize,
+    );
+    if (ref.mounted && requestId == _latestRequest) {
+      _currentPage = response.pagination?.currentPage ?? page;
+      _totalPages = response.pagination?.totalPages ?? page;
+    }
+    return response.data ?? const [];
   }
 }

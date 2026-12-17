@@ -12,13 +12,13 @@ import 'package:invit/features/event_details/presentation/utils/reminder_time.da
 import 'package:invit/features/event_details/presentation/utils/schedule_reminder_screen_args.dart';
 import 'package:invit/features/event_details/presentation/utils/scheduled_reminder_status.dart';
 import 'package:invit/features/event_details/presentation/widgets/scheduled_reminders_screen/scheduled_reminders_screen_card.dart';
-import 'package:invit/features/event_details/presentation/widgets/scheduled_reminders_screen/scheduled_reminders_screen_empty.dart';
 import 'package:invit/features/event_details/presentation/widgets/scheduled_reminders_screen/scheduled_reminders_screen_intro.dart';
 import 'package:invit/features/event_details/presentation/widgets/send_reminder_screen/send_reminder_screen_label.dart';
 import 'package:invit/features/home/presentation/utils/home_event_format.dart';
 import 'package:invit/gen/assets.gen.dart';
 import 'package:invit/src/application/router/app_routes.dart';
 import 'package:invit/src/core/shared_widgets/app_dialogs.dart';
+import 'package:invit/src/core/shared_widgets/app_empty_state.dart';
 import 'package:invit/src/core/shared_widgets/app_error_widget.dart';
 import 'package:invit/src/core/shared_widgets/app_primary_button.dart';
 import 'package:invit/src/core/shared_widgets/app_screen_header.dart';
@@ -211,7 +211,11 @@ class _ScheduledRemindersScreenBody extends ConsumerWidget {
           const ScheduledRemindersScreenIntro(),
           if (reminders.isEmpty) ...[
             const SizedBox(height: _sectionGap),
-            const ScheduledRemindersScreenEmpty(),
+            AppEmptyState(
+              icon: Assets.icons.clockIc,
+              title: 'scheduled_empty_title'.tr(),
+              hint: 'scheduled_empty_hint'.tr(),
+            ),
           ],
           if (upcoming.isNotEmpty)
             ..._section(

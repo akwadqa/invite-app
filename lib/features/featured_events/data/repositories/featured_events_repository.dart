@@ -1,6 +1,5 @@
 import 'package:invit/features/featured_events/data/datasources/featured_events_datasource.dart';
 import 'package:invit/features/featured_events/domain/model/all_events_model.dart';
-import 'package:invit/features/messages/domain/model/app_messages_model.dart';
 import 'package:invit/src/infrastructure/api/response/api_response.dart';
 import 'package:invit/src/infrastructure/network/exception/dio_exceptions.dart';
 import 'package:invit/src/infrastructure/network/services/dio_client.dart';

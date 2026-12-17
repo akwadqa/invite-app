@@ -622,5 +622,13 @@
     "schedule_time_title" : "Pick a time",
     "schedule_time_range" : "Between {} and {}",
     "schedule_time_done" : "Done",
-    "schedule_no_time_left" : "No time is left on this day before the event. Pick another day."
+    "schedule_no_time_left" : "No time is left on this day before the event. Pick another day.",
+    "profile_section_activity" : "Activity",
+    "profile_notifications" : "Notifications",
+    "notifications_title" : "Notifications",
+    "notifications_subtitle" : "Updates about your events",
+    "notifications_empty_title" : "No notifications yet",
+    "notifications_empty_hint" : "We'll let you know here when something needs your attention, like a reminder that couldn't be sent.",
+    "notifications_yesterday" : "Yesterday",
+    "notifications_earlier" : "Earlier"
 }

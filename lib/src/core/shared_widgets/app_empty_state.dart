@@ -1,12 +1,21 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:invit/gen/assets.gen.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:invit/src/resourses/font_manager/app_text_style.dart';
 
-/// Shown instead of the list when the event has no reminder yet.
-class ScheduledRemindersScreenEmpty extends StatelessWidget {
-  const ScheduledRemindersScreenEmpty({super.key});
+/// Outlined card shown instead of an empty list: a round icon, a title and
+/// a hint.
+class AppEmptyState extends StatelessWidget {
+  const AppEmptyState({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.hint,
+  });
+
+  final SvgGenImage icon;
+  final String title;
+  final String hint;
 
   static const double _radius = 18;
   static const double _borderWidth = 1.5;
@@ -36,7 +45,7 @@ class ScheduledRemindersScreenEmpty extends StatelessWidget {
               color: AppColors.mistSoft,
               shape: BoxShape.circle,
             ),
-            child: Assets.icons.clockIc.svg(
+            child: icon.svg(
               width: _iconSize,
               height: _iconSize,
               colorFilter: const ColorFilter.mode(
@@ -46,12 +55,12 @@ class ScheduledRemindersScreenEmpty extends StatelessWidget {
             ),
           ),
           Text(
-            'scheduled_empty_title'.tr(),
+            title,
             textAlign: TextAlign.center,
             style: AppTextStyle.outfitSemiBold16.copyWith(color: AppColors.ink),
           ),
           Text(
-            'scheduled_empty_hint'.tr(),
+            hint,
             textAlign: TextAlign.center,
             style: AppTextStyle.outfitRegular13.copyWith(
               color: AppColors.inkLabel,

@@ -56,9 +56,11 @@ enum ReminderAudience {
       values.where((audience) => audience.apiValue == apiValue).firstOrNull ??
       noReply;
 
-  /// How many guests of [report] belong to this audience.
+  /// How many guests of [report] belong to this audience. Guests the
+  /// invitation never reached (`not_sent`) cannot be reminded, so they are
+  /// not counted.
   int countIn(GuestReportModel report) => switch (this) {
-    ReminderAudience.noReply => report.pending + report.notSent,
+    ReminderAudience.noReply => report.pending,
     ReminderAudience.confirmed => report.confirmed,
   };
 

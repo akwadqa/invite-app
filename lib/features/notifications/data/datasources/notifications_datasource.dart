@@ -8,27 +8,24 @@ class NotificationsDatasource {
 
   NotificationsDatasource(this._networkService);
 
-  Future<ApiResponse<List<AppNotificationsModel>>> getAllNotification(
-    int page,
-    String? email,
-  ) async {
+  /// One page of the user's notifications, newest first.
+  Future<ApiResponse<List<AppNotificationsModel>>> getNotifications({
+    required int page,
+    required int limit,
+  }) async {
     try {
       final response = await _networkService.get(
         ApiEndPoints.appNotification,
-        queryParameters: {
-          'page': page,
-
-          // "for_user": "test@email.com"
-        },
+        queryParameters: {'page_no': page, 'limit': limit},
       );
       return ApiResponse.fromJson(
         response.data,
-        (json) => (json as List)
-            .map(
-              (item) =>
-                  AppNotificationsModel.fromJson(item as Map<String, dynamic>),
-            )
-            .toList(),
+        (json) => [
+          if (json is List)
+            for (final item in json)
+              if (item is Map<String, dynamic>)
+                AppNotificationsModel.fromJson(item),
+        ],
       );
     } catch (e) {
       return ApiResponse.error(message: e.toString());

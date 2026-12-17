@@ -233,23 +233,6 @@ class AppRouter {
                   },
             );
           },
-          routes: [
-            GoRoute(
-              path: AppRoutes.notificationScreen,
-              name: AppRoutes.notificationScreen,
-              parentNavigatorKey: rootKey,
-              pageBuilder: (BuildContext context, GoRouterState state) {
-                return CustomTransitionPage(
-                  key: state.pageKey,
-                  child: NotificationsScreen(),
-                  transitionsBuilder:
-                      (context, animation, secondaryAnimation, child) {
-                        return FadeTransition(opacity: animation, child: child);
-                      },
-                );
-              },
-            ),
-          ],
         ),
         GoRoute(
           path: AppRoutes.eventDetails,
@@ -296,6 +279,10 @@ class AppRouter {
         _createEventRouteFrom(
           AppRoutes.resendFailedScreen,
           (state) => ResendFailedScreen(occasionId: '${state.extra}'),
+        ),
+        _createEventRouteFrom(
+          AppRoutes.notificationScreen,
+          (_) => const NotificationsScreen(),
         ),
         _createEventRouteFrom(
           AppRoutes.scheduledRemindersScreen,

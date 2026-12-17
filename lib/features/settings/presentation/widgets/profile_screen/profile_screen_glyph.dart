@@ -3,7 +3,15 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 /// Line icons of the profile rows that have no SVG asset.
-enum ProfileScreenGlyph { whatsapp, receipt, help, terms, logout, trash }
+enum ProfileScreenGlyph {
+  whatsapp,
+  receipt,
+  bell,
+  help,
+  terms,
+  logout,
+  trash,
+}
 
 class ProfileScreenGlyphIcon extends StatelessWidget {
   const ProfileScreenGlyphIcon(
@@ -74,6 +82,24 @@ class _GlyphPainter extends CustomPainter {
             ..relativeLineTo(6, 0)
             ..moveTo(9, 12)
             ..relativeLineTo(6, 0),
+          paint,
+        );
+      case ProfileScreenGlyph.bell:
+        canvas.drawPath(
+          Path()
+            ..moveTo(6, 16)
+            ..lineTo(6, 10)
+            ..arcToPoint(const Offset(18, 10), radius: const Radius.circular(6))
+            ..lineTo(18, 16)
+            ..lineTo(20, 18)
+            ..lineTo(4, 18)
+            ..close()
+            ..moveTo(10, 21)
+            ..arcToPoint(
+              const Offset(14, 21),
+              radius: const Radius.circular(2.2),
+              clockwise: false,
+            ),
           paint,
         );
       case ProfileScreenGlyph.help:

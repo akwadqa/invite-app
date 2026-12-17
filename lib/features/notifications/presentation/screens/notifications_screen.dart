@@ -1,153 +1,106 @@
-import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:invit/features/notifications/domain/model/app_notifications_model.dart';
 import 'package:invit/features/notifications/presentation/controller/app_notifications_controller.dart';
-import 'package:invit/features/notifications/presentation/widgets/empty_notifications_widget.dart';
-import 'package:invit/features/notifications/presentation/widgets/notification_card_widget.dart';
+import 'package:invit/features/notifications/presentation/utils/notifications_day.dart';
+import 'package:invit/features/notifications/presentation/widgets/notifications_screen/notifications_screen_day_group.dart';
 import 'package:invit/gen/assets.gen.dart';
+import 'package:invit/src/core/shared_widgets/app_empty_state.dart';
 import 'package:invit/src/core/shared_widgets/app_error_widget.dart';
-import 'package:invit/src/core/shared_widgets/app_loader.dart';
 import 'package:invit/src/core/shared_widgets/app_pagination_widget.dart';
-import 'package:invit/src/core/shared_widgets/custom_appbar.dart';
-import 'package:invit/src/core/utils/extenssions/time_extension.dart';
-import 'package:invit/src/core/utils/extenssions/widget_extensions.dart';
+import 'package:invit/src/core/shared_widgets/app_screen_header.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
-import 'package:invit/src/resourses/font_manager/app_text_style.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
-@RoutePage()
+/// What happened on the user's events that they should know about, e.g. a
+/// scheduled reminder that was not sent. Grouped by day, newest first.
 class NotificationsScreen extends ConsumerWidget {
   const NotificationsScreen({super.key});
 
+  static const EdgeInsets _padding = EdgeInsets.fromLTRB(16, 8, 16, 24);
+  static const double _groupGap = 18;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final ordersNotificationsAsync = ref.watch(
-      appNotificationsControllerProvider,
-    );
+    final notifications = ref.watch(appNotificationsControllerProvider);
     final controller = ref.read(appNotificationsControllerProvider.notifier);
 
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: PreferredSize(
-        preferredSize: const Size(double.infinity, 65),
-        child: CustomAppbar(
-          title: context.tr('notifications'),
-          withBackButton: false,
-
-          // withBackButton: false,
-        ),
-      ),
-      body: ordersNotificationsAsync.when(
-        data: (notifications) {
-          if (notifications.isEmpty) {
-            return EmptyNotificationsWidget();
-          }
-
-          final grouped = <String, List<_NotificationWrapper>>{};
-
-          for (final item in notifications) {
-            final createdAt = item.creation;
-            final dateKey = DateFormat('dd-MM-yyyy').format(createdAt);
-            final formattedTime = item.creation.timeAgo();
-
-            grouped
-                .putIfAbsent(dateKey, () => [])
-                .add(
-                  _NotificationWrapper(
-                    notification: item,
-                    formattedTime: formattedTime,
-                  ),
-                );
-          }
-
-          final groupedEntries = grouped.entries.toList()
-            ..sort((a, b) => b.key.compareTo(a.key));
-
-          return AppPaginationWidget(
-            onLoading: (page) async => await controller.loadNextPage(),
-            onRefresh: () async => await controller.refreshOrders(),
-            enablePullDown: true,
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              itemCount: groupedEntries.fold(
-                0,
-                (count, e) => count! + e.value.length + 1,
-              ),
-              itemBuilder: (context, index) {
-                int runningIndex = 0;
-
-                for (final entry in groupedEntries) {
-                  if (index == runningIndex) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Row(
-                        children: [
-                          Text(
-                            formatGroupDate(entry.key),
-                            style: TextStyle(
-                              color: Colors.black54,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          Flexible(
-                            child: Divider(
-                              height: 1,
-                              thickness: 1,
-                              indent: 16,
-                              color: AppColors.dividerColor,
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  }
-
-                  runningIndex++;
-
-                  for (final item in entry.value) {
-                    if (index == runningIndex) {
-                      final data = item.notification;
-                      final type = data.subject.contains("Sent")
-                          ? NotificationType.success
-                          : data.subject.contains("Confirmed")
-                          ? NotificationType.confirmed
-                          : NotificationType.declined;
-
-                      return NotificationItemCard(
-                        title: data.subject.toUpperCase(),
-                        message: data.emailContent,
-                        time: data.creation.timeAgo(),
-                        type: type,
-                      );
-                    }
-                    runningIndex++;
-                  }
-                }
-
-                return const SizedBox.shrink();
-              },
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        backgroundColor: AppColors.pageBackground,
+        body: Column(
+          children: [
+            AppScreenHeader(
+              title: 'notifications_title'.tr(),
+              subtitle: 'notifications_subtitle'.tr(),
             ),
-          );
-        },
-        error: (error, stackTrace) => AppErrorWidget(
-          onTap: () => ref
-              .read(appNotificationsControllerProvider.notifier)
-              .fetchOrdersOffersNotifications(page: 1),
+            Expanded(
+              child: notifications.when(
+                data: (items) => AppPaginationWidget(
+                  enablePullDown: true,
+                  onRefresh: controller.refresh,
+                  onLoading: (_) => controller.loadNextPage(),
+                  child: ListView(
+                    padding: _padding,
+                    children: [
+                      if (items.isEmpty)
+                        AppEmptyState(
+                          icon: Assets.icons.bellIc,
+                          title: 'notifications_empty_title'.tr(),
+                          hint: 'notifications_empty_hint'.tr(),
+                        )
+                      else
+                        for (final group in NotificationsDay.group(items)) ...[
+                          NotificationsScreenDayGroup(group: group),
+                          const SizedBox(height: _groupGap),
+                        ],
+                    ],
+                  ),
+                ),
+                error: (error, _) => AppErrorWidget(
+                  errorMsg: error.toString(),
+                  onTap: controller.retry,
+                ),
+                loading: () => const _NotificationsScreenSkeleton(),
+              ),
+            ),
+          ],
         ),
-        loading: () => const Center(child: AppLoader()),
       ),
     );
   }
 }
 
-class _NotificationWrapper {
-  final AppNotificationsModel notification;
-  final String formattedTime;
+class _NotificationsScreenSkeleton extends StatelessWidget {
+  const _NotificationsScreenSkeleton();
 
-  _NotificationWrapper({
-    required this.notification,
-    required this.formattedTime,
-  });
+  static const AppNotificationsModel _placeholder = AppNotificationsModel(
+    subject: 'Reminder not sent',
+    content:
+        'The scheduled reminder for your event was not sent. Nothing was '
+        'charged.',
+    creation: '2030-01-01 12:00:00',
+  );
+  static const int _rows = 3;
+
+  @override
+  Widget build(BuildContext context) {
+    return Skeletonizer(
+      child: ListView(
+        padding: NotificationsScreen._padding,
+        physics: const NeverScrollableScrollPhysics(),
+        children: [
+          NotificationsScreenDayGroup(
+            group: (
+              day: null,
+              items: List.filled(_rows, _placeholder),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

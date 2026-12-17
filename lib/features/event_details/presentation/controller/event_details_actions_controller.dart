@@ -11,7 +11,8 @@ part 'event_details_actions_controller.g.dart';
 
 /// One-off actions on an event: send a draft, resend failed invitations,
 /// resend one guest's invitation, remove a guest and cancel a scheduled
-/// reminder. Each one reloads the event when it succeeds.
+/// reminder. Each one reloads the event when it succeeds and settles only
+/// after that, so the success toast shows with the updated data.
 @riverpod
 class EventDetailsActionsController extends _$EventDetailsActionsController {
   @override
@@ -28,9 +29,10 @@ class EventDetailsActionsController extends _$EventDetailsActionsController {
       if (!response.hasSucceeded) {
         throw AppException(message: response.message);
       }
-      state = state.copyWith(sendInvitations: const AsyncData(true));
-      _reloadEvent();
       ref.read(homeControllerProvider.notifier).refresh();
+      await _reloadEvent();
+      if (!ref.mounted) return;
+      state = state.copyWith(sendInvitations: const AsyncData(true));
     } catch (error, stackTrace) {
       if (!ref.mounted) return;
       state = state.copyWith(sendInvitations: AsyncError(error, stackTrace));
@@ -46,9 +48,10 @@ class EventDetailsActionsController extends _$EventDetailsActionsController {
       if (!ref.mounted) return;
       final data = response.data;
       if (data == null) throw AppException(message: response.message);
-      state = state.copyWith(resendFailed: AsyncData(data));
-      _reloadEvent();
       ref.read(homeControllerProvider.notifier).refresh();
+      await _reloadEvent();
+      if (!ref.mounted) return;
+      state = state.copyWith(resendFailed: AsyncData(data));
     } catch (error, stackTrace) {
       if (!ref.mounted) return;
       state = state.copyWith(resendFailed: AsyncError(error, stackTrace));
@@ -63,9 +66,10 @@ class EventDetailsActionsController extends _$EventDetailsActionsController {
     try {
       final result = await repository.resendInvitation(inviteeId);
       if (!ref.mounted) return;
-      state = state.copyWith(resendInvitation: AsyncData(result));
-      _reloadEvent();
       ref.read(homeControllerProvider.notifier).refresh();
+      await _reloadEvent();
+      if (!ref.mounted) return;
+      state = state.copyWith(resendInvitation: AsyncData(result));
     } catch (error, stackTrace) {
       if (!ref.mounted) return;
       state = state.copyWith(resendInvitation: AsyncError(error, stackTrace));
@@ -82,8 +86,9 @@ class EventDetailsActionsController extends _$EventDetailsActionsController {
       if (!response.hasSucceeded) {
         throw AppException(message: response.message);
       }
+      await _reloadEvent();
+      if (!ref.mounted) return;
       state = state.copyWith(removeGuest: AsyncData(inviteeId));
-      _reloadEvent();
     } catch (error, stackTrace) {
       if (!ref.mounted) return;
       state = state.copyWith(removeGuest: AsyncError(error, stackTrace));
@@ -98,17 +103,21 @@ class EventDetailsActionsController extends _$EventDetailsActionsController {
     try {
       await repository.cancelScheduledReminder(reminderId);
       if (!ref.mounted) return;
+      // The list comes from the event: settle only once it is reloaded, so
+      // the reminder is already gone when the success toast shows.
+      await _reloadEvent();
+      if (!ref.mounted) return;
       state = state.copyWith(cancelReminder: AsyncData(reminderId));
-      _reloadEvent();
     } catch (error, stackTrace) {
       if (!ref.mounted) return;
       state = state.copyWith(cancelReminder: AsyncError(error, stackTrace));
     }
   }
 
-  void _reloadEvent() {
+  /// Reloads the event. Never throws: a failed reload keeps the shown data.
+  Future<void> _reloadEvent() async {
     if (!ref.mounted) return;
-    ref
+    await ref
         .read(eventDetailsControllerProvider(ocassionId: occasionId).notifier)
         .refresh();
   }
