@@ -51,7 +51,7 @@ final class ContactsControllerProvider
 }
 
 String _$contactsControllerHash() =>
-    r'c3b7136ab7fc7753cb5bdb7c885d159f0d2d5bcb';
+    r'ce6c38c7d9a2c90d46ce4959b2883c66865f6c1f';
 
 final class ContactsControllerFamily extends $Family
     with
