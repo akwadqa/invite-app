@@ -24,7 +24,7 @@
 
 
   <application 
-  android:label="invit" 
+  android:label="Invite" 
   android:name="${applicationName}" 
   android:icon="@mipmap/ic_launcher">
     <meta-data
