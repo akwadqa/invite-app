@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:invit/features/event/domain/model/event_template/event_template_model.dart';
 import 'package:invit/features/event_details/domain/model/guest_report_model.dart';
 import 'package:invit/features/event_details/domain/model/guest_stats_model.dart';
 import 'package:invit/features/event_details/domain/model/scheduled_reminder_model.dart';
@@ -10,6 +11,17 @@ import 'package:invit/features/event/domain/model/template%20model/template_mode
 
 part 'event_model.g.dart';
 part 'event_model.freezed.dart';
+
+String? _templateName(Object? value) => switch (value) {
+  final String name => name,
+  final Map<String, dynamic> map => map['name'] as String?,
+  _ => null,
+};
+
+Object? _readTemplateObject(Map<dynamic, dynamic> json, String key) {
+  final value = json[key];
+  return value is Map<String, dynamic> ? value : null;
+}
 
 @freezed
 abstract class EventModel with _$EventModel {

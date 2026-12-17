@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:invit/src/application/router/routing/app_router_provider.dart';
+import 'package:invit/src/core/utils/scroll/no_bounce_scroll_behavior.dart';
 import 'package:invit/src/resourses/color_manager/app_colors.dart';
 import 'package:sizer/sizer.dart';
 import 'package:toastification/toastification.dart';
@@ -77,6 +78,7 @@ class _AppState extends ConsumerState<App> {
       builder: (context, oreintation, screenYupe) => ToastificationWrapper(
         child: MaterialApp.router(
           debugShowCheckedModeBanner: false,
+          scrollBehavior: const NoBounceScrollBehavior(),
           routerConfig: appRouter.goRouter,
           // `go` removes the replaced page at once and only the new page
           // fades in, so paint the splash color under the navigator: leaving
