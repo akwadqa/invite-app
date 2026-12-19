@@ -37,31 +37,43 @@ class AppToast {
         pauseOnHover: true,
         dragToClose: true,
         callbacks: const ToastificationCallbacks(),
-        child: _ToastCard(kind: kind, message: message),
+        child: _ToastBanner(kind: kind, message: message),
       ),
     );
   }
 }
 
 enum _ToastKind {
-  error(AppColors.danger, AppColors.dangerLight, Icons.error_outline_rounded),
+  error(
+    AppColors.danger,
+    AppColors.dangerLight,
+    AppColors.dangerInk,
+    Icons.error_outline_rounded,
+  ),
   success(
     AppColors.success,
     AppColors.successLight,
+    AppColors.successInk,
     Icons.check_circle_outline_rounded,
   ),
-  info(AppColors.accent, AppColors.accentLight, Icons.info_outline_rounded);
+  info(
+    AppColors.accent,
+    AppColors.accentLight,
+    AppColors.accentInk,
+    Icons.info_outline_rounded,
+  );
 
-  const _ToastKind(this.accent, this.surface, this.icon);
+  const _ToastKind(this.accent, this.surface, this.ink, this.icon);
 
   final Color accent;
   final Color surface;
+  final Color ink;
   final IconData icon;
 }
 
-/// White card with a tinted icon circle, like the app cards.
-class _ToastCard extends StatelessWidget {
-  const _ToastCard({required this.kind, required this.message});
+/// Tinted banner, same look as the app's info/notice banners.
+class _ToastBanner extends StatelessWidget {
+  const _ToastBanner({required this.kind, required this.message});
 
   final _ToastKind kind;
   final String message;
@@ -69,36 +81,21 @@ class _ToastCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.mistOutline),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.shadowSoft,
-            blurRadius: 18,
-            offset: Offset(0, 6),
-          ),
-        ],
+        color: kind.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: kind.accent.withValues(alpha: 0.35)),
       ),
       child: Row(
         children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: kind.surface,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(kind.icon, color: kind.accent, size: 20),
-          ),
-          const SizedBox(width: 12),
+          Icon(kind.icon, color: kind.accent, size: 22),
+          const SizedBox(width: 10),
           Expanded(
             child: Text(
               message,
               style: AppTextStyle.outfitRegular14.copyWith(
-                color: AppColors.ink,
+                color: kind.ink,
                 height: 1.35,
               ),
             ),
