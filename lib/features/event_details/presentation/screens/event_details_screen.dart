@@ -299,6 +299,8 @@ class _EventDetailsScreenBody extends ConsumerWidget {
                 extra: occasionId,
               ),
             ),
+                        const SizedBox(height: _gap *3),
+
           ],
         ],
       ),

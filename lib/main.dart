@@ -13,7 +13,7 @@ Future<void> main() async {
 
   runApp(
     DevicePreview(
-      enabled: false,
+  enabled: false,
       builder: (context) {
         return UncontrolledProviderScope(
           container: container,
